@@ -1,6 +1,6 @@
 {
   "name": "llms-unplugged",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "description": "Static website for LLMs Unplugged teaching resources",
   "repository": {
     "type": "git",
@@ -10,46 +10,51 @@
   "author": "ANU School of Cybernetics",
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "predev": "npx tsx scripts/copy-cli-templates.ts",
-    "dev": "vitepress dev",
+    "dev": "astro dev",
     "prebuild": "npx tsx scripts/copy-cli-templates.ts",
-    "build": "vitepress build",
+    "build": "astro build",
+    "preview": "astro preview",
     "new": "npx tsx scripts/create-news-item.ts",
     "build:pdfs": "npx tsx scripts/build-lesson-pdfs.ts",
     "generate:image": "npx tsx scripts/generate-image.ts",
     "convert:avif": "npx tsx scripts/convert-images-to-avif.ts",
-    "preview": "vitepress preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
-    "typecheck": "vue-tsc --noEmit",
-    "format": "oxfmt --ignore-path .gitignore --write '**/*.{js,mjs,ts,mts}' '**/*.vue' && prettier --write .",
-    "format:check": "oxfmt --ignore-path .gitignore --check '**/*.{js,mjs,ts,mts}' '**/*.vue' && prettier --check .",
+    "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test"
   },
+  "dependencies": {
+    "@astrojs/mdx": "^5.0.0",
+    "@astrojs/rss": "^4.0.0",
+    "@astrojs/sitemap": "^3.0.0",
+    "@astrojs/svelte": "^8.0.0",
+    "astro": "^6.0.0",
+    "mammoth": "^1.11.0",
+    "pdfjs-dist": "^5.4.624",
+    "svelte": "^5.0.0"
+  },
   "devDependencies": {
-    "@types/markdown-it": "^14.1.2",
-    "@vitejs/plugin-vue": "^6.0.4",
-    "@vue/test-utils": "^2.4.6",
+    "@testing-library/svelte": "^5.0.0",
     "gray-matter": "^4.0.3",
     "jsdom": "^28.0.0",
     "markdown-it": "^14.1.0",
-    "oxfmt": "^0.33.0",
     "oxlint": "^1.48.0",
     "prettier": "^3.8.1",
+    "prettier-plugin-astro": "^0.14.0",
+    "prettier-plugin-svelte": "^3.0.0",
+    "remark-smartypants": "^3.0.0",
+    "svelte-check": "^4.0.0",
     "tsx": "^4.21.0",
-    "vite-plugin-checker": "^0.12.0",
-    "vitepress": "^1.6.4",
-    "vitepress-plugin-rss": "^0.4.2",
-    "vitest": "^4.0.18",
-    "vue": "^3.5.27",
-    "vue-tsc": "^3.2.4"
-  },
-  "dependencies": {
-    "mammoth": "^1.11.0",
-    "markdown-it-footnote": "^4.0.0",
-    "pdfjs-dist": "^5.4.624"
+    "typescript": "^5.8.0",
+    "vitest": "^4.0.0"
   }
 }
