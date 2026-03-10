@@ -5,9 +5,10 @@ import { topicOrder, topicLabels, topicDescriptions } from "../lib/topics";
 
 interface Props {
   lessons?: string[];
+  topics?: string[];
 }
 
-const { lessons: filterSlugs } = Astro.props;
+const { lessons: filterSlugs, topics: filterTopics } = Astro.props;
 
 const heroImageMap: Record<string, string> = {
   training: "grid-training",
@@ -29,11 +30,15 @@ const isFiltered = !!filterSlugs;
 
 const filteredLessons = isFiltered
   ? sortedLessons.filter((l) => filterSlugs!.includes(l.id))
-  : sortedLessons;
+  : filterTopics
+    ? sortedLessons.filter((l) => filterTopics!.includes(l.data.topic))
+    : sortedLessons;
+
+const topicsToShow = filterTopics ?? topicOrder;
 
 const groupedLessons = isFiltered
   ? null
-  : topicOrder
+  : topicsToShow
       .map((topic) => ({
         topic,
         label: topicLabels[topic],
