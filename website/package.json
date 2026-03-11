@@ -30,15 +30,19 @@
     "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test"
   },
   "dependencies": {
+    "@animotion/core": "^1.2.2",
     "@astrojs/mdx": "^5.0.0",
     "@astrojs/rss": "^4.0.0",
     "@astrojs/sitemap": "^3.0.0",
     "@astrojs/svelte": "^8.0.0",
+    "@tailwindcss/vite": "^4.2.1",
     "astro": "^6.0.0",
+    "astromotion": "github:benswift/astromotion",
     "lightningcss": "^1.32.0",
     "mammoth": "^1.11.0",
     "pdfjs-dist": "^5.4.624",
-    "svelte": "^5.0.0"
+    "svelte": "^5.0.0",
+    "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.7",
