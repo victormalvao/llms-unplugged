@@ -21,7 +21,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
       </article>
       <div class="edit-link">
         <a
-          href={`https://github.com/ANUcybernetics/llms-unplugged/edit/main/website/src/content/lessons/${Astro.url.pathname.split("/").pop()}.mdx`}
+          href={`https://github.com/ANUcybernetics/llms-unplugged/edit/main/website/src/content/lessons/${currentPath.split("/").pop()}.mdx`}
         >
           Edit this page on GitHub
         </a>

@@ -12,6 +12,9 @@ keyIdea:
 
 import VariantToggle from '../../components/VariantToggle.svelte';
 import Variant from '../../components/Variant.astro';
+import LmGrid from '../../components/LmGrid.astro';
+import TrainingWidget from '../../components/TrainingWidget.svelte';
+import BucketTrainingWidget from '../../components/BucketTrainingWidget.svelte';
 
 # Training
 
@@ -143,11 +146,11 @@ Preprocessed text: `see` `spot` `run` `.` `see` `spot` `jump` `.` `run` `,`
 
 After the first two words (`see` `spot`) the model looks like:
 
-{/* TODO: <LmGrid> component */}
+<LmGrid tokens="see spot" />
 
 After the full text the model looks like:
 
-{/* TODO: <LmGrid> component */}
+<LmGrid tokens="see spot run . see spot jump . run , spot , run . jump , spot , jump ." />
 
 </Variant>
 
@@ -272,7 +275,7 @@ This bucket method and the grid method produce equivalent models:
 Step through the training process at your own pace. Enter your own text or use
 the example, then press Play or Step to watch the model being built.
 
-{/* TODO: <TrainingWidget> Svelte component */}
+<TrainingWidget client:visible />
 
 </Variant>
 
@@ -281,6 +284,6 @@ the example, then press Play or Step to watch the model being built.
 Step through the training process at your own pace. Enter your own text or use
 the example, then press Play or Step to watch the buckets being filled.
 
-{/* TODO: <BucketTrainingWidget> Svelte component */}
+<BucketTrainingWidget client:visible />
 
 </Variant>

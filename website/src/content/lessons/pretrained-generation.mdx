@@ -11,6 +11,7 @@ keyIdea:
 ---
 
 import Callout from '../../components/Callout.astro';
+import PretrainedGenerationWidget from '../../components/PretrainedGenerationWidget.svelte';
 
 # Pre-trained Model Generation
 
@@ -129,4 +130,4 @@ in the same format as the printed booklets: each entry shows a bold prefix word,
 diamond symbols indicating how many d10s to roll, and the possible next words
 with their thresholds.
 
-{/* TODO: <PretrainedGenerationWidget> Svelte component */}
+<PretrainedGenerationWidget client:visible />

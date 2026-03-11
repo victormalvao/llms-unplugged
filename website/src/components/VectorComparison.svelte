@@ -98,22 +98,6 @@
     font-weight: 600;
   }
 
-  .comparison-table th :global(code),
-  .comparison-table td :global(code) {
-    background: transparent;
-    padding: 0;
-    font-size: inherit;
-  }
-
-  .comparison-table th.punctuation :global(code) {
-    font-weight: 700;
-    font-size: 1rem;
-    display: inline-block;
-    border: 2px solid var(--color-text-muted);
-    border-radius: 0.25rem;
-    padding: 0 0.25rem;
-  }
-
   .vector-row {
     background-color: var(--lm-highlight-soft);
   }

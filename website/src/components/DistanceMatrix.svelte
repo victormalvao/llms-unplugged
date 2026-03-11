@@ -102,22 +102,6 @@
     font-weight: 600;
   }
 
-  .distance-matrix th :global(code),
-  .distance-matrix td :global(code) {
-    background: transparent;
-    padding: 0;
-    font-size: inherit;
-  }
-
-  .distance-matrix th.punctuation :global(code) {
-    font-weight: 700;
-    font-size: 1rem;
-    display: inline-block;
-    border: 2px solid var(--color-text-muted);
-    border-radius: 0.25rem;
-    padding: 0 0.25rem;
-  }
-
   .distance-matrix th.highlight-header {
     background-color: var(--lm-highlight-medium);
   }

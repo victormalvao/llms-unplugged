@@ -11,6 +11,11 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkSmartypants],
   },
+  vite: {
+    css: {
+      transformer: "lightningcss",
+    },
+  },
   fonts: [
     {
       name: "Public Sans",

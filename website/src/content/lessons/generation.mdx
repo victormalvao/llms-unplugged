@@ -13,6 +13,9 @@ keyIdea:
 import VariantToggle from '../../components/VariantToggle.svelte';
 import Variant from '../../components/Variant.astro';
 import Callout from '../../components/Callout.astro';
+import LmGrid from '../../components/LmGrid.astro';
+import GenerationWidget from '../../components/GenerationWidget.svelte';
+import BucketGenerationWidget from '../../components/BucketGenerationWidget.svelte';
 
 # Generation
 
@@ -122,7 +125,7 @@ algorithm in action.
 
 Using the same bigram model from the example in [Training](/lessons/training):
 
-{/* TODO: <LmGrid> component */}
+<LmGrid tokens="see spot run . see spot jump . run , spot , run . jump , spot , jump ." />
 
 - choose (for example) `see` as your starting word
 - `see` (row) → `spot` (column); it's the only option, so write down `spot` as
@@ -297,7 +300,7 @@ Step through the generation process at your own pace. Click on a row to select a
 starting word, then press Play or Step to watch the dice roll and text being
 generated. You can also edit the training text to create your own model.
 
-{/* TODO: <GenerationWidget> Svelte component */}
+<GenerationWidget client:visible />
 
 </Variant>
 
@@ -308,6 +311,6 @@ select a starting word, then press Play or Step to watch tokens being picked
 randomly and text being generated. You can also edit the training text to create
 your own model.
 
-{/* TODO: <BucketGenerationWidget> Svelte component */}
+<BucketGenerationWidget client:visible />
 
 </Variant>

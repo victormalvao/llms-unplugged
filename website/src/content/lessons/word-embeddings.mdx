@@ -11,6 +11,7 @@ keyIdea:
 ---
 
 import Callout from '../../components/Callout.astro';
+import EmbeddingWidget from '../../components/EmbeddingWidget.svelte';
 
 # Word Embeddings
 
@@ -71,7 +72,7 @@ You'll find `see` and `.` can end up very similar (distance 0) while `see` and
 Explore word embeddings from your bigram model. Click rows to see their numeric
 vectors and compare distances between words.
 
-{/* TODO: <EmbeddingWidget> Svelte component */}
+<EmbeddingWidget client:visible />
 
 ## Instructor notes
 

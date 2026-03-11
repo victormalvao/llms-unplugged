@@ -102,6 +102,29 @@
   min-width: 0;
 }
 
+/* Code element styles for grid/table widget components (kept here rather than
+   in Svelte component <style> because :global() selectors in Svelte components
+   break both esbuild and lightningcss when bundled as Astro islands) */
+.bigram-grid code,
+.comparison-table code,
+.distance-matrix code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.bigram-grid th.punctuation code,
+.bigram-grid td.punctuation code,
+.comparison-table th.punctuation code,
+.distance-matrix th.punctuation code {
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-block;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 0.25rem;
+  padding: 0 0.25rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .token {
     transition: none;
