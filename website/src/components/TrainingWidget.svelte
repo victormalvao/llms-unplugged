@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { createPlayback } from "../lib/stores/playback.svelte";
   import {
     getTrainingText,
@@ -17,7 +17,7 @@
 
   let { initialText, loop = true }: Props = $props();
 
-  let inputText = $state(initialText ?? getTrainingText());
+  let inputText = $state(untrack(() => initialText ?? getTrainingText()));
 
   $effect(() => {
     if (!initialText) {
@@ -30,7 +30,7 @@
   let vocabulary = $derived(getVocabulary(tokens));
   let totalStepCount = $derived(bigrams.length);
 
-  const playback = createPlayback(totalStepCount, { loop });
+  const playback = createPlayback(0, { loop: untrack(() => loop) });
 
   $effect(() => {
     playback.setTotalSteps(totalStepCount);
