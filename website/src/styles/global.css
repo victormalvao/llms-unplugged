@@ -262,6 +262,12 @@ hr {
   gap: 1.5rem;
 }
 
+@media (min-width: 640px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Content cards */
 .content-cards {
   display: grid;
