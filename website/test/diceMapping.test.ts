@@ -3,7 +3,7 @@ import {
   partitionDice,
   createDiceMapping,
   findWordForRoll,
-} from "../.vitepress/theme/utils/diceMapping";
+} from "../src/lib/diceMapping";
 
 describe("partitionDice", () => {
   it("returns empty array for 0 groups", () => {

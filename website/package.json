@@ -44,6 +44,7 @@
     "svelte": "^5.0.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.7",
     "@testing-library/svelte": "^5.0.0",
     "gray-matter": "^4.0.3",
     "jsdom": "^28.0.0",
@@ -55,7 +56,7 @@
     "remark-smartypants": "^3.0.0",
     "svelte-check": "^4.0.0",
     "tsx": "^4.21.0",
-    "typescript": "^5.8.0",
+    "typescript": "^5.9.3",
     "vitest": "^4.0.0"
   }
 }

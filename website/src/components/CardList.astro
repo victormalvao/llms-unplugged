@@ -32,7 +32,7 @@ const isFiltered = !!filterSlugs;
 const filteredLessons = isFiltered
   ? sortedLessons.filter((l) => filterSlugs!.includes(l.id))
   : filterTopics
-    ? sortedLessons.filter((l) => filterTopics!.includes(l.data.topic))
+    ? sortedLessons.filter((l) => l.data.topic && filterTopics!.includes(l.data.topic))
     : sortedLessons;
 
 const topicsToShow = filterTopics ?? topicOrder;

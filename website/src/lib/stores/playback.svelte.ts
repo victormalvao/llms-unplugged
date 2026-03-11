@@ -11,7 +11,7 @@ export function createPlayback(initialTotalSteps = 0, options: { loop?: boolean 
   let currentStep = $state(0);
   let totalSteps = $state(initialTotalSteps);
   let isPlaying = $state(false);
-  let stepInterval = $state(PLAYBACK_CONFIG.DEFAULT_STEP_INTERVAL_MS);
+  let stepInterval: number = $state(PLAYBACK_CONFIG.DEFAULT_STEP_INTERVAL_MS);
   let intervalId: ReturnType<typeof setInterval> | null = null;
   let loopTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
