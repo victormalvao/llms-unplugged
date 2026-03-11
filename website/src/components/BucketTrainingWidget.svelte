@@ -1,7 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { createPlayback } from "../lib/stores/playback.svelte";
-  import { getTrainingText, setTrainingText } from "../lib/stores/trainingText.svelte";
+  import {
+    getTrainingText,
+    setTrainingText,
+  } from "../lib/stores/trainingText.svelte";
   import { parseTokens, getBigrams } from "../lib/tokens";
   import PlaybackSection from "./PlaybackSection.svelte";
   import FullscreenWrapper from "./FullscreenWrapper.svelte";
@@ -49,7 +52,12 @@
 
   let highlights = $derived.by(() => {
     if (playback.currentStep === 0 || playback.currentStep > bigrams.length) {
-      return { bucket: null as string | null, token: null as string | null, tokenIdx: -1, nextIdx: -1 };
+      return {
+        bucket: null as string | null,
+        token: null as string | null,
+        tokenIdx: -1,
+        nextIdx: -1,
+      };
     }
     const bigram = bigrams[playback.currentStep - 1];
     return {
@@ -107,12 +115,14 @@
             <span
               class="token highlight-second"
               class:punctuation={isPunctuation(highlights.token!)}
-            >{highlights.token}</span>
+              >{highlights.token}</span
+            >
             <span>into the</span>
             <span
               class="token highlight-first"
               class:punctuation={isPunctuation(highlights.bucket)}
-            >{highlights.bucket}</span>
+              >{highlights.bucket}</span
+            >
             <span>bucket</span>
           {:else if playback.isComplete}
             <span class="complete-message">Training complete!</span>
@@ -145,7 +155,8 @@
                   <span
                     class="bucket-token"
                     class:punctuation={isPunctuation(token)}
-                    class:just-added={bucket.label === highlights.bucket && i === bucket.tokens.length - 1}
+                    class:just-added={bucket.label === highlights.bucket &&
+                      i === bucket.tokens.length - 1}
                     title={token}
                   >
                     {token}

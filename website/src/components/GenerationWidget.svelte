@@ -1,8 +1,15 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getTrainingText, setTrainingText } from "../lib/stores/trainingText.svelte";
+  import {
+    getTrainingText,
+    setTrainingText,
+  } from "../lib/stores/trainingText.svelte";
   import { parseTokens, getVocabulary, buildBigramModel } from "../lib/tokens";
-  import { createDiceMapping, rollDice, findWordForRoll } from "../lib/diceMapping";
+  import {
+    createDiceMapping,
+    rollDice,
+    findWordForRoll,
+  } from "../lib/diceMapping";
   import type { DiceMapping } from "../lib/diceMapping";
   import PlaybackSection from "./PlaybackSection.svelte";
   import FullscreenWrapper from "./FullscreenWrapper.svelte";
@@ -31,7 +38,12 @@
   let currentMappings = $state<DiceMapping[]>([]);
   let isRolling = $state(false);
 
-  type Phase = "selecting" | "showing-options" | "rolling" | "rolled" | "writing";
+  type Phase =
+    | "selecting"
+    | "showing-options"
+    | "rolling"
+    | "rolled"
+    | "writing";
   let phase = $state<Phase>("selecting");
 
   let tokens = $derived(parseTokens(trainingText));
@@ -53,7 +65,7 @@
 
   let isPlaying = $state(false);
   let isComplete = $state(false);
-  let stepInterval = $state(DEFAULT_STEP_INTERVAL_MS);
+  let stepInterval: number = $state(DEFAULT_STEP_INTERVAL_MS);
   let abortController: AbortController | null = null;
 
   function play() {
@@ -95,7 +107,9 @@
 
     for (let i = 0; i < 10; i++) {
       currentDiceRoll = rollDice(diceSides);
-      await new Promise((resolve) => setTimeout(resolve, DICE_ROLL_ANIMATION_MS));
+      await new Promise((resolve) =>
+        setTimeout(resolve, DICE_ROLL_ANIMATION_MS),
+      );
     }
 
     currentDiceRoll = finalRoll;
@@ -108,7 +122,8 @@
       if (outputWords.length === 0) {
         const validStarters = vocabulary.filter((w) => model.hasSuccessors(w));
         if (validStarters.length > 0) {
-          const randomStart = validStarters[Math.floor(Math.random() * validStarters.length)];
+          const randomStart =
+            validStarters[Math.floor(Math.random() * validStarters.length)];
           selectStartWord(randomStart);
         }
       }
@@ -128,7 +143,9 @@
         phase = "writing";
         outputWords = [...outputWords, nextWord];
 
-        await new Promise((resolve) => setTimeout(resolve, POST_WRITE_PAUSE_MS));
+        await new Promise((resolve) =>
+          setTimeout(resolve, POST_WRITE_PAUSE_MS),
+        );
 
         if (model.hasSuccessors(nextWord)) {
           phase = "showing-options";
@@ -172,7 +189,8 @@
     if (outputWords.length === 0) {
       const validStarters = vocabulary.filter((w) => model.hasSuccessors(w));
       if (validStarters.length > 0) {
-        const randomStart = validStarters[Math.floor(Math.random() * validStarters.length)];
+        const randomStart =
+          validStarters[Math.floor(Math.random() * validStarters.length)];
         selectStartWord(randomStart);
       }
     }
@@ -203,7 +221,9 @@
             await doStep();
             if (isComplete) {
               if (loop) {
-                await abortableSleep(stepInterval * PLAYBACK_CONFIG.LOOP_PAUSE_MULTIPLIER);
+                await abortableSleep(
+                  stepInterval * PLAYBACK_CONFIG.LOOP_PAUSE_MULTIPLIER,
+                );
                 resetPlayState();
                 continue;
               }
@@ -227,7 +247,12 @@
   });
 
   function isHighlightedCol(word: string): boolean {
-    if (phase !== "showing-options" && phase !== "rolling" && phase !== "rolled") return false;
+    if (
+      phase !== "showing-options" &&
+      phase !== "rolling" &&
+      phase !== "rolled"
+    )
+      return false;
     return currentRowOptions.some((opt) => opt.word === word);
   }
 
@@ -275,7 +300,8 @@
             <span
               class="output-word"
               class:latest={i === outputWords.length - 1}
-            >{#if i > 0 && word !== "," && word !== "."}{" "}{/if}{word}</span>
+              >{#if i > 0 && word !== "," && word !== "."}{" "}{/if}{word}</span
+            >
           {/each}
           {#if outputWords.length === 0}
             <span class="placeholder">
@@ -314,17 +340,26 @@
                     currentDiceRoll >= mapping.diceRange[0] &&
                     currentDiceRoll <= mapping.diceRange[1]}
                 >
-                  [{mapping.diceRange[0]}{#if mapping.diceRange[0] !== mapping.diceRange[1]}&ndash;{mapping.diceRange[1]}{/if}]&rarr;{mapping.word}
+                  [{mapping
+                    .diceRange[0]}{#if mapping.diceRange[0] !== mapping.diceRange[1]}&ndash;{mapping
+                      .diceRange[1]}{/if}]&rarr;{mapping.word}
                 </span>
               {/each}
             </div>
             <div class="dice-result">
               {#if currentDiceRoll !== null}
                 <span class="result-label">Roll:</span>
-                <span class="dice-value" class:rolling={isRolling}>{currentDiceRoll}</span>
+                <span class="dice-value" class:rolling={isRolling}
+                  >{currentDiceRoll}</span
+                >
                 {#if !isRolling}
                   <span>
-                    &rarr; "<strong>{findWordForRoll(currentMappings, currentDiceRoll)}</strong>"
+                    &rarr; "<strong
+                      >{findWordForRoll(
+                        currentMappings,
+                        currentDiceRoll,
+                      )}</strong
+                    >"
                   </span>
                 {/if}
               {:else}
@@ -332,7 +367,9 @@
               {/if}
             </div>
           {:else}
-            <span class="placeholder">Select a starting word to see dice mapping</span>
+            <span class="placeholder"
+              >Select a starting word to see dice mapping</span
+            >
           {/if}
         </div>
       </div>

@@ -16,7 +16,10 @@ const sections = [
   {
     title: "Extensions",
     items: [
-      { text: "Pre-trained Generation", link: "/lessons/pretrained-generation" },
+      {
+        text: "Pre-trained Generation",
+        link: "/lessons/pretrained-generation",
+      },
       { text: "Trigram", link: "/lessons/trigram" },
       { text: "Sampling", link: "/lessons/sampling" },
       { text: "Beam Search", link: "/lessons/beam-search" },
@@ -32,23 +35,25 @@ const sections = [
 ---
 
 <aside class="site-sidebar">
-  {sections.map((section) => (
-    <div class="sidebar-section">
-      <h3 class="sidebar-heading">{section.title}</h3>
-      <ul class="sidebar-items">
-        {section.items.map(({ text, link }) => (
-          <li>
-            <a
-              href={link}
-              class:list={["sidebar-link", { active: currentPath === link }]}
-            >
-              {text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ))}
+  {
+    sections.map((section) => (
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">{section.title}</h3>
+        <ul class="sidebar-items">
+          {section.items.map(({ text, link }) => (
+            <li>
+              <a
+                href={link}
+                class:list={["sidebar-link", { active: currentPath === link }]}
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
 </aside>
 
 <style>
@@ -89,7 +94,9 @@ const sections = [
     font-size: 0.875rem;
     text-decoration: none;
     border-left: 2px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
+    transition:
+      color 0.15s,
+      border-color 0.15s;
   }
 
   .sidebar-link:hover {

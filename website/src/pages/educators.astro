@@ -48,12 +48,14 @@ import CardList from "../components/CardList.astro";
   <p>
     This core workshop covers the essential training-to-generation pipeline.
     Start with a brief introduction to set the scene, then move through training
-    a model, generating text from it, and finally exploring what happens when you
-    use a larger pre-trained model. Each step builds on the last, giving students
-    a complete picture of how language models work.
+    a model, generating text from it, and finally exploring what happens when
+    you use a larger pre-trained model. Each step builds on the last, giving
+    students a complete picture of how language models work.
   </p>
 
-  <CardList lessons={["intro", "training", "generation", "pretrained-generation"]} />
+  <CardList
+    lessons={["intro", "training", "generation", "pretrained-generation"]}
+  />
 
   <h3>Suggested timing</h3>
 
@@ -68,9 +70,9 @@ import CardList from "../components/CardList.astro";
       <strong>00:40 <a href="/lessons/generation">Generation</a></strong>
     </li>
     <li>
-      <strong>01:00
-        <a href="/lessons/pretrained-generation"
-          >Pre-trained model generation</a
+      <strong
+        >01:00
+        <a href="/lessons/pretrained-generation">Pre-trained model generation</a
         ></strong
       >
     </li>
@@ -86,25 +88,23 @@ import CardList from "../components/CardList.astro";
   <ul>
     <li>
       this outline doesn&rsquo;t include the
-      <a href="/lessons/weighted-randomness">Weighted randomness</a> lesson, but
-      if your students aren&rsquo;t so familiar with that stuff then you could
-      add it in before the <a href="/lessons/training">Training</a> lesson (add
-      another 30mins)
+      <a href="/lessons/weighted-randomness">Weighted randomness</a> lesson, but if
+      your students aren&rsquo;t so familiar with that stuff then you could add it
+      in before the <a href="/lessons/training">Training</a> lesson (add another 30mins)
     </li>
     <li>
-      once you get to the <a href="/lessons/generation">Generation</a> lesson
-      and beyond, get students to do &ldquo;dramatic readings&rdquo; as they
-      share back the text their new language models have generated...
+      once you get to the <a href="/lessons/generation">Generation</a> lesson and
+      beyond, get students to do &ldquo;dramatic readings&rdquo; as they share back
+      the text their new language models have generated...
     </li>
     <li>
       if you have a bit longer, then adding the
-      <a href="/lessons/sampling">Sampling</a> lesson at the end is a fun
-      option&mdash;it builds on either the
+      <a href="/lessons/sampling">Sampling</a> lesson at the end is a fun option&mdash;it
+      builds on either the
       <a href="/lessons/generation">Generation</a> or the
-      <a href="/lessons/pretrained-generation"
-        >Pre-trained model generation</a
-      > work and shows how different parts of the &ldquo;LLM process&rdquo; can
-      have different effects on the output
+      <a href="/lessons/pretrained-generation">Pre-trained model generation</a> work
+      and shows how different parts of the &ldquo;LLM process&rdquo; can have different
+      effects on the output
     </li>
   </ul>
 
@@ -145,18 +145,19 @@ import CardList from "../components/CardList.astro";
   <ul>
     <li>
       <strong><a href="/lessons/context-columns">Context columns</a></strong>
-      extends the basic bigram model with extra columns that track grammatical
-      categories (is the previous word a verb? a pronoun? a preposition?). This
-      is a hand-crafted version of what transformer &ldquo;attention&rdquo;
-      learns automatically&mdash;the idea that <em>type</em> of context matters,
-      not just <em>which specific word</em> came before.
+      extends the basic bigram model with extra columns that track grammatical categories
+      (is the previous word a verb? a pronoun? a preposition?). This is a hand-crafted
+      version of what transformer &ldquo;attention&rdquo; learns automatically&mdash;the
+      idea that <em>type</em> of context matters, not just <em
+        >which specific word</em
+      > came before.
     </li>
     <li>
       <strong><a href="/lessons/word-embeddings">Word embeddings</a></strong>
-      turns each word&rsquo;s row in the model into a numerical vector and
-      measures similarities between words. Words that behave similarly in the
-      training text end up close together. This is the foundation of how modern
-      LLMs represent meaning&mdash;and students can calculate it by hand.
+      turns each word&rsquo;s row in the model into a numerical vector and measures
+      similarities between words. Words that behave similarly in the training text
+      end up close together. This is the foundation of how modern LLMs represent meaning&mdash;and
+      students can calculate it by hand.
     </li>
   </ul>
 
@@ -165,10 +166,11 @@ import CardList from "../components/CardList.astro";
   <p>
     The fundamentals work for any audience and require only 90 minutes. The
     &ldquo;understanding&rdquo; lessons require more time and comfort with
-    abstraction, but they connect directly to concepts students will encounter in
-    any deeper study of AI: attention mechanisms, embeddings, vector similarity.
-    Running them as a second session (or a follow-up for interested students)
-    keeps the core workshop accessible while offering a clear path forward.
+    abstraction, but they connect directly to concepts students will encounter
+    in any deeper study of AI: attention mechanisms, embeddings, vector
+    similarity. Running them as a second session (or a follow-up for interested
+    students) keeps the core workshop accessible while offering a clear path
+    forward.
   </p>
 
   <h2>Lesson plan 3: controlling output</h2>
@@ -193,8 +195,8 @@ import CardList from "../components/CardList.astro";
   <ul>
     <li>
       <strong>temperature</strong>: how dividing counts by a temperature value
-      flattens or sharpens the distribution, making surprising words more or less
-      likely
+      flattens or sharpens the distribution, making surprising words more or
+      less likely
     </li>
     <li>
       <strong>truncation</strong>: strategies like greedy selection, no-repeat,
@@ -221,8 +223,8 @@ import CardList from "../components/CardList.astro";
   <CardList topics={["adaptation-and-data"]} />
 
   <p>
-    The <a href="/lessons/synthetic-data">Synthetic data</a> lesson is
-    particularly effective for discussions about:
+    The <a href="/lessons/synthetic-data">Synthetic data</a> lesson is particularly
+    effective for discussions about:
   </p>
 
   <ul>

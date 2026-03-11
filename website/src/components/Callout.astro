@@ -14,8 +14,10 @@ const defaultTitles: Record<string, string> = {
 ---
 
 <aside class:list={["callout", `callout-${type}`]}>
-  {(title || defaultTitles[type]) && (
-    <p class="callout-title">{title ?? defaultTitles[type]}</p>
-  )}
+  {
+    (title || defaultTitles[type]) && (
+      <p class="callout-title">{title ?? defaultTitles[type]}</p>
+    )
+  }
   <slot />
 </aside>

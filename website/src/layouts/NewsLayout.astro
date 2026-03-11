@@ -33,11 +33,18 @@ const heroSrc = `/assets/images/hero-news-${slug}.avif`;
             <div class="news-meta">
               {author && <span class="author">{author}</span>}
               {author && date && <span class="separator">&middot;</span>}
-              {date && <time datetime={date.toISOString()}>{formattedDate}</time>}
+              {date && (
+                <time datetime={date.toISOString()}>{formattedDate}</time>
+              )}
             </div>
           )
         }
-        <img class="news-hero" src={heroSrc} alt={`Hero image: ${title}`} loading="lazy" />
+        <img
+          class="news-hero"
+          src={heroSrc}
+          alt={`Hero image: ${title}`}
+          loading="lazy"
+        />
       </header>
       <slot />
     </article>

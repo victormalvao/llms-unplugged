@@ -35,24 +35,26 @@ const headers = ["", ...vocabulary];
   <table>
     <thead>
       <tr>
-        {headers.map((header) => (
-          <th>
-            {header ? <code>{header}</code> : <span>&nbsp;</span>}
-          </th>
-        ))}
+        {
+          headers.map((header) => (
+            <th>{header ? <code>{header}</code> : <span>&nbsp;</span>}</th>
+          ))
+        }
       </tr>
     </thead>
     <tbody>
-      {rows.map((row) => (
-        <tr>
-          <td>
-            {row.label ? <code>{row.label}</code> : <span>&nbsp;</span>}
-          </td>
-          {row.cells.map((cell) => (
-            <td>{cell || "\u00A0"}</td>
-          ))}
-        </tr>
-      ))}
+      {
+        rows.map((row) => (
+          <tr>
+            <td>
+              {row.label ? <code>{row.label}</code> : <span>&nbsp;</span>}
+            </td>
+            {row.cells.map((cell) => (
+              <td>{cell || "\u00A0"}</td>
+            ))}
+          </tr>
+        ))
+      }
     </tbody>
   </table>
 </div>

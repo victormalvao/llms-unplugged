@@ -13,10 +13,7 @@ export function manhattanDistance(
   return sum;
 }
 
-export function buildDistanceMatrix(
-  model: BigramModel,
-  vocabulary: string[],
-): number[][] {
+export function buildDistanceMatrix(model: BigramModel, vocabulary: string[]): number[][] {
   return vocabulary.map((rowWord, i) =>
     vocabulary.map((colWord, j) =>
       i === j ? 0 : manhattanDistance(model, vocabulary, rowWord, colWord),

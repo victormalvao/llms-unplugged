@@ -1,6 +1,9 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getTrainingText, setTrainingText } from "../lib/stores/trainingText.svelte";
+  import {
+    getTrainingText,
+    setTrainingText,
+  } from "../lib/stores/trainingText.svelte";
   import { parseTokens, getVocabulary, buildBigramModel } from "../lib/tokens";
   import { rollDice } from "../lib/diceMapping";
   import PlaybackSection from "./PlaybackSection.svelte";
@@ -51,7 +54,9 @@
     outputWords.length === 0 ? null : outputWords[outputWords.length - 1],
   );
 
-  let validStarters = $derived(vocabulary.filter((w) => model.hasSuccessors(w)));
+  let validStarters = $derived(
+    vocabulary.filter((w) => model.hasSuccessors(w)),
+  );
 
   let modelEntries = $derived.by((): ModelEntry[] => {
     const entries: ModelEntry[] = [];
@@ -120,7 +125,7 @@
 
   let isPlaying = $state(false);
   let isComplete = $state(false);
-  let stepInterval = $state(DEFAULT_STEP_INTERVAL_MS);
+  let stepInterval: number = $state(DEFAULT_STEP_INTERVAL_MS);
   let abortController: AbortController | null = null;
 
   function play() {
@@ -169,7 +174,9 @@
 
     for (let i = 0; i < 10; i++) {
       currentDiceRoll = rollMultipleDice(entry.numDice);
-      await new Promise((resolve) => setTimeout(resolve, DICE_ROLL_ANIMATION_MS));
+      await new Promise((resolve) =>
+        setTimeout(resolve, DICE_ROLL_ANIMATION_MS),
+      );
     }
 
     currentDiceRoll = finalRoll;
@@ -180,7 +187,8 @@
   async function doStep() {
     if (phase === "selecting") {
       if (outputWords.length === 0 && validStarters.length > 0) {
-        const randomStart = validStarters[Math.floor(Math.random() * validStarters.length)];
+        const randomStart =
+          validStarters[Math.floor(Math.random() * validStarters.length)];
         selectStartWord(randomStart);
       }
       return;
@@ -216,7 +224,9 @@
         phase = "writing";
         outputWords = [...outputWords, nextWord];
 
-        await new Promise((resolve) => setTimeout(resolve, POST_WRITE_PAUSE_MS));
+        await new Promise((resolve) =>
+          setTimeout(resolve, POST_WRITE_PAUSE_MS),
+        );
 
         if (model.hasSuccessors(nextWord)) {
           phase = "showing-entry";
@@ -250,7 +260,8 @@
       resetPlayState();
     }
     if (outputWords.length === 0 && validStarters.length > 0) {
-      const randomStart = validStarters[Math.floor(Math.random() * validStarters.length)];
+      const randomStart =
+        validStarters[Math.floor(Math.random() * validStarters.length)];
       selectStartWord(randomStart);
     }
     play();
@@ -280,7 +291,9 @@
             await doStep();
             if (isComplete) {
               if (loop) {
-                await abortableSleep(stepInterval * PLAYBACK_CONFIG.LOOP_PAUSE_MULTIPLIER);
+                await abortableSleep(
+                  stepInterval * PLAYBACK_CONFIG.LOOP_PAUSE_MULTIPLIER,
+                );
                 resetPlayState();
                 continue;
               }
@@ -311,7 +324,10 @@
     return token === "." || token === ",";
   }
 
-  function isSelectedFollower(entry: ModelEntry, follower: EntryFollower): boolean {
+  function isSelectedFollower(
+    entry: ModelEntry,
+    follower: EntryFollower,
+  ): boolean {
     if (phase !== "rolled" && phase !== "writing") return false;
     if (entry.prefix !== currentWord) return false;
     if (entry.followers.length === 1) return true;
@@ -343,7 +359,8 @@
             <span
               class="output-word"
               class:latest={i === outputWords.length - 1}
-            >{#if i > 0 && word !== "," && word !== "."}{" "}{/if}{word}</span>
+              >{#if i > 0 && word !== "," && word !== "."}{" "}{/if}{word}</span
+            >
           {/each}
           {#if outputWords.length === 0}
             <span class="placeholder">
@@ -363,14 +380,21 @@
             <div
               class="entry"
               class:highlighted={entry.prefix === currentWord}
-              class:clickable={outputWords.length === 0 && model.hasSuccessors(entry.prefix)}
+              class:clickable={outputWords.length === 0 &&
+                model.hasSuccessors(entry.prefix)}
               class:dead-end={!model.hasSuccessors(entry.prefix)}
               onclick={() => handleEntryClick(entry.prefix)}
               role="button"
               tabindex="0"
-              onkeydown={(e) => { if (e.key === "Enter" || e.key === " ") handleEntryClick(entry.prefix); }}
+              onkeydown={(e) => {
+                if (e.key === "Enter" || e.key === " ")
+                  handleEntryClick(entry.prefix);
+              }}
             >
-              <span class="entry-prefix" class:punctuation={isPunctuation(entry.prefix)}>
+              <span
+                class="entry-prefix"
+                class:punctuation={isPunctuation(entry.prefix)}
+              >
                 {entry.prefix}
               </span>
               {#if entry.followers.length > 1}
@@ -382,7 +406,11 @@
                     class="follower"
                     class:selected={isSelectedFollower(entry, follower)}
                     class:punctuation={isPunctuation(follower.word)}
-                  >{#if entry.followers.length > 1}<span class="threshold">{follower.threshold}</span>|{/if}<span class="follower-word">{follower.word}</span></span>
+                    >{#if entry.followers.length > 1}<span class="threshold"
+                        >{follower.threshold}</span
+                      >|{/if}<span class="follower-word">{follower.word}</span
+                    ></span
+                  >
                 {/each}
               </span>
             </div>
@@ -398,16 +426,23 @@
             <span
               class="token highlight-first"
               class:punctuation={isPunctuation(currentEntry.prefix)}
-            >{currentEntry.prefix}</span>
+              >{currentEntry.prefix}</span
+            >
             {#if currentEntry.followers.length > 1}
               <span>
-                --- roll {currentEntry.numDice} d10{currentEntry.numDice > 1 ? "s" : ""}...
+                --- roll {currentEntry.numDice} d10{currentEntry.numDice > 1
+                  ? "s"
+                  : ""}...
               </span>
             {:else}
               <span>--- only one option</span>
             {/if}
           {:else if phase === "rolling" && currentEntry}
-            <span>Rolling {currentEntry.numDice} d10{currentEntry.numDice > 1 ? "s" : ""}...</span>
+            <span
+              >Rolling {currentEntry.numDice} d10{currentEntry.numDice > 1
+                ? "s"
+                : ""}...</span
+            >
             <span class="dice-value rolling">{currentDiceRoll}</span>
           {:else if phase === "rolled" && currentEntry}
             {#if currentEntry.followers.length > 1}
@@ -418,23 +453,29 @@
                 {#if findWordForRoll(currentEntry, currentDiceRoll)}
                   <span
                     class="token highlight-second"
-                    class:punctuation={isPunctuation(findWordForRoll(currentEntry, currentDiceRoll) || "")}
-                  >{findWordForRoll(currentEntry, currentDiceRoll)}</span>
+                    class:punctuation={isPunctuation(
+                      findWordForRoll(currentEntry, currentDiceRoll) || "",
+                    )}>{findWordForRoll(currentEntry, currentDiceRoll)}</span
+                  >
                 {/if}
               {/if}
             {:else}
               <span>Only option:</span>
               <span
                 class="token highlight-second"
-                class:punctuation={isPunctuation(currentEntry.followers[0].word)}
-              >{currentEntry.followers[0].word}</span>
+                class:punctuation={isPunctuation(
+                  currentEntry.followers[0].word,
+                )}>{currentEntry.followers[0].word}</span
+              >
             {/if}
           {:else if phase === "writing" && currentWord}
             <span>Writing to output...</span>
           {:else if isComplete}
             <span class="complete-message">Generation complete!</span>
           {:else}
-            <span class="placeholder">Click an entry to start, or press Play</span>
+            <span class="placeholder"
+              >Click an entry to start, or press Play</span
+            >
           {/if}
         </div>
       </div>

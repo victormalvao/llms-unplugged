@@ -2,8 +2,7 @@
 title: LLMs Unplugged for ACT teachers
 date: 2026-03-18
 author: Ben Swift
-description:
-  A hands-on workshop for ACT educators at the Hedley Beare Centre on 18 March
+description: A hands-on workshop for ACT educators at the Hedley Beare Centre on 18 March
 ---
 
 _A tech-free guide to understanding and teaching AI._

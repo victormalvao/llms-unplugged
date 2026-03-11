@@ -30,10 +30,7 @@
       <tr>
         <th scope="col"></th>
         {#each vocabulary as word}
-          <th
-            scope="col"
-            class:punctuation={word === "." || word === ","}
-          >
+          <th scope="col" class:punctuation={word === "." || word === ","}>
             <code>{word}</code>
           </th>
         {/each}

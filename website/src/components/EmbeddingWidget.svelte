@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { getTrainingText, setTrainingText } from "../lib/stores/trainingText.svelte";
+  import {
+    getTrainingText,
+    setTrainingText,
+  } from "../lib/stores/trainingText.svelte";
   import { parseTokens, getVocabulary, buildBigramModel } from "../lib/tokens";
   import { manhattanDistance, buildDistanceMatrix } from "../lib/distance";
   import FullscreenWrapper from "./FullscreenWrapper.svelte";
@@ -68,7 +71,9 @@
       <div class="widget-section">
         <div class="section-header">
           Bigram grid
-          <span class="section-hint">click a row to see its embedding vector</span>
+          <span class="section-hint"
+            >click a row to see its embedding vector</span
+          >
         </div>
         <div class="section-content">
           <BigramGrid
@@ -85,12 +90,7 @@
         <div class="widget-section">
           <div class="section-header">Vector comparison</div>
           <div class="section-content">
-            <VectorComparison
-              {vocabulary}
-              {model}
-              {selectedRows}
-              {distance}
-            />
+            <VectorComparison {vocabulary} {model} {selectedRows} {distance} />
           </div>
         </div>
       {/if}
@@ -98,11 +98,7 @@
       <div class="widget-section">
         <div class="section-header">Distance matrix</div>
         <div class="section-content">
-          <DistanceMatrix
-            {vocabulary}
-            {matrix}
-            {selectedPair}
-          />
+          <DistanceMatrix {vocabulary} {matrix} {selectedPair} />
         </div>
       </div>
     </div>

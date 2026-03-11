@@ -60,9 +60,7 @@
         max={PLAYBACK_CONFIG.MAX_STEP_INTERVAL_MS}
         step="50"
         oninput={(e) =>
-          onstepintervalchange(
-            Number((e.target as HTMLInputElement).value),
-          )}
+          onstepintervalchange(Number((e.target as HTMLInputElement).value))}
       />
       <span class="speed-label">Fast</span>
     </div>

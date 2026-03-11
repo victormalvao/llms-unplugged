@@ -1,6 +1,9 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getTrainingText, setTrainingText } from "../lib/stores/trainingText.svelte";
+  import {
+    getTrainingText,
+    setTrainingText,
+  } from "../lib/stores/trainingText.svelte";
   import { parseTokens, getVocabulary, buildBigramModel } from "../lib/tokens";
   import PlaybackSection from "./PlaybackSection.svelte";
   import FullscreenWrapper from "./FullscreenWrapper.svelte";
@@ -27,7 +30,12 @@
   let pickedToken = $state<string | null>(null);
   let shufflingIndex = $state<number | null>(null);
 
-  type Phase = "selecting" | "showing-bucket" | "picking" | "picked" | "writing";
+  type Phase =
+    | "selecting"
+    | "showing-bucket"
+    | "picking"
+    | "picked"
+    | "writing";
   let phase = $state<Phase>("selecting");
 
   let tokens = $derived(parseTokens(trainingText));
@@ -38,7 +46,9 @@
     outputWords.length === 0 ? null : outputWords[outputWords.length - 1],
   );
 
-  let validStarters = $derived(vocabulary.filter((w) => model.hasSuccessors(w)));
+  let validStarters = $derived(
+    vocabulary.filter((w) => model.hasSuccessors(w)),
+  );
 
   interface BucketContents {
     label: string;
@@ -79,7 +89,7 @@
 
   let isPlaying = $state(false);
   let isComplete = $state(false);
-  let stepInterval = $state(DEFAULT_STEP_INTERVAL_MS);
+  let stepInterval: number = $state(DEFAULT_STEP_INTERVAL_MS);
   let abortController: AbortController | null = null;
 
   function play() {
@@ -134,7 +144,8 @@
   async function doStep() {
     if (phase === "selecting") {
       if (outputWords.length === 0 && validStarters.length > 0) {
-        const randomStart = validStarters[Math.floor(Math.random() * validStarters.length)];
+        const randomStart =
+          validStarters[Math.floor(Math.random() * validStarters.length)];
         selectStartWord(randomStart);
       }
       return;
@@ -190,7 +201,8 @@
       resetPlayState();
     }
     if (outputWords.length === 0 && validStarters.length > 0) {
-      const randomStart = validStarters[Math.floor(Math.random() * validStarters.length)];
+      const randomStart =
+        validStarters[Math.floor(Math.random() * validStarters.length)];
       selectStartWord(randomStart);
     }
     play();
@@ -220,7 +232,9 @@
             await doStep();
             if (isComplete) {
               if (loop) {
-                await abortableSleep(stepInterval * PLAYBACK_CONFIG.LOOP_PAUSE_MULTIPLIER);
+                await abortableSleep(
+                  stepInterval * PLAYBACK_CONFIG.LOOP_PAUSE_MULTIPLIER,
+                );
                 resetPlayState();
                 continue;
               }
@@ -275,7 +289,8 @@
             <span
               class="output-word"
               class:latest={i === outputWords.length - 1}
-            >{#if i > 0 && word !== "," && word !== "."}{" "}{/if}{word}</span>
+              >{#if i > 0 && word !== "," && word !== "."}{" "}{/if}{word}</span
+            >
           {/each}
           {#if outputWords.length === 0}
             <span class="placeholder">
@@ -295,14 +310,21 @@
             <div
               class="bucket"
               class:highlighted={bucket.label === currentWord}
-              class:clickable={outputWords.length === 0 && model.hasSuccessors(bucket.label)}
+              class:clickable={outputWords.length === 0 &&
+                model.hasSuccessors(bucket.label)}
               class:dead-end={!model.hasSuccessors(bucket.label)}
               onclick={() => handleBucketClick(bucket.label)}
               role="button"
               tabindex="0"
-              onkeydown={(e) => { if (e.key === "Enter" || e.key === " ") handleBucketClick(bucket.label); }}
+              onkeydown={(e) => {
+                if (e.key === "Enter" || e.key === " ")
+                  handleBucketClick(bucket.label);
+              }}
             >
-              <div class="bucket-label" class:punctuation={isPunctuation(bucket.label)}>
+              <div
+                class="bucket-label"
+                class:punctuation={isPunctuation(bucket.label)}
+              >
                 {bucket.label}
               </div>
               <div class="bucket-contents">
@@ -310,7 +332,9 @@
                   <span
                     class="bucket-token"
                     class:punctuation={isPunctuation(token)}
-                    class:shuffling={bucket.label === currentWord && isPickingFromBucket && i === shufflingIndex}
+                    class:shuffling={bucket.label === currentWord &&
+                      isPickingFromBucket &&
+                      i === shufflingIndex}
                     class:picked={bucket.label === currentWord &&
                       !isPickingFromBucket &&
                       i === shufflingIndex &&
@@ -332,34 +356,36 @@
             <span>Looking in the</span>
             <span
               class="token highlight-first"
-              class:punctuation={isPunctuation(currentWord)}
-            >{currentWord}</span>
+              class:punctuation={isPunctuation(currentWord)}>{currentWord}</span
+            >
             <span>bucket...</span>
           {:else if phase === "picking" && currentWord}
             <span>Picking randomly from the</span>
             <span
               class="token highlight-first"
-              class:punctuation={isPunctuation(currentWord)}
-            >{currentWord}</span>
+              class:punctuation={isPunctuation(currentWord)}>{currentWord}</span
+            >
             <span>bucket...</span>
           {:else if phase === "picked" && pickedToken}
             <span>Picked</span>
             <span
               class="token highlight-second"
-              class:punctuation={isPunctuation(pickedToken)}
-            >{pickedToken}</span>
+              class:punctuation={isPunctuation(pickedToken)}>{pickedToken}</span
+            >
             <span>from the bucket!</span>
           {:else if phase === "writing" && pickedToken}
             <span>Writing</span>
             <span
               class="token highlight-second"
-              class:punctuation={isPunctuation(pickedToken)}
-            >{pickedToken}</span>
+              class:punctuation={isPunctuation(pickedToken)}>{pickedToken}</span
+            >
             <span>to output...</span>
           {:else if isComplete}
             <span class="complete-message">Generation complete!</span>
           {:else}
-            <span class="placeholder">Click a bucket to start, or press Play</span>
+            <span class="placeholder"
+              >Click a bucket to start, or press Play</span
+            >
           {/if}
         </div>
       </div>

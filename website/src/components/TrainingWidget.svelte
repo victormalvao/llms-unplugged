@@ -1,7 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { createPlayback } from "../lib/stores/playback.svelte";
-  import { getTrainingText, setTrainingText } from "../lib/stores/trainingText.svelte";
+  import {
+    getTrainingText,
+    setTrainingText,
+  } from "../lib/stores/trainingText.svelte";
   import { parseTokens, getVocabulary, getBigrams } from "../lib/tokens";
   import PlaybackSection from "./PlaybackSection.svelte";
   import FullscreenWrapper from "./FullscreenWrapper.svelte";
@@ -45,7 +48,12 @@
 
   let highlights = $derived.by(() => {
     if (playback.currentStep === 0 || playback.currentStep > bigrams.length) {
-      return { row: null as string | null, col: null as string | null, tokenIdx: -1, nextIdx: -1 };
+      return {
+        row: null as string | null,
+        col: null as string | null,
+        tokenIdx: -1,
+        nextIdx: -1,
+      };
     }
     const bigram = bigrams[playback.currentStep - 1];
     return {
@@ -101,14 +109,16 @@
           {#if highlights.row}
             <span
               class="token highlight-first"
-              class:punctuation={highlights.row === "." || highlights.row === ","}
+              class:punctuation={highlights.row === "." ||
+                highlights.row === ","}
             >
               {highlights.row}
             </span>
             <span class="arrow">&rarr;</span>
             <span
               class="token highlight-second"
-              class:punctuation={highlights.col === "." || highlights.col === ","}
+              class:punctuation={highlights.col === "." ||
+                highlights.col === ","}
             >
               {highlights.col}
             </span>

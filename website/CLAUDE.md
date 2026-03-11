@@ -13,6 +13,9 @@ demonstrations.
 - Svelte 5 (interactive components using runes)
 - MDX (lessons with embedded components)
 - TypeScript
+- pnpm (package manager)
+- oxfmt (JS/TS formatting) + Prettier (Astro/Svelte/MD/CSS formatting)
+- oxlint (linting)
 - Vitest (testing)
 
 ### Project structure
@@ -22,7 +25,7 @@ demonstrations.
 - `src/content/news/` - news markdown files (content collection)
 - `src/components/` - Astro and Svelte components
 - `src/layouts/` - page layouts (Base, Page, Lesson, News)
-- `src/lib/` - shared utilities, stores, and config
+- `src/lib/` - shared utilities and stores
 - `src/styles/` - global CSS
 - `public/` - static assets (images, favicon, CNAME)
 
@@ -39,8 +42,8 @@ demonstrations.
 
 ## Development
 
-- `npm run dev` - dev server with hot reload
-- `npm run build` - production build to `dist/`
-- `npm run test` - run tests
+- `pnpm run dev` - dev server with hot reload
+- `pnpm run build` - production build to `dist/`
+- `pnpm run test` - run tests
 
 Whenever the linter/checker reports warnings or errors, fix them.

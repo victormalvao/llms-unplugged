@@ -26,13 +26,15 @@ const processedData = data.map((row) => row.map(processCell));
       </tr>
     </thead>
     <tbody>
-      {processedData.map((row) => (
-        <tr>
-          {row.map((cell) => (
-            <td set:html={cell || "&nbsp;"} />
-          ))}
-        </tr>
-      ))}
+      {
+        processedData.map((row) => (
+          <tr>
+            {row.map((cell) => (
+              <td set:html={cell || "&nbsp;"} />
+            ))}
+          </tr>
+        ))
+      }
     </tbody>
   </table>
 </div>

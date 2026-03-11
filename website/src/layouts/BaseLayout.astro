@@ -34,7 +34,9 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
       href="/feed.xml"
     />
 
-    <title>{title === "LLMs Unplugged" ? title : `${title} | LLMs Unplugged`}</title>
+    <title>
+      {title === "LLMs Unplugged" ? title : `${title} | LLMs Unplugged`}
+    </title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 

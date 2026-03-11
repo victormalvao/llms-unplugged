@@ -67,7 +67,8 @@
     <tbody>
       {#each vocabulary as rowWord}
         <tr
-          class:highlight-row={highlightedRow === rowWord || numericRows.has(rowWord)}
+          class:highlight-row={highlightedRow === rowWord ||
+            numericRows.has(rowWord)}
           class:dead-end={isDeadEnd(rowWord)}
           class:clickable={clickableRows && isRowClickable(rowWord)}
           onclick={() => handleRowClick(rowWord)}
@@ -75,7 +76,8 @@
           <th
             class="row-header"
             scope="row"
-            class:highlight-row={highlightedRow === rowWord || numericRows.has(rowWord)}
+            class:highlight-row={highlightedRow === rowWord ||
+              numericRows.has(rowWord)}
             class:punctuation={rowWord === "." || rowWord === ","}
           >
             {#if showRowIndicator && highlightedRow === rowWord}
@@ -86,8 +88,10 @@
           {#each vocabulary as colWord}
             <td
               class="grid-cell"
-              class:highlight-col={checkHighlightedCol(colWord) && highlightedRow === rowWord}
-              class:highlight-row={highlightedRow === rowWord || numericRows.has(rowWord)}
+              class:highlight-col={checkHighlightedCol(colWord) &&
+                highlightedRow === rowWord}
+              class:highlight-row={highlightedRow === rowWord ||
+                numericRows.has(rowWord)}
               class:current-cell={checkCurrentCell(rowWord, colWord)}
               class:flash={checkCurrentCell(rowWord, colWord)}
             >
@@ -103,30 +107,83 @@
 </div>
 
 <style>
-  .grid-section { overflow-x: auto; }
-  .bigram-grid { border-collapse: collapse; border: 1px solid var(--color-border); font-size: 0.875rem; }
-  .bigram-grid th, .bigram-grid td { padding: 0.5rem; text-align: center; min-width: 3rem; height: 2.5rem; border: 1px solid var(--color-border); }
-  .bigram-grid th { background-color: var(--color-bg-alt); font-weight: 600; }
-  .bigram-grid th.highlight-col { background-color: var(--lm-highlight-medium); }
-  .bigram-grid tr.clickable { cursor: pointer; }
-  .bigram-grid tr.clickable:hover .row-header { background-color: var(--color-brand-soft); }
-  .bigram-grid tr.dead-end { opacity: 0.4; }
-  .bigram-grid tr.highlight-row { background-color: var(--lm-highlight-soft); }
-  .row-header { background-color: var(--color-bg-alt); font-weight: 600; position: relative; }
-  .row-header.highlight-row { background-color: var(--color-brand-soft); }
-  .row-indicator { position: absolute; left: 0.25rem; color: var(--color-brand); }
-  .grid-cell { transition: background-color 0.2s; }
-  .grid-cell.highlight-row { background-color: var(--lm-highlight-soft); }
-  .grid-cell.highlight-col { background-color: var(--lm-highlight-medium); }
-  .grid-cell.current-cell { background-color: var(--lm-highlight-strong); }
-  .grid-cell.flash { animation: cell-flash 0.3s ease-out; }
+  .grid-section {
+    overflow-x: auto;
+  }
+  .bigram-grid {
+    border-collapse: collapse;
+    border: 1px solid var(--color-border);
+    font-size: 0.875rem;
+  }
+  .bigram-grid th,
+  .bigram-grid td {
+    padding: 0.5rem;
+    text-align: center;
+    min-width: 3rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-border);
+  }
+  .bigram-grid th {
+    background-color: var(--color-bg-alt);
+    font-weight: 600;
+  }
+  .bigram-grid th.highlight-col {
+    background-color: var(--lm-highlight-medium);
+  }
+  .bigram-grid tr.clickable {
+    cursor: pointer;
+  }
+  .bigram-grid tr.clickable:hover .row-header {
+    background-color: var(--color-brand-soft);
+  }
+  .bigram-grid tr.dead-end {
+    opacity: 0.4;
+  }
+  .bigram-grid tr.highlight-row {
+    background-color: var(--lm-highlight-soft);
+  }
+  .row-header {
+    background-color: var(--color-bg-alt);
+    font-weight: 600;
+    position: relative;
+  }
+  .row-header.highlight-row {
+    background-color: var(--color-brand-soft);
+  }
+  .row-indicator {
+    position: absolute;
+    left: 0.25rem;
+    color: var(--color-brand);
+  }
+  .grid-cell {
+    transition: background-color 0.2s;
+  }
+  .grid-cell.highlight-row {
+    background-color: var(--lm-highlight-soft);
+  }
+  .grid-cell.highlight-col {
+    background-color: var(--lm-highlight-medium);
+  }
+  .grid-cell.current-cell {
+    background-color: var(--lm-highlight-strong);
+  }
+  .grid-cell.flash {
+    animation: cell-flash 0.3s ease-out;
+  }
   @keyframes cell-flash {
-    0% { background-color: var(--color-brand); }
-    100% { background-color: var(--lm-highlight-strong); }
+    0% {
+      background-color: var(--color-brand);
+    }
+    100% {
+      background-color: var(--lm-highlight-strong);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .grid-cell { transition: none; }
-    .grid-cell.flash { animation: none; }
+    .grid-cell {
+      transition: none;
+    }
+    .grid-cell.flash {
+      animation: none;
+    }
   }
 </style>
-

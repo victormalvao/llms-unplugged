@@ -2,35 +2,32 @@
   "name": "llms-unplugged",
   "version": "2.0.0",
   "description": "Static website for LLMs Unplugged teaching resources",
+  "homepage": "https://www.llmsunplugged.org",
+  "license": "MIT",
+  "author": "ANU School of Cybernetics",
   "repository": {
     "type": "git",
     "url": "https://github.com/ANUcybernetics/llms-unplugged"
   },
-  "homepage": "https://www.llmsunplugged.org",
-  "author": "ANU School of Cybernetics",
-  "license": "MIT",
   "type": "module",
-  "engines": {
-    "node": ">=22.12.0"
-  },
   "scripts": {
-    "predev": "npx tsx scripts/copy-cli-templates.ts",
+    "predev": "pnpm exec tsx scripts/copy-cli-templates.ts",
     "dev": "astro dev",
-    "prebuild": "npx tsx scripts/copy-cli-templates.ts",
+    "prebuild": "pnpm exec tsx scripts/copy-cli-templates.ts",
     "build": "astro build",
     "preview": "astro preview",
-    "new": "npx tsx scripts/create-news-item.ts",
-    "build:pdfs": "npx tsx scripts/build-lesson-pdfs.ts",
-    "generate:image": "npx tsx scripts/generate-image.ts",
-    "convert:avif": "npx tsx scripts/convert-images-to-avif.ts",
+    "new": "pnpm exec tsx scripts/create-news-item.ts",
+    "build:pdfs": "pnpm exec tsx scripts/build-lesson-pdfs.ts",
+    "generate:image": "pnpm exec tsx scripts/generate-image.ts",
+    "convert:avif": "pnpm exec tsx scripts/convert-images-to-avif.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
     "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.json",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test"
+    "format": "oxfmt --write '**/*.{js,ts}' && prettier --write '**/*.{astro,svelte,md,mdx,css,json,yaml}'",
+    "format:check": "oxfmt --check '**/*.{js,ts}' && prettier --check '**/*.{astro,svelte,md,mdx,css,json,yaml}'",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.0",
@@ -49,6 +46,7 @@
     "gray-matter": "^4.0.3",
     "jsdom": "^28.0.0",
     "markdown-it": "^14.1.0",
+    "oxfmt": "latest",
     "oxlint": "^1.48.0",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.0",
@@ -58,5 +56,14 @@
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   }
 }
