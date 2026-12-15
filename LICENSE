@@ -1,14 +1,6 @@
-This project uses dual licensing:
+MIT License — notice preserved from the upstream website source
 
-- Source code (Rust files in cli/src/, cli/tests/, and build scripts) is
-  licensed under the MIT License (see below)
-- Documentation and teaching materials (Typst files and generated PDFs in
-  handouts/) are licensed under CC BY-NC-SA 4.0 (see handouts/LICENSE)
-
-================================================================================
-
-MIT License
-
+Copyright (c) 2025 ANU School of Cybernetics
 Copyright (c) 2025 Ben Swift
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
