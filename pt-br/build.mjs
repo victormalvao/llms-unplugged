@@ -65,7 +65,7 @@ edit('src/lib/modules.ts',s=>s
 edit('src/lib/module-sidebar.ts',s=>s.replace('href: `/modules/', 'href: (module.base ?? "") + `/modules/'));
 edit('src/pages/modules/[...slug].astro',s=>s.replace('usedIn={usedIn}','usedIn={[]}'));
 for(const path of ['src/layouts/ModuleLayout.astro','src/components/CardList.astro'])
- edit(path,s=>s.replace(/bases.join\(", "\)/g,'bases.map(b => ({grid:"tabela",cutouts:"cartões",dice:"sorteio",sheets:"folhas",booklet:"livreto"})[b]).join(", ")').replace('sidebarLabel="Activities"','sidebarLabel="Atividades"').replace('>Audience<','>Público<').replace('>Runs on<','>Materiais<').replace('>Duration<','>Duração<').replace('Key idea:','Ideia central:').replace('<CommonHead noindex={noindex} />','<CommonHead noindex={noindex} /><link rel="stylesheet" href="/sim.css" /><link rel="stylesheet" href="/simuladores.css" /><link rel="stylesheet" href="/barra.css" /><script is:inline defer src="/barra.js"></script>'));
+ edit(path,s=>s.replace(/bases.join\(", "\)/g,'bases.map(b => ({grid:"tabela",cutouts:"cartões",dice:"dado ou papéis numerados",sheets:"folhas de busca",booklet:"livreto"})[b]).join(", ")').replace('sidebarLabel="Activities"','sidebarLabel="Atividades"').replace('>Audience<','>Público<').replace('>Runs on<','>Materiais<').replace('>Duration<','>Duração<').replace('Key idea:','Ideia central:').replace('<CommonHead noindex={noindex} />','<CommonHead noindex={noindex} /><link rel="stylesheet" href="/sim.css" /><link rel="stylesheet" href="/simuladores.css" /><link rel="stylesheet" href="/barra.css" /><script is:inline defer src="/barra.js"></script>'));
 edit('src/layouts/ModuleLayout.astro',s=>s.replace('<slot />','<slot /><script is:inline defer src={currentPath.endsWith("/generation/")?"/sorteio.js":currentPath.endsWith("/search-sheets/")?"/folhas.js":"/simuladores.js"}></script>'));
 copy('traducao/simuladores.css' ,root+'/public/simuladores.css');
 for (const file of ['barra.css','barra.js','folhas.js']) copy('traducao/'+file, root+'/public/'+file);
@@ -110,7 +110,10 @@ for(const [key,url] of Object.entries(antigas)){
 const sha=process.env.RENDER_GIT_COMMIT || process.env.GITHUB_SHA || 'local';
 write('dist/versao.json',JSON.stringify({commit:sha}));
 for(const file of ids){
- const page=read('dist/modules/'+file+'/index.html');
+ const path='dist/modules/'+file+'/index.html';
+ const page=read(path).replace(/<title>([^<|]+)<\/title>/,'<title>$1 | LLMs Unplugged</title>');
+ if(!page.includes(' | LLMs Unplugged</title>') || page.includes('adolescentes e adultos')) throw Error('Revise título e público de '+file);
+ write(path,page);
  const marks=['lang="pt-BR"','class="at-sidebar"','id="materiais"','/about/'];
  if(page.includes('href="#simulador"')) marks.push('id="simulador"');
  for(const mark of marks) if(!page.includes(mark))throw Error(file+' sem '+mark);
@@ -118,6 +121,7 @@ for(const file of ids){
 }
 for(const path of ['dist/index.html','dist/modules/index.html']){
  const html=read(path);
+ if(/href="https:\/\/www\.llmsunplugged\.org\/modules\/(training|generation)\/"/.test(html)) throw Error('Use links locais para os fundamentos');
  const links=[...ids.map(id=>'/modules/'+id+'/'),...externas.map(({id})=>'https://www.llmsunplugged.org/modules/'+id+'/')];
  const cards=html.match(/<a [^>]*class="at-card"[^>]*>/g)||[];
  if(cards.length!==links.length || links.some(url=>!cards.some(card=>card.includes('href="'+url+'"')))) throw Error('Confira os cards em '+path);
