@@ -11,7 +11,7 @@
 <li>Para uma turma grande, escolha um texto mais longo. Para economizar papel, imprima duas páginas por folha A4 e separe as duas metades.</li></ul>
 <section id="folhas" class="simulator">
 <h2 class="sim-heading">Prepare as folhas da turma</h2>
-<p>Use o exemplo com seis participantes ou substitua o texto e ajuste a quantidade de folhas. A pontuação também conta. Para que a rodada possa continuar depois do ponto final, o último símbolo faz par com a primeira palavra.</p>
+<p>Use o exemplo com seis participantes ou substitua o texto e ajuste a quantidade de folhas. A pontuação também conta. Em <a href="/modules/training/">Treinamento</a>, a contagem termina no último token. Aqui, ligamos o último token ao primeiro para que a rodada possa continuar. No exemplo, são 23 pares consecutivos e mais um par do ponto final para “Bia”, totalizando 24 pares.</p>
 <label for="texto-folhas">Texto da turma</label>
 <textarea id="texto-folhas" rows="4" maxlength="20000">Bia joga bola. Caio joga bola. Ana joga vôlei. Bia lê livros. Caio lê gibis. Ana lê livros.</textarea>
 <label for="total-folhas">Número de folhas</label>
@@ -22,10 +22,10 @@
 </section>
 <h2 id="rodada">Como jogar</h2>
 <ol><li>Peça a alguém que leia qualquer par da folha, começando pelo termo em destaque. Escreva os dois no quadro, mesmo que apareça um nome raro ou um sinal de pontuação.</li>
-<li>Diga em voz alta o último termo escrito. Quem o encontrar em destaque levanta a mão. A cor ajuda a procurar, mas é preciso conferir a escrita.</li>
+<li>Diga em voz alta o último termo escrito. Quem o encontrar em destaque levanta a mão. Se estiverem em duplas, apenas uma pessoa por folha levanta a mão. A cor ajuda a procurar, mas é preciso conferir a escrita.</li>
 <li>Espere todos procurarem. Numere as mãos levantadas e sorteie um número entre elas, por exemplo, usando papéis dobrados. A pessoa sorteada lê apenas o termo ao lado.</li>
-<li>Acrescente esse termo à frase e volte ao passo 2. Mantenha os pares disponíveis para as próximas rodadas. Depois de uma ou duas frases, cerca de 15 palavras, leia o resultado em voz alta.</li></ol>
-<p><strong>Uma mão por pessoa.</strong> Se houver mais de uma ocorrência na mesma folha, use a primeira que encontrar. Nesse caso, o sorteio por mãos pode mudar as proporções. Para preservar as chances exatas, numere e sorteie todas as ocorrências, inclusive as da mesma folha. Se ninguém levantar a mão, confira a pontuação e as folhas ausentes. Se necessário, recomece com outro par.</p>
+<li>Acrescente esse termo à frase e volte ao passo 2. Mantenha os pares disponíveis para as próximas rodadas. Ao completar uma ou duas frases, leia o resultado em voz alta. Se não aparecer um ponto final, pare depois de cerca de 15 palavras.</li></ol>
+<p><strong>Uma mão por folha.</strong> Se houver mais de uma ocorrência na mesma folha, use a primeira que encontrar. Nesse caso, o sorteio por mãos pode mudar as proporções. Para preservar as chances exatas, numere e sorteie todas as ocorrências, inclusive as da mesma folha. Se ninguém levantar a mão, confira a pontuação e as folhas ausentes. Se necessário, recomece com outro par.</p>
 <h2>O que a turma acabou de fazer?</h2>
 <ul><li>Cada palavra ou sinal de pontuação é um <strong>token</strong> nesta atividade.</li>
 <li>Os pares distribuídos pelas folhas fazem o papel dos <strong>parâmetros</strong> do modelo.</li>

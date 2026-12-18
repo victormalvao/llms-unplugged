@@ -26,7 +26,7 @@
       <section id="materiais" aria-labelledby="lista-materiais">
         <h2 id="lista-materiais">Materiais</h2>
         <ul>
-          <li>A tabela de bigramas da lição de Treinamento (modelo-base).</li>
+          <li>A tabela de Treinamento ou uma cópia feita com estes dados do modelo-base. Copie a linha “joga” do exemplo resolvido. Registre também “bia” → “joga” (8), “bola” → ponto (4), “vôlei” → ponto (2), “cartas” → ponto (1), “xadrez” → ponto (1) e ponto → “bia” (7).</li>
           <li>Papel quadriculado ou uma tabela desenhada à mão, lápis, cartões iguais para sortear e um texto curto sobre jogos de mesa.</li>
         </ul>
       </section>
@@ -36,8 +36,8 @@
         <ol>
           <li>Separe o modelo-base e não altere suas contagens originais.</li>
           <li>Imagine que um centro comunitário, uma escola ou um grupo de moradores organizará uma tarde de jogos de mesa. Queremos que o modelo dos registros de lazer de Bia favoreça esse novo assunto. Use este texto fictício: Bia joga cartas. Bia joga cartas. Bia joga xadrez.</li>
-          <li>Faça uma segunda tabela com as mesmas colunas do modelo-base e apenas as linhas necessárias ao novo texto. Conte os pares segundo o método da lição de Treinamento. Mantenha as duas tabelas separadas. Neste exemplo, todas as palavras do novo texto já fazem parte do vocabulário do modelo-base.</li>
-          <li>Para gerar palavras, consulte a linha do token atual nas duas tabelas. Some as contagens da base e da camada para cada alternativa; célula ausente vale zero. Monte cartões em quantidade igual aos pesos combinados, embaralhe e sorteie. Comece por bia e termine ao sortear um ponto final, como na lição Amostragem.</li>
+          <li>Faça uma segunda tabela com as mesmas colunas do modelo-base e apenas as linhas necessárias ao novo texto. Passe as palavras para minúsculas e conte cada ponto como um token separado. Para cada par consecutivo, marque uma ocorrência na linha do primeiro token e na coluna do segundo. Inclua os pares entre frases, sem ligar o último ponto ao início. Mantenha as duas tabelas separadas. Neste exemplo, todas as palavras do novo texto já fazem parte do vocabulário do modelo-base.</li>
+          <li>Para gerar palavras, consulte a linha do token atual nas duas tabelas. Para cada alternativa, multiplique a contagem da camada pelo peso escolhido e some o resultado à contagem da base. Uma célula ausente vale zero. Monte cartões em quantidade igual aos pesos combinados, embaralhe e sorteie. Comece por bia e termine ao sortear um ponto final, como na lição Amostragem.</li>
           <li>Compare três configurações: peso 0 (somente a base), peso 1 (base mais camada) e peso 2 (base mais o dobro da camada). Multiplique apenas as contagens da camada antes de somar. Se quiser reduzir seu efeito, peso 0,5 é outro desafio: depois da soma, multiplique todos os pesos por 2 para preparar cartões inteiros sem alterar as probabilidades.</li>
         </ol>
       </section>

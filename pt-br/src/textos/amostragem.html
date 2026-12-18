@@ -26,7 +26,7 @@
       <section aria-labelledby="materiais">
         <h2 id="materiais">Materiais</h2>
         <ul>
-          <li>A tabela de bigramas construída na lição de Treinamento.</li>
+          <li>A tabela da atividade de <a href="/modules/training/">Treinamento</a>. Se começar por aqui, use a linha “joga” do exemplo resolvido. Depois de “bia” vem sempre “joga”. Depois de “bola”, “vôlei”, “cartas” ou “xadrez” vem sempre um ponto final.</li>
           <li>Papel, lápis e cartões de mesmo tamanho (podem ser pedaços de papel reaproveitado). Não é necessário ter dados de jogo, celular ou computador.</li>
         </ul>
       </section>
@@ -35,7 +35,7 @@
         <h2 id="atividade-1-temperatura">Atividade 1 — temperatura</h2>
         <ol>
           <li>Prepare os oito cartões da temperatura 1: quatro com bola, dois com vôlei, um com cartas e um com xadrez. Dobre ou vire todos para que não seja possível distinguir as palavras. Embaralhe, sorteie um cartão, registre a palavra e devolva-o ao conjunto.</li>
-          <li>Repita cinco vezes, sempre começando na linha joga. Prepare os quatro cartões da temperatura 4 e repita o procedimento mais cinco vezes. Anote os resultados em duas colunas, uma para cada temperatura. Se houver tempo, teste também a temperatura 2.</li>
+          <li>Faça mais quatro sorteios para completar cinco, sempre começando na linha “joga”. Prepare os quatro cartões da temperatura 4 e repita o procedimento mais cinco vezes. Anote os resultados em duas colunas, uma para cada temperatura. Se houver tempo, teste também a temperatura 2.</li>
           <li>Para gerar uma frase, comece com bia. A tabela indica joga como a única continuação. Sorteie o token seguinte de acordo com a temperatura escolhida, use o token sorteado como próximo prefixo e consulte sua linha. Quando sair ponto final, encerre a frase. Pare também se não houver opções ou depois de dez tokens, para evitar uma sequência sem fim.</li>
         </ol>
         
@@ -43,7 +43,7 @@
 
       <section aria-labelledby="atividade-2-regras-de-selecao">
         <h2 id="atividade-2-regras-de-selecao">Atividade 2 — regras de seleção</h2>
-        <p>Além da temperatura, podemos restringir ou priorizar as alternativas. Na temperatura 1, repita a geração de uma frase com pelo menos duas regras a seguir, anotando o nome da regra e o resultado. As duas primeiras já bastam para a atividade principal.</p>
+        <p>Além da temperatura, podemos restringir ou priorizar as alternativas. Na temperatura 1, repita a geração de uma frase com pelo menos duas regras a seguir, anotando o nome da regra e o resultado. As duas primeiras já bastam para a atividade principal. O simulador oferece as três primeiras regras e o sorteio ponderado. Experimente as demais em papel.</p>
         <ul>
           <li>Escolha mais provável (greedy, também chamada de decodificação gulosa): escolha a palavra de maior contagem. Nesta atividade, se houver empate, sorteie apenas entre as mais frequentes.</li>
           <li>Top-k (k opções mais prováveis): mantenha as k alternativas de maior contagem e sorteie entre elas com os pesos restantes. Na linha joga, com k = 2, ficam bola e vôlei. Se houver empate no limite, esta brincadeira inclui os empatados, podendo manter mais de k opções.</li>
