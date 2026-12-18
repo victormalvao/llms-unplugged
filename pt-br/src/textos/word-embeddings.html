@@ -1,0 +1,53 @@
+<section aria-labelledby="vetor">
+  <h2 id="vetor">Como representar uma palavra com números?</h2>
+  <p>Tradução de referência de Helena Vilar Martins · <a href="https://hackmd.io/@04_jSOaZRb2UHX-pkPd1uA/ByP2-WVQGx">Representações vetoriais de palavras</a></p>
+  <p>Cada linha da tabela de bigramas é uma lista de números, ou <strong>vetor</strong>. Ela registra quantas vezes cada palavra veio em seguida. A coluna mostra o outro lado da história, ou seja, quais palavras vieram antes.</p>
+  <p>Neste modelo de papel, a linha funciona como uma impressão digital numérica do contexto. Palavras que ocupam posições parecidas podem ter vetores próximos. Será que dá para trocar uma pela outra na frase?</p>
+</section>
+<section aria-labelledby="exemplo-vetores">
+  <h2 id="exemplo-vetores">Exemplo resolvido</h2>
+  <p>“O gato sentou. O cachorro sentou. O gato correu. O cachorro dormiu.”</p>
+  <p>“Gato” e “cachorro” aparecem depois de “o”. Ambos podem vir antes de “sentou”. Troque um pelo outro em todo o texto e leia em voz alta. “O cachorro correu. O gato dormiu.” A história mudou, mas as frases ainda funcionam em português.</p>
+  <h3>Uma distância calculada à mão</h3>
+  <p>Use a mesma ordem de colunas nas duas linhas. Aqui a ordem é <code>o | gato | sentou | . | cachorro | correu | dormiu</code>. Cada célula vazia vale zero.</p>
+  <ul>
+    <li><strong>gato</strong> → <code>0 0 1 0 0 1 0</code></li>
+    <li><strong>cachorro</strong> → <code>0 0 1 0 0 0 1</code></li>
+    <li><strong>sentou</strong> → <code>0 0 0 2 0 0 0</code></li>
+  </ul>
+  <p>Subtraia as contagens célula por célula, tome o valor absoluto de cada diferença e some os resultados. Essa soma é a <strong>distância de Manhattan</strong>.</p>
+  <p>Entre “gato” e “cachorro”, só as colunas “correu” e “dormiu” diferem. A conta fica <code>0 + 0 + 0 + 0 + 0 + 1 + 1 = 2</code>. Entre “gato” e “sentou”, a distância é <strong>4</strong>.</p>
+  <p>Quanto menor o resultado, mais parecidas são as linhas. Essa medida considera apenas o que vem <em>depois</em> da palavra. Duas palavras podem ter distância zero e receber palavras anteriores completamente diferentes.</p>
+</section>
+
+<section id="materiais">
+  <h2>Materiais</h2>
+  <p>Papel, lápis e uma <a href="/modules/training/">tabela de bigramas</a> preenchida. Se você tem recortes, agrupe-os pela primeira palavra e conte as continuações para montar a tabela. Use uma tela por dupla para a conferência opcional no simulador.</p>
+</section>
+
+<section aria-labelledby="pratica-vetores">
+  <h2 id="pratica-vetores">Atividade em duplas</h2>
+  <p>Use o texto da turma ou este exemplo de uma feira de bairro. “A banca vende manga. A barraca vende manga. A banca oferece pastel. A barraca oferece caldo.” Escreva em minúsculas e conte o ponto final como uma unidade separada.</p>
+  <h3>1. Encontre as palavras gêmeas</h3>
+  <p>Observem as linhas e as colunas da tabela. Quais palavras são seguidas pelas mesmas palavras? Quais aparecem depois das mesmas palavras? Anotem a aposta em uma dupla de palavras antes de calcular as distâncias.</p>
+  <h3>2. Faça o teste da troca</h3>
+  <p>Troquem as duas palavras entre si em todas as frases e leiam o resultado. A frase ainda funciona? Agora tentem trocar um substantivo por um verbo, como “banca” e “vende”. O que mudou?</p>
+  <h3>3. Preencha a matriz de distâncias</h3>
+  <ol>
+    <li>Desenhem uma segunda tabela com os mesmos cabeçalhos da primeira. Esta vai registrar a distância entre cada par de linhas.</li>
+    <li>Calculem a distância entre as palavras escolhidas e façam o mesmo com outro par que pareça bem diferente.</li>
+    <li>Escrevam os resultados nos cruzamentos correspondentes. A diagonal vale zero, pois cada linha é idêntica a si mesma. Como a distância de A até B é a mesma de B até A, basta calcular uma metade da tabela.</li>
+    <li>Confiram no simulador os pares do exemplo dos animais. Para investigar outro texto, usem as mesmas regras de contagem. Procurem um par com distância zero que ninguém tenha previsto.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="conferencia-vetores">
+  <h2 id="conferencia-vetores">Conferência rápida</h2>
+  <details><summary>Qual é a distância entre “banca” e “barraca”?</summary><p>Zero. Cada uma é seguida uma vez por “vende” e uma vez por “oferece”. As colunas também coincidem, pois ambas vêm duas vezes depois de “a”.</p></details>
+  <details><summary>“Correu” e “dormiu” têm o mesmo significado?</summary><p>Não. Apesar da distância zero, só sabemos que cada uma veio uma vez antes do ponto final. Acrescentar “O gato correu rápido.” altera essa comparação.</p></details>
+  <h3>Para quem facilita</h3>
+  <p>Experimente a frase “A manga caiu na manga da camisa”. Pergunte quantos sentidos de “manga” a turma percebe e quantas linhas a tabela reserva para essa palavra.</p>
+  <p>Nos modelos atuais, os vetores chamados <em>embeddings</em> são aprendidos durante o treinamento. As representações internas também podem mudar conforme a frase. Na tabela de papel, cada palavra tem uma única linha de contagens, mesmo quando aparece com sentidos diferentes.</p>
+  <p><a href="https://www.llmsunplugged.org/modules/word-embeddings/">Atividade original em inglês</a> · Ben Swift, Cybernetic Studio, ANU</p>
+</section>
+<section class="simulator" id="simulador" data-simulator="embedding"></section>

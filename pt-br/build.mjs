@@ -36,34 +36,53 @@ edit('src/site-config.ts',s=>s.replace(/  links: \[[\s\S]*?\],/,read('traducao/m
 `);
 edit('src/pages/404.astro',s=>s.replace('Page not found','Página não encontrada').replaceAll("The page you're looking for doesn't exist.",'Não encontramos esta página.').replace('Back to homepage','Voltar ao início').replace(/<script>[\s\S]*?<\/script>/,''));
 edit('src/pages/index.astro' ,s=>s.replace('Understand AI by building it from scratch, with pen, paper, and dice','Entenda a IA com papel, lápis e dados').replace(/Hands-on teaching resources[\s\S]*?required\./,'Construa um modelo de linguagem à mão e descubra como ele escolhe a próxima palavra. Sem precisar programar.').replace(/Workshop participants.*?die/,'Participantes em volta de uma mesa com cartões e um dado').replace('  <UpcomingSessions titled />','').replace(/<p class="intro-text">[\s\S]*?<\/p>/,read('traducao/intro.html')).replace('Where do you want to start?','Por onde você quer começar?').replace(/<Card href="\/educators\/"[\s\S]*?<\/BaseLayout>/,read('traducao/portas.html')));
-edit('src/pages/modules/index.astro',s=>s.replace(/<PageLayout[\s\S]*?(?=<h2 id="fundamentals")/,read('traducao/catalogo.html')).replace('>Fundamentals<','>Fundamentos<').replace('>Extensions<','>Extensões<').replace(/These can be done[\s\S]*?work\./,'Use o modelo da etapa anterior para experimentar outras formas de escolher a próxima palavra.').replace(/  <h3 id="scaling-up"[\s\S]*?(?=  <h3 id="shaping-behaviour")/,'').replace(/  <h3 id="looking-inside"[\s\S]*?(?=<\/PageLayout>)/,''));
-edit('src/lib/topics.ts',s=>s.replace('Shaping behaviour','Como mudar o comportamento do modelo').replace(/Change what a model.*?output\./,'Experimente mudar a regra de sorteio sem alterar o texto de treinamento.'));
+edit('src/pages/modules/index.astro',s=>s.replace(/<PageLayout[\s\S]*?(?=<h2 id="fundamentals")/,read('traducao/catalogo.html'))
+ .replace('>Fundamentals<','>Fundamentos<').replace('>Extensions<','>Extensões<')
+ .replace(/These can be done[\s\S]*?work\./,'Depois dos fundamentos, escolha uma atividade conforme a pergunta que deseja investigar.'));
+edit('src/lib/topics.ts',s=>s.split('export const topicLabels')[0]+read('traducao/temas.ts'));
 edit('src/lib/modules.ts',s=>s.replace('"Fundamentals"','"Fundamentos"').replace('"Extensions"','"Extensões"'));
 edit('src/pages/modules/[...slug].astro',s=>s.replace('usedIn={usedIn}','usedIn={[]}'));
 for(const path of ['src/layouts/ModuleLayout.astro','src/components/CardList.astro'])
  edit(path,s=>s.replace(/bases.join\(", "\)/g,'bases.map(b => ({grid:"tabela",cutouts:"cartões",dice:"sorteio"})[b]).join(", ")').replace('sidebarLabel="Activities"','sidebarLabel="Atividades"').replace('>Audience<','>Público<').replace('>Runs on<','>Materiais<').replace('>Duration<','>Duração<').replace('Key idea:','Ideia central:').replace('<CommonHead noindex={noindex} />','<CommonHead noindex={noindex} /><link rel="stylesheet" href="/sim.css" /><link rel="stylesheet" href="/simuladores.css" /><link rel="stylesheet" href="/barra.css" /><script is:inline defer src="/barra.js"></script>'));
-edit('src/layouts/ModuleLayout.astro',s=>s.replace('<slot />','<slot /><script is:inline defer src={currentPath.includes("weighted-randomness")?"/sorteio.js":"/simuladores.js"}></script>'));
+edit('src/layouts/ModuleLayout.astro',s=>s.replace('<slot />','<slot /><script is:inline defer src={currentPath.endsWith("/generation/")?"/sorteio.js":"/simuladores.js"}></script>'));
 copy('traducao/simuladores.css' ,root+'/public/simuladores.css');
 for (const file of ['barra.css','barra.js']) copy('traducao/'+file, root+'/public/'+file);
 edit('src/pages/about.mdx',s=>s.replace(/title: About[\s\S]*?---/,'title: Sobre e créditos\ndescription: Contribuições para a versão em português do Brasil.\n---').replace('# About','# Sobre e créditos').replace(/_LLMs Unplugged_ is[\s\S]*/,read('traducao/creditos.md')));
-for(const [id,name] of Object.entries({'weighted-randomness':'sorteio',training:'treinamento',sampling:'amostragem'})){
- const lesson=read('src/textos/'+name+'.html').replaceAll('href="./index.html"','href="/modules/training/"');
- write(root+'/src/content/modules/'+id+'.mdx',read('traducao/'+id+'.mdx')+'\n\n<div class="lesson" set:html={'+JSON.stringify(lesson)+'} />\n');
+const atividades = {
+ training:'treinamento',generation:'sorteio','pretrained-generation':'pretrained-generation',
+ 'more-context':'more-context','agentic-ai':'agentic-ai',sampling:'amostragem',
+ 'fine-tuning':'fine-tuning','in-context-learning':'in-context-learning','word-embeddings':'word-embeddings'
+};
+const ids=Object.keys(atividades);
+for(const [id,name] of Object.entries(atividades)){
+ const lesson=read('src/textos/'+name+'.html');
+ const meta=read('traducao/'+id+'.mdx');
+ const next=ids[ids.indexOf(id)+1];
+ const link=next?'[Próxima atividade →](/modules/'+next+'/)':'[Voltar ao catálogo](/modules/)';
+ write(root+'/src/content/modules/'+id+'.mdx',meta+'\n\n<div class="lesson" set:html={'+JSON.stringify(lesson)+'} />\n\n'+link+'\n');
 }
-copy('../website/src/assets/images/hero-weighted-randomness.avif',root+'/src/assets/images/hero-weighted-randomness.avif');
-edit('src/lib/hero-image-alts.ts',s=>s.replace(/("hero-grid-training":)/,'"hero-weighted-randomness": "Sorteio ponderado", $1'));
 run('run','build');
 rmSync('dist',{recursive:true,force:true});
 copy(root+'/dist','dist');
-for(const [key,url] of Object.entries({atividades:'modules',treinamento:'modules/training',sorteio:'modules/weighted-randomness',amostragem:'modules/sampling',sobre:'about'}))
- write('dist/'+key+'.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>LLMs Unplugged</title><script>location.replace("/'+url+'/".concat(location.hash))</script><a href="/'+url+'/">Continuar</a></html>');
+const aliases={atividades:'modules',treinamento:'modules/training',sorteio:'modules/generation',amostragem:'modules/sampling',sobre:'about',lora:'modules/fine-tuning'};
+const antigas={'weighted-randomness':'generation','in-context-memory':'in-context-learning#memoria','induction-heads':'in-context-learning#inducao',lora:'fine-tuning'};
+function redirect(file,dest){
+ const [path,anchor]=dest.split('#');
+ const url='/'+path+'/';
+ write('dist/'+file,'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>LLMs Unplugged</title><script>location.replace("'+url+'"+(location.hash||"'+(anchor?'#'+anchor:'')+'"))</script><a href="'+url+'">Continuar</a></html>');
+}
+for(const [key,url] of Object.entries(aliases))redirect(key+'.html',url);
+for(const [key,url] of Object.entries(antigas)){
+ mkdirSync('dist/modules/'+key,{recursive:true});
+ redirect('modules/'+key+'/index.html','modules/'+url);
+}
 const sha=process.env.RENDER_GIT_COMMIT || process.env.GITHUB_SHA || 'local';
 write('dist/versao.json',JSON.stringify({commit:sha}));
-for(const file of ['training','weighted-randomness','sampling']){
+for(const file of ids){
  const page=read('dist/modules/'+file+'/index.html');
- for (const mark of ['lang="pt-BR"','class="at-sidebar"','id="simulador"','id="materiais"','/about/']){
-   if(!page.includes(mark)) throw Error(file+' sem '+mark);
- }
- if(page.indexOf('id="materiais"')>page.indexOf('id="simulador"'))throw Error('Ordem da atividade: '+file);
+ const marks=['lang="pt-BR"','class="at-sidebar"','id="materiais"','/about/'];
+ if(page.includes('href="#simulador"')) marks.push('id="simulador"');
+ for(const mark of marks) if(!page.includes(mark))throw Error(file+' sem '+mark);
+ if(page.includes('id="simulador"') && page.indexOf('id="materiais"')>page.indexOf('id="simulador"'))throw Error('Ordem da atividade: '+file);
 }
-if((read('dist/modules/index.html').match(/class="at-card"/g)||[]).length!==3)throw Error('Confira o catálogo');
+if((read('dist/modules/index.html').match(/class="at-card"/g)||[]).length!==ids.length)throw Error('Confira o catálogo');

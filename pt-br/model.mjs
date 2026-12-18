@@ -195,3 +195,22 @@ export function formatOutput(tokens) {
   }
   return result;
 }
+
+export function lookupSentence(pair, digit) {
+  if (!Number.isInteger(pair) || pair < 0 || pair > 99 ||
+      !Number.isInteger(digit) || digit < 0 || digit > 9)
+    throw new RangeError('Use os números de 00 a 99 e de 0 a 9.');
+  const animal = pair < 60 ? 'gato' : 'cachorro';
+  const verb = digit < (pair < 60 ? 5 : 2) ? 'sentou' : digit < 8 ? 'correu' : 'dormiu';
+  return {animal, verb, sentence: 'O ' + animal + ' ' + verb + '.'};
+}
+
+export function vectorDistance(model, a, b) {
+  if (!model.has(a) || !model.has(b)) throw new Error('Selecione duas linhas do modelo.');
+  const cells = [...model.keys()].map(word=>{
+    const first = model.get(a).get(word) || 0;
+    const second = model.get(b).get(word) || 0;
+    return [word, first, second, Math.abs(first-second)];
+  });
+  return {cells, distance:cells.reduce((sum, row)=>sum+row[3],0)};
+}

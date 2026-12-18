@@ -1,0 +1,74 @@
+<section aria-labelledby="objetivo">
+        <h2 id="objetivo">Objetivo</h2>
+        <p>Experimentar como adaptar um modelo já treinado a um assunto específico sem apagar as contagens originais. LoRA significa Low-Rank Adaptation (adaptação de baixo posto). Com papel e lápis, simularemos apenas a ideia de manter um modelo-base fixo e usar uma camada separada de adaptação.</p>
+      </section>
+
+      <section aria-labelledby="como-funciona">
+        <h2 id="como-funciona">Como funciona a adaptação com LoRA</h2>
+        <p>Nesta analogia em papel, a tabela original fica intacta. Uma segunda tabela registra os pares do novo texto. Para cada par, somamos à contagem original a nova contagem multiplicada pelo peso da camada. Com peso zero, voltamos ao modelo original.</p><p>Para adaptar o modelo de Bia a uma tarde de jogos de mesa, usamos três frases. “Bia joga cartas. Bia joga cartas. Bia joga xadrez.”</p>
+      </section>
+
+      <section aria-labelledby="exemplo-resolvido">
+        <h2 id="exemplo-resolvido">Exemplo resolvido</h2>
+        <p>Na linha joga, o modelo-base tem: bola 4; vôlei 2; cartas 1; xadrez 1 (total 8).</p>
+        <p>A camada de adaptação tem: bola 0; vôlei 0; cartas 2; xadrez 1 (total 3). A soma base + camada tem: bola 4; vôlei 2; cartas 3; xadrez 2 (total 11).</p>
+        <p>Antes, a chance de sortear cartas depois de joga era 1/8 (12,5%). Depois, passa para 3/11 (aproximadamente 27,3%). O modelo combinado favorece as palavras do novo assunto sem apagar as alternativas já presentes na base.</p>
+        <p>A camada completa também contém bia → joga (3), cartas → ponto final (2), xadrez → ponto final (1) e ponto final → bia (2). A soma é 11 pares, porque o novo texto contém 12 tokens.</p>
+        <p>Com peso 2 na camada, a linha joga passa a bola 4, vôlei 2, cartas 5, xadrez 3 (14 no total). Cartas passa a ter chance 5/14, aproximadamente 35,7%.</p>
+      </section>
+
+      <section aria-labelledby="relacao-com-os-llms-atuais">
+        <h2 id="relacao-com-os-llms-atuais">Relação com os LLMs atuais</h2>
+        <p>No LoRA real, os pesos originais de uma rede neural ficam fixos enquanto são treinadas matrizes menores, cujo produto representa uma atualização de baixo posto dos pesos. Isso pode reduzir a quantidade de parâmetros treináveis no ajuste de uma tarefa. A atividade de somar contagens não realiza essa fatoração: é uma analogia da adaptação separada, não uma implementação de LoRA. Consulte o <a href="https://arxiv.org/abs/2106.09685">artigo original de LoRA</a>.</p>
+      </section>
+
+      <section id="materiais" aria-labelledby="lista-materiais">
+        <h2 id="lista-materiais">Materiais</h2>
+        <ul>
+          <li>A tabela de bigramas da lição de Treinamento (modelo-base).</li>
+          <li>Papel quadriculado ou uma tabela desenhada à mão, lápis, cartões iguais para sortear e um texto curto sobre jogos de mesa.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="atividade-construa-uma-camada-de-adaptacao">
+        <h2 id="atividade-construa-uma-camada-de-adaptacao">Atividade — construa uma camada de adaptação</h2>
+        <ol>
+          <li>Separe o modelo-base e não altere suas contagens originais.</li>
+          <li>Imagine que um centro comunitário, uma escola ou um grupo de moradores organizará uma tarde de jogos de mesa. Queremos que o modelo dos registros de lazer de Bia favoreça esse novo assunto. Use este texto fictício: Bia joga cartas. Bia joga cartas. Bia joga xadrez.</li>
+          <li>Faça uma segunda tabela com as mesmas colunas do modelo-base e apenas as linhas necessárias ao novo texto. Conte os pares segundo o método da lição de Treinamento. Mantenha as duas tabelas separadas. Neste exemplo, todas as palavras do novo texto já fazem parte do vocabulário do modelo-base.</li>
+          <li>Para gerar palavras, consulte a linha do token atual nas duas tabelas. Some as contagens da base e da camada para cada alternativa; célula ausente vale zero. Monte cartões em quantidade igual aos pesos combinados, embaralhe e sorteie. Comece por bia e termine ao sortear um ponto final, como na lição Amostragem.</li>
+          <li>Compare três configurações: peso 0 (somente a base), peso 1 (base mais camada) e peso 2 (base mais o dobro da camada). Multiplique apenas as contagens da camada antes de somar. Se quiser reduzir seu efeito, peso 0,5 é outro desafio: depois da soma, multiplique todos os pesos por 2 para preparar cartões inteiros sem alterar as probabilidades.</li>
+        </ol>
+      </section>
+
+      <section><h2>Desafio — ajuste direto ou camada separada?</h2>
+<p>Em uma cópia da tabela original, some diretamente as contagens do texto de jogos. Compare essa cópia com a combinação de peso 1. Os valores coincidem. Agora retire a camada. Qual das duas formas permite voltar à base sem desfazer nenhuma soma?</p>
+<h3>Como guardar uma mudança em duas tiras</h3>
+<p>Imagine uma outra camada com apenas duas linhas, “joga” e “prefere”, e duas colunas, “cartas” e “xadrez”. A primeira linha acrescenta 2 e 1. A segunda acrescenta 4 e 2. A segunda linha é o dobro da primeira.</p>
+<p>Escreva os fatores das linhas em uma tira (1, 2) e os valores das colunas em outra (2, 1). Multiplique o valor da linha pelo da coluna. Para “prefere” e “cartas”, obtemos 2 × 2 = 4. Recupere as outras três células. Aqui ainda usamos quatro números. Em uma grade de dez por dez com linhas proporcionais, bastariam vinte números para descrever cem células. Com padrões independentes, podemos precisar de mais pares de tiras.</p>
+<h3>Quando os exemplos favorecem elogios</h3>
+<p>Em papel, escreva “Você acertou. Você errou.”. Acrescente uma camada com “Você acertou. Você acertou.”. Compare as chances de “acertou” após “você” antes e depois. Elas passam de 1/2 para 3/4, mesmo sem verificar uma resposta. Discuta por que reforçar a aprovação pode produzir bajulação. Essa mudança de frequência ilustra um risco, sem demonstrar que o modelo avaliou a resposta.</p>
+<p>Desafios adaptados da <a href="https://www.llmsunplugged.org/modules/fine-tuning/">edição atual em inglês</a>. O simulador abaixo permite explorar a soma das camadas com o exemplo de Bia.</p></section>
+<section id="simulador" class="simulator" data-simulator="lora" aria-label="Simulador de LoRA">
+        <noscript><p>O simulador requer JavaScript. Se preferir, siga as instruções da atividade sem usar computador, disponíveis nesta página.</p></noscript>
+      </section>
+
+      <section aria-labelledby="conferencia-rapida">
+        <h2 id="conferencia-rapida">Conferência rápida</h2>
+        <p>Pergunta: qual é a probabilidade de cartas ao retirar a camada? Resposta para quem facilita: volta a 1/8 (12,5%). O modelo-base não foi modificado. Uma adaptação com poucos exemplos pode aumentar a frequência de certos padrões, mas não garante maior qualidade ou confiabilidade das respostas.</p>
+      </section>
+
+      <section aria-labelledby="orientacoes-para-quem-facilita">
+        <h2 id="orientacoes-para-quem-facilita">Orientações para quem facilita</h2>
+        <ul>
+          <li>Peça à turma que faça cinco sorteios independentes da linha joga com cada peso (0, 1 e 2), devolvendo o cartão após cada sorteio. Anote os resultados e compare com as chances calculadas. Uma única rodada não é suficiente para verificar uma distribuição.</li>
+          <li>Pergunte: o que acontece ao desligar a camada? Como poderíamos guardar outra camada para atividades de esporte, feira ou culinária do bairro? Quais termos ficaram mais prováveis? O que pode acontecer se o novo texto não representar bem o assunto?</li>
+          <li>Se alguém somar as contagens diretamente na tabela original, peça que separe as duas folhas. Manter a base intacta permite desativar a camada e comparar diferentes adaptações sem reconstruir a tabela original.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="origem-e-licenca">
+        <h2 id="origem-e-licenca">Origem e licença</h2>
+        <p>Adaptado de LoRA, LLMs Unplugged, de Ben Swift / Cybernetic Studio (ANU). Tradução e contextualização em português brasileiro; a analogia foi distinguida do método neural. Preserve a atribuição e as condições da licença da fonte.</p>
+        <p><a href="https://github.com/victormalvao/llms-unplugged/blob/de254c47001a96da9443593517d22fcc3ba3c3c1/website/src/content/lessons/lora.mdx">Fonte — LoRA (versão consultada)</a></p>
+      </section>

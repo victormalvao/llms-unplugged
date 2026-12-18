@@ -4,9 +4,13 @@
 <p>Uma turma vai escolher o sabor do sorvete. Cinco pessoas preferem baunilha, três preferem chocolate e duas preferem morango. Como fazer um sorteio que leve em conta essas preferências?</p>
 <p>Coloque os dez votos em um saco. A chance de tirar baunilha é de 5 em 10 (50%). Chocolate tem 30% e morango, 20%. Baunilha é o resultado mais provável, mas qualquer sabor pode sair.</p>
 <h2>O que isso tem a ver com a IA?</h2>
-<p>Ao gerar um texto, um modelo pode sortear a próxima palavra entre várias opções com probabilidades diferentes. Na próxima atividade, vamos construir uma tabela que fornece esses pesos.</p></section>
-<section id="materiais"><h2>Materiais</h2><p>Dez papéis do mesmo tamanho, uma caneta e um saco opaco.</p></section>
+<p>Ao gerar um texto, um modelo pode sortear a próxima palavra entre várias opções com probabilidades diferentes. A tabela de <a href="/modules/training/">Treinamento</a> fornece esses pesos. Para gerar uma frase, use a última palavra escrita para escolher a linha da próxima consulta.</p></section>
+<section id="materiais"><h2>Materiais</h2><p>Uma folha de registro, dez papéis do mesmo tamanho, uma caneta e um saco opaco.</p></section>
 <section><h2>Atividade em grupo</h2><ol><li>Escrevam os sabores nos papéis nas quantidades do exemplo e dobrem todos da mesma forma.</li><li>Misturem e tirem um papel sem olhar. Anotem o resultado e devolvam o papel antes do próximo sorteio.</li><li>Repitam dez vezes. Comparem os resultados com as chances previstas. O que acontece se a turma fizer mais cem sorteios?</li></ol></section>
+<section><h2>Da escolha de sabores à geração de frases</h2>
+<p>Complemento da versão brasileira com o modelo de Bia. A tabela começa com “bia → joga”. Depois de “joga”, temos quatro ocorrências de “bola”, duas de “vôlei”, uma de “cartas” e uma de “xadrez”. Cada uma dessas palavras leva ao ponto final.</p>
+<ol><li>Vire os papéis e prepare oito cartões com essas quatro opções, nas quantidades indicadas.</li><li>Escreva “Bia”. A única continuação é “joga”. Registre essa palavra e sorteie um cartão. Se sair “vôlei”, escreva “Bia joga vôlei.”</li><li>Devolva o cartão, misture e gere cinco frases. Compare as frequências com os pesos da tabela. Por que é possível repetir a mesma frase?</li></ol>
+<p>Para testar com outras regras, abra <a href="/modules/sampling/#simulador">Amostragem</a>, escolha “bia” como token anterior e gere uma frase.</p></section>
 <section class="simulator" id="simulador"><h2 class="sim-heading">Sorteio de sabores</h2><p>Cada rodada repõe o cartão escolhido. Compare a frequência observada com a chance de cada sabor.</p>
 <div id="sabores"></div><div class="sim-actions"><button class="sim-button primary" data-n="1">Sortear uma vez</button><button class="sim-button" data-n="100">Sortear 100 vezes</button><button class="sim-button" data-n="0">Reiniciar</button></div><output aria-live="polite"></output></section>
 <h2>Conferência rápida</h2><details><summary>Em dez sorteios, baunilha precisa sair cinco vezes?</summary><p>Não. A chance é de 50% a cada tentativa. Em poucas rodadas, a frequência observada pode ficar bem diferente desse valor.</p></details>

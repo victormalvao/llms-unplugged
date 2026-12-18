@@ -1,6 +1,6 @@
 // Simuladores educacionais locais. Nenhum texto é enviado à rede.
 import {
-  DEFAULT_TEXT, ADAPTATION_TEXT, tokenize, getVocabulary, buildModel, getRow,
+  lookupSentence, vectorDistance, DEFAULT_TEXT, ADAPTATION_TEXT, tokenize, getVocabulary, buildModel, getRow,
   temperatureWeights, filterOptions, chooseWeighted, combineModels, formatOutput,
 } from "./model.mjs";
 
@@ -428,7 +428,63 @@ function lora(root) {
   updateModels("joga");
 }
 
-const simulations = { training, sampling, lora };
+function pretrained(root) {
+  const numbers = n => Array.from({length:n},(_,i)=>String(i).padStart(n===100?2:1,'0'));
+  const pair = select(numbers(100),'58'), digit = select(numbers(10),'6');
+  const out = element('div',{class:'sim-output',role:'status'});
+  function render(){
+    const {animal,verb,sentence}=lookupSentence(Number(pair.value),Number(digit.value));
+    out.replaceChildren(element('p',{},pair.value+' → '+animal+' · '+digit.value+' → '+verb),
+      element('strong',{},sentence));
+  }
+  pair.onchange=digit.onchange=render;
+  root.append(element('h2',{class:'sim-heading'},'Consulte o modelo pronto'),
+    element('p',{},'Reproduza os números de sua dupla ou sorteie uma nova sequência.'),
+    element('div',{class:'sim-controls'},control('Primeiro sorteio (00 a 99)',pair),control('Segundo sorteio (0 a 9)',digit)),
+    element('div',{class:'sim-actions'},button('Sortear uma frase',()=>{
+      pair.selectedIndex=Math.floor(Math.random()*100);
+      digit.selectedIndex=Math.floor(Math.random()*10);
+      render();
+    },true),button('Voltar ao exemplo',()=>{pair.value='58';digit.value='6';render()})),out);
+  render();
+}
+
+function embedding(root) {
+  const example='O gato sentou. O cachorro sentou. O gato correu. O cachorro dormiu.';
+  const input=textarea(example,3);
+  const a=select([]),b=select([]);
+  const status=textStatus(), result=element('div',{class:'sim-display'});
+  let model;
+  function compare(){
+    const {cells,distance}=vectorDistance(model,a.value,b.value);
+    showStatus(status,'Distância de Manhattan entre “'+a.value+'” e “'+b.value+'” = '+distance);
+    result.replaceChildren(table(['Continuação',a.value,b.value,'Diferença absoluta'],cells,
+      'Contagens por palavra seguinte'));
+  }
+  function update(){
+    try{
+      const tokens=tokenize(input.value);
+      model=buildModel(tokens);
+      const words=[...model.keys()];
+      if(words.length<2 || words.length>32) throw new Error('Use de 2 a 32 tokens diferentes.');
+      const first=model.has(a.value)?a.value:model.has('gato')?'gato':words[0];
+      const second=model.has(b.value)?b.value:model.has('cachorro')?'cachorro':words.find(w=>w!==first);
+      setOptions(a,words,first);setOptions(b,words,second);
+      a.disabled=b.disabled=false;compare();
+    }catch(error){
+      a.disabled=b.disabled=true;result.replaceChildren();showStatus(status,error.message,true);
+    }
+  }
+  a.onchange=b.onchange=compare;
+  input.oninput=update;
+  root.append(element('h2',{class:'sim-heading'},'Compare duas palavras'),
+    control('Texto de treinamento',input,'Troque o exemplo por um texto curto da turma.'),
+    element('div',{class:'sim-controls'},control('Primeira palavra',a),control('Segunda palavra',b)),
+    button('Restaurar exemplo',()=>{input.value=example;a.value=b.value='';update()}),status,result);
+  update();
+}
+
+const simulations = { training, sampling, lora, pretrained, embedding };
 function initialize() {
   for (const root of document.querySelectorAll("[data-simulator]")) {
     const init = simulations[root.dataset.simulator];

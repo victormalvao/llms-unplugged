@@ -1,0 +1,33 @@
+<section>
+  <h2>Como usar um modelo pronto</h2>
+  <p>Você pode gerar texto sem treinar o modelo por conta própria. Na atividade de <a href="/modules/training/">Treinamento</a>, você conta pares de palavras. Aqui, alguém já fez a contagem e organizou as chances em uma tabela de consulta, como as de um livreto de modelo pré-treinado.</p>
+  <p>Procure a palavra atual, sorteie um número, escolha a próxima palavra e repita. Quanto maior a faixa de números de uma opção, maior a chance de ela sair. Se houver uma única opção, escreva-a diretamente.</p>
+  <h2>Exemplo resolvido</h2>
+  <p>Neste pequeno modelo, cada símbolo ♦ pede um dígito de 0 a 9. Para ♦♦, o primeiro dígito representa as dezenas e o segundo, as unidades. Por exemplo, 0 seguido de 7 vale 07.</p>
+  <ul>
+    <li><strong>o</strong> ♦♦ — de 00 a 59, gato. De 60 a 99, cachorro.</li>
+    <li><strong>gato</strong> ♦ — de 0 a 4, sentou. De 5 a 7, correu. De 8 a 9, dormiu.</li>
+    <li><strong>cachorro</strong> ♦ — de 0 a 1, sentou. De 2 a 7, correu. De 8 a 9, dormiu.</li>
+    <li><strong>sentou, correu ou dormiu</strong> — escreva o ponto final e encerre a frase.</li>
+  </ul>
+  <p>Comece com “O”. Os dígitos 5 e 8 formam 58, que está na faixa de “gato”. Consulte a linha de “gato”. Se sair 6, escolha “correu”. Essa palavra só admite o ponto final. O resultado é <strong>“O gato correu.”</strong></p>
+</section>
+<section id="materiais">
+  <h2>Materiais</h2>
+  <p>Papel, lápis, a tabela acima e um dado de dez faces numeradas de 0 a 9. Também vale usar dez papéis iguais, um para cada dígito. Devolva cada papel e misture antes do próximo sorteio.</p>
+</section>
+<section>
+  <h2>Atividade em duplas</h2>
+  <ol>
+    <li>Uma pessoa consulta a tabela e a outra sorteia e registra os dígitos. Combinem a ordem das dezenas e unidades antes de começar.</li>
+    <li>Escrevam “O” e gerem uma frase até o ponto final. Repitam cinco vezes e anotem cada sequência de dígitos.</li>
+    <li>Troquem de função. Quem agora consulta a tabela deve reconstruir uma frase usando apenas os dígitos registrados pela dupla.</li>
+    <li>Comparem os resultados. Que animais e ações parecem ter aparecido nos exemplos de treinamento? É possível recuperar as frases originais com certeza?</li>
+  </ol>
+  <h2>Conferência rápida</h2>
+  <details><summary>Se os dígitos forem 6, 0 e 6, qual frase será gerada?</summary><p>“O cachorro correu.” O número 60 já pertence à faixa de “cachorro”. Nessa linha, o 6 indica “correu”.</p></details>
+  <h2>Para quem facilita</h2>
+  <p>Peça que a dupla explique o que mudou entre as rodadas. A tabela permanece igual. Os sorteios podem variar. No mesmo modelo de papel, repetir a palavra inicial e os sorteios reproduz a frase. A atividade ilustra a separação entre treinamento e geração. Os grandes modelos de linguagem armazenam parâmetros numéricos e usam um contexto muito maior.</p>
+  <p>Tradução de referência de <a href="https://hackmd.io/@FXRxrcbfRsqIC7C_H-PyEg/Sk3VBYNXGl">Anna Luisa</a>. Na adaptação, a tabela em português substitui o livreto externo e uniformiza os sorteios de 0 a 9. <a href="https://www.llmsunplugged.org/modules/pretrained-generation/">Atividade original em inglês</a>.</p>
+</section>
+<section class="simulator" id="simulador" data-simulator="pretrained"></section>

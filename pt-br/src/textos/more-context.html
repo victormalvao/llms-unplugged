@@ -1,0 +1,43 @@
+<section>
+  <h2>O que muda quando olhamos duas palavras?</h2>
+  <p>Um bigrama só considera a palavra imediatamente anterior. Em vez de perguntar “o que vem depois desta palavra?”, um modelo de trigramas pergunta “o que vem depois destas duas palavras, nesta ordem?”. Cada registro contém as duas palavras anteriores e a próxima.</p>
+  <h2>Exemplo resolvido</h2>
+  <p>Considere as frases “Bia joga vôlei. Caio joga xadrez.”. Trabalhe em letras minúsculas e trate cada ponto como uma unidade separada, chamada <em>token</em>.</p>
+  <ul>
+    <li><strong>Bigrama.</strong> Depois de “joga”, há uma ocorrência de “vôlei” e uma de “xadrez”. Mesmo começando com “Bia joga”, o sorteio pode produzir “Bia joga xadrez”.</li>
+    <li><strong>Trigrama.</strong> Depois de “bia joga”, só aparece “vôlei”. Depois de “caio joga”, só aparece “xadrez”. Com esse texto curto, o trigrama tende a repetir o que leu.</li>
+  </ul>
+  <p>Mais contexto permite distinguir as duas pessoas. O custo é guardar mais combinações. Com dez tokens diferentes, há até dez linhas possíveis para o contexto de um bigrama e até cem pares possíveis para o contexto de um trigrama. Muitos desses pares podem nunca aparecer.</p>
+</section>
+<section id="materiais">
+  <h2>Materiais</h2>
+  <p>Papel, lápis, uma moeda e uma folha extra por dupla. Use as duas frases do exemplo e copie os dois modelos abaixo. Eles fazem o papel dos livretos da atividade original.</p>
+</section>
+<section>
+  <h2>Atividade 1 — compare os modelos</h2>
+  <p>As setas indicam as continuações possíveis. As duas opções de “joga” têm a mesma frequência.</p>
+  <ul>
+    <li><strong>Modelo A.</strong> bia → joga, caio → joga, joga → vôlei ou xadrez, vôlei → ponto, xadrez → ponto.</li>
+    <li><strong>Modelo B.</strong> bia joga → vôlei, caio joga → xadrez, joga vôlei → ponto, joga xadrez → ponto.</li>
+  </ul>
+  <ol>
+    <li>Divida a folha em duas colunas. Comece com “Bia joga” nas duas. Na primeira, consulte o modelo A usando a última palavra. Se houver duas opções, use cara para “vôlei” e coroa para “xadrez”. Pare no ponto final.</li>
+    <li>Na outra coluna, consulte o modelo B usando as duas últimas palavras. Ao escrever uma nova palavra, desloque a janela uma posição. Por exemplo, “bia joga” passa a “joga vôlei”.</li>
+    <li>Gere mais quatro frases com cada modelo, alternando Bia e Caio. Qual coluna permite frases que não estavam no texto inicial? Em qual delas foi preciso sortear?</li>
+  </ol>
+  <h2>Atividade 2 — construa a tabela de trigramas</h2>
+  <ol>
+    <li>Escreva a sequência completa <code>bia joga vôlei . caio joga xadrez .</code> e desenhe quatro colunas para a primeira, a segunda e a terceira unidade e a contagem.</li>
+    <li>Leia as três primeiras unidades e registre uma ocorrência. Avance uma posição de cada vez até o fim. Se a mesma tripla voltar a aparecer, aumente sua contagem.</li>
+    <li>Inclua as triplas que cruzam a separação das frases. Confira se a soma das contagens é seis. Na atividade anterior, paramos no ponto e por isso não usamos todas as linhas.</li>
+    <li>Acrescente “Bia joga xadrez.” e atualize a tabela. Observe quais escolhas aparecem depois de “bia joga”. Se um par não tiver continuação, volte uma posição ou escolha outro par inicial.</li>
+  </ol>
+  <h2>Desafio — a grade de salto</h2>
+  <p>Podemos guardar as pistas das duas posições separadamente. Para cada tripla, marque a segunda unidade → terceira na grade comum e a primeira → terceira na grade de salto. Para gerar, some as duas linhas, opção por opção.</p>
+  <p>Experimente com <code>o gato sentou . o cachorro correu .</code>. A linha “gato” da grade comum dá um voto a “sentou”. A linha “o” da grade de salto dá um voto a “sentou” e um a “correu”. Para “o gato”, o total é dois votos para “sentou” e um para “correu”. Sorteie entre três papéis com essas palavras e compare com a previsão do trigrama.</p>
+  <h2>Conferência rápida</h2>
+  <details><summary>Por que a grade de salto pode gerar “O gato correu”?</summary><p>“Correu” apareceu duas posições depois de “o”. A grade de salto preserva essa pista sem guardar qual animal estava no meio. O trigrama conserva a informação do par completo.</p></details>
+  <h2>Para quem facilita</h2>
+  <p>Peça exemplos de pares em que a combinação importa, como “Rio de” antes de “Janeiro”. Discuta quando as pistas separadas podem enganar. A grade de salto é uma aproximação de contexto em papel. A atenção dos modelos atuais aprende a atribuir pesos às relações entre tokens.</p>
+  <p>Tradução de referência de <a href="https://hackmd.io/@FXRxrcbfRsqIC7C_H-PyEg/HJeVjSFN7fl">Anna Luisa</a>. A adaptação usa modelos em português para a comparação inicial e preserva o exemplo da grade de salto. <a href="https://www.llmsunplugged.org/modules/more-context/">Atividade original em inglês</a>.</p>
+</section>

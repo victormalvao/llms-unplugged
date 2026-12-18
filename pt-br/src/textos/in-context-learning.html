@@ -1,0 +1,70 @@
+<section aria-labelledby="contexto">
+  <h2 id="contexto">Como o texto já escrito ajuda a escolher a próxima palavra?</h2>
+  <p>Um modelo de bigramas consulta apenas a palavra imediatamente anterior. Mencione um cachorro e, duas palavras depois, o modelo já perdeu essa pista. A folha à sua frente, porém, guarda tudo o que você já escreveu. Esse é o <strong>contexto</strong>.</p>
+  <p>Vamos usar duas regras para consultar a folha. A primeira ajuda a completar um padrão inventado. A segunda ajuda a manter o assunto da história. Em ambos os casos, a tabela de treinamento continua intacta.</p>
+</section>
+
+<section aria-labelledby="inducao">
+  <h2 id="inducao">Indução — o que veio em seguida da última vez?</h2>
+  <p>Tradução de referência de Helena Vilar Martins · <a href="https://hackmd.io/@04_jSOaZRb2UHX-pkPd1uA/HyeadUQQzg">Cabeças de indução</a></p>
+  <p>Leia o que já escreveu de trás para a frente. Procure a ocorrência anterior mais recente da palavra atual. A palavra que veio logo depois dela é a sua <strong>candidata de indução</strong>, uma forte sugestão para a próxima palavra.</p>
+  <h3>Exemplo resolvido</h3>
+  <p>Leia esta sequência com uma lacuna no final.</p>
+  <p><code>lua cinco maçã lua cinco maçã lua cinco ___</code></p>
+  <p>A palavra atual é <strong>cinco</strong>. Na ocorrência anterior, ela foi seguida por <strong>maçã</strong>. Copie “maçã”. Se repetir o procedimento, a próxima palavra será “lua” e, depois, “cinco”. A sequência se completa mesmo que o modelo de Bia nunca tenha visto essas palavras. A pista veio da própria folha.</p>
+</section>
+
+<section aria-labelledby="memoria">
+  <h2 id="memoria">Memória de curto prazo — o que apareceu recentemente?</h2>
+  <p>Tradução de referência de Helena Vilar Martins · <a href="https://hackmd.io/@04_jSOaZRb2UHX-pkPd1uA/HJhQ3Cfmfx">Memória em contexto</a></p>
+  <p>Guarde uma lista das últimas oito palavras que escreveu. Ao escolher a próxima palavra, dê um pequeno bônus às candidatas que também estejam nessa lista. A memória só altera o peso de opções que o modelo já oferece.</p>
+  <h3>Exemplo resolvido</h3>
+  <p>Suponha que, depois de “o”, a tabela ofereça três opções com os seguintes pesos. Entre elas, apenas “cachorro” apareceu recentemente.</p>
+  <ul>
+    <li><strong>gato</strong> mantém o peso 3.</li>
+    <li><strong>cachorro</strong> recebe um bônus de 3. Seu peso passa de 1 para 4.</li>
+    <li><strong>sol</strong> mantém o peso 1.</li>
+  </ul>
+  <p>Antes do bônus, a chance de “cachorro” era 1 em 5 (20%). Agora são 4 em 8 (50%). Em oito cartões, escreva “gato” três vezes, “cachorro” quatro vezes e “sol” uma vez. O cachorro passou a ser o favorito, mas as outras opções continuam possíveis.</p>
+</section>
+
+<section id="materiais">
+  <h2>Materiais</h2>
+  <p>Papel, lápis, um dado comum e cartões iguais para os sorteios. Use a tabela de <a href="/modules/training/">Treinamento</a> ou copie estas regras do modelo de Bia.</p>
+  <ul>
+    <li>Depois de “bia” vem “joga”.</li>
+    <li>Depois de “joga”, sorteie entre quatro cartões de “bola”, dois de “vôlei”, um de “cartas” e um de “xadrez”.</li>
+    <li>Depois de qualquer um desses jogos vem o ponto final. Após o ponto, recomece com “bia”.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="pratica-inducao">
+  <h2 id="pratica-inducao">Atividade 1 — complete um padrão</h2>
+  <ol>
+    <li>Escreva <code>bola bia cartas bola bia cartas bola bia</code>. Tente completar mais três palavras copiando sempre o que veio após a ocorrência anterior mais recente da palavra atual.</li>
+    <li>Volte à sequência inicial e faça o mesmo usando apenas a tabela de Bia. Que palavra vem depois de “bia” em cada caso?</li>
+    <li>Agora combine as duas regras. Procure a candidata de indução. Se houver uma, lance o dado. De 1 a 4, copie a candidata. Com 5 ou 6, consulte a tabela. Se não houver candidata, use a tabela diretamente.</li>
+    <li>Acrescente cada resultado à folha antes de gerar o seguinte. Pare após oito escolhas. Marque onde o padrão mudou.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="pratica-memoria">
+  <h2 id="pratica-memoria">Atividade 2 — mantenha o assunto</h2>
+  <ol>
+    <li>Comece com “Bia joga cartas. Bia joga…”. Complete a frase e gere mais quatro frases com os oito cartões originais. Devolva o cartão e embaralhe após cada sorteio.</li>
+    <li>Volte ao mesmo começo. Sublinhe as últimas oito palavras disponíveis, sem contar os pontos. Dessa vez, sempre que chegar a “joga”, acrescente um cartão extra para cada jogo sublinhado, mesmo que o jogo apareça várias vezes na lista.</li>
+    <li>Sorteie, escreva o resultado e retire os cartões extras antes da próxima rodada. Atualize as oito palavras sublinhadas ao escrever. Complete cinco frases ao todo, como na primeira rodada.</li>
+    <li>Compare as duas versões. Quantas vezes “cartas” reapareceu? Experimente um bônus de três cartões por jogo lembrado. Em que momento manter o assunto começa a gerar repetições?</li>
+  </ol>
+  <p>Um sorteio isolado pode contrariar a tendência. Compare os resultados de várias duplas e também as probabilidades antes de cada sorteio.</p>
+</section>
+
+<section aria-labelledby="conferencia">
+  <h2 id="conferencia">Conferência rápida</h2>
+  <details><summary>Por que a primeira atividade pode produzir “bia cartas”?</summary><p>A indução copia da sequência escrita. Nela, a ocorrência anterior de “bia” era seguida por “cartas”. Na tabela original, “bia” só pode ser seguida por “joga”. A regra de memória também respeita essa restrição.</p></details>
+  <details><summary>Qual é a chance inicial de “cartas” na segunda rodada?</summary><p>O único jogo sublinhado é “cartas”. Com um cartão extra, há dois cartões de “cartas” entre nove, em vez de um entre oito. As contagens originais continuam iguais.</p></details>
+  <h3>Para quem facilita</h3>
+  <p>Peça à turma que explique onde ficou guardado o padrão inventado. Em seguida, retire a folha e mantenha só a tabela. Que pistas desapareceram?</p>
+  <p>As regras são analogias para duas ideias dos modelos de linguagem atuais. Algumas <strong>cabeças de indução</strong> ajudam a recuperar continuações de padrões anteriores. A <strong>atenção</strong> aprende a atribuir importância às partes relevantes do contexto. A lista fixa de oito palavras e os bônus em cartões são simplificações para a atividade.</p>
+  <p><a href="https://www.llmsunplugged.org/modules/in-context-learning/">Atividade original em inglês</a> · Ben Swift, Cybernetic Studio, ANU</p>
+</section>
