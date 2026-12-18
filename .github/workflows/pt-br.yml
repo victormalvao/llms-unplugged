@@ -1,0 +1,78 @@
+name: PT-BR • Testes e produção
+on:
+  push:
+    branches: [develop-pt-br, mvp-pt-br]
+  pull_request:
+    branches: [develop-pt-br, mvp-pt-br]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: pt-br-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pt-br
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.14.0'
+          cache: npm
+          cache-dependency-path: pt-br/package-lock.json
+      - run: npm ci
+      - run: node --test
+      - run: npm run build
+      - name: Conferir versão e páginas
+        run: |
+          test "$(jq -r .commit dist/versao.json)" = "$GITHUB_SHA"
+          test -s dist/modules/index.html
+          test -s dist/pagefind/pagefind.js
+          test -s dist/simuladores.js
+
+  promover:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop-pt-br' && github.repository == 'victormalvao/llms-unplugged'
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Avançar produção apenas se a revisão testada ainda for a mais recente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          refs="repos/$GITHUB_REPOSITORY/git"
+          test "$(gh api "$refs/ref/heads/develop-pt-br" --jq .object.sha)" = "$GITHUB_SHA"
+          gh api --method PATCH "$refs/refs/heads/mvp-pt-br" -f sha="$GITHUB_SHA" -F force=false
+
+  verificar:
+    needs: [validar, promover]
+    if: always() && !cancelled() && needs.validar.result == 'success' && github.event_name == 'push' && (needs.promover.result == 'success' || github.ref == 'refs/heads/mvp-pt-br')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Confirmar commit e páginas no Render
+        run: |
+          url=https://llms-unplugged-brasil.onrender.com
+          for attempt in {1..60}; do
+            if curl -fsSL --max-time 10 "$url/versao.json?v=$GITHUB_SHA-$attempt" | jq -e --arg sha "$GITHUB_SHA" '.commit == $sha' >/dev/null; then
+              for path in modules modules/weighted-randomness modules/training modules/sampling about; do
+                curl --retry 2 -fsSL --max-time 20 "$url/$path/" -o page.html
+                grep -q 'lang="pt-BR"' page.html
+              done
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::O Render não confirmou a versão esperada."
+          exit 1
