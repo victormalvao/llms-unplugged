@@ -53,6 +53,16 @@ edit('src/pages/modules/index.astro',s=>s.replace(/<PageLayout[\s\S]*?(?=<h2 id=
  .replace(/These can be done[\s\S]*?work\./,'Depois dos fundamentos, faça as extensões na ordem que preferir. Cada uma explora um aspecto diferente dos modelos de linguagem atuais.'));
 edit('src/lib/topics.ts',s=>s.split('export const topicLabels')[0]+read('traducao/temas.ts'));
 edit('src/lib/modules.ts',s=>s.replace('"Fundamentals"','"Fundamentos"').replace('"Extensions"','"Extensões"'));
+// O menu e o catálogo usam as mesmas atividades externas, na ordem de cada tema.
+edit('src/lib/modules.ts',s=>s
+ .replace('modules: Module[];', 'modules: Array<{id:string; data:{title:string}; base?:string}>;')
+ .replace('const inTopic = (t: Topic) => listed.filter((m) => m.data.topic === t);',
+  'const externas = '+JSON.stringify(externas)+';\n'+
+  `const inTopic = (t: Topic) => [
+    ...listed.filter(m=>m.data.topic===t),
+    ...externas.filter(m=>m.topic===t).map(m=>({id:m.id,base:"https://www.llmsunplugged.org",data:{...m,title:m.title+" (EN)"}}))
+  ].sort((a,b)=>a.data.order-b.data.order);`));
+edit('src/lib/module-sidebar.ts',s=>s.replace('href: `/modules/', 'href: (module.base ?? "") + `/modules/'));
 edit('src/pages/modules/[...slug].astro',s=>s.replace('usedIn={usedIn}','usedIn={[]}'));
 for(const path of ['src/layouts/ModuleLayout.astro','src/components/CardList.astro'])
  edit(path,s=>s.replace(/bases.join\(", "\)/g,'bases.map(b => ({grid:"tabela",cutouts:"cartões",dice:"sorteio",sheets:"folhas",booklet:"livreto"})[b]).join(", ")').replace('sidebarLabel="Activities"','sidebarLabel="Atividades"').replace('>Audience<','>Público<').replace('>Runs on<','>Materiais<').replace('>Duration<','>Duração<').replace('Key idea:','Ideia central:').replace('<CommonHead noindex={noindex} />','<CommonHead noindex={noindex} /><link rel="stylesheet" href="/sim.css" /><link rel="stylesheet" href="/simuladores.css" /><link rel="stylesheet" href="/barra.css" /><script is:inline defer src="/barra.js"></script>'));
@@ -111,4 +121,11 @@ for(const path of ['dist/index.html','dist/modules/index.html']){
  const links=[...ids.map(id=>'/modules/'+id+'/'),...externas.map(({id})=>'https://www.llmsunplugged.org/modules/'+id+'/')];
  const cards=html.match(/<a [^>]*class="at-card"[^>]*>/g)||[];
  if(cards.length!==links.length || links.some(url=>!cards.some(card=>card.includes('href="'+url+'"')))) throw Error('Confira os cards em '+path);
+}
+
+const catalogLinks = [...read('dist/modules/index.html').matchAll(/class="at-card" href="([^"]+)"/g)].map(m=>m[1]);
+for(const id of ids){
+ const nav=read('dist/modules/'+id+'/index.html').split('class="at-sidebar"')[1].split('</nav>')[0];
+ const links=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+ if(!nav.includes('>Fundamentos<') || !nav.includes('>Extensões<') || !catalogLinks.length || links.join('|')!==catalogLinks.join('|')) throw Error('Confira a barra lateral de '+id);
 }
