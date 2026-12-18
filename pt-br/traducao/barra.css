@@ -1,0 +1,82 @@
+/* A navegação do tema usa duas seções para treze atividades.
+   No recorte brasileiro os três links formam uma única sequência. */
+@media screen {
+  .at-main > .at-sidebar {
+    padding: 0;
+    font-size: .75rem;
+    counter-reset: atividade;
+  }
+  .at-sidebar-section-title { display:none }
+  .at-sidebar-section + .at-sidebar-section { margin-block-start: .2rem }
+  .at-sidebar-section li { counter-increment: atividade; margin-block: .2rem }
+  .at-sidebar-section a {
+    display:flex;
+    align-items:baseline;
+    gap:.4rem;
+    padding:.65rem .55rem;
+    line-height:1.35;
+    border-inline-start:3px solid transparent;
+    border-radius:0 .25rem .25rem 0;
+  }
+  .at-sidebar-section a::before {
+    content:counter(atividade, decimal-leading-zero);
+    font-size:.68rem;
+    font-variant-numeric:tabular-nums;
+    color:var(--at-text-secondary);
+  }
+  .at-sidebar-section a[aria-current="page"] {
+    border-color:var(--at-accent);
+    color:#efba53;
+    font-weight:650;
+  }
+  .at-sidebar-section a[aria-current="page"]::before { color:inherit }
+  .alternar-atividades {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    min-height:44px;
+    padding:0 .6rem;
+    border:0;
+    border-bottom:1px solid var(--at-border);
+    background:transparent;
+    cursor:pointer;
+    color:var(--at-text);
+    font:inherit;
+    font-weight:650;
+  }
+  .alternar-atividades:hover { color:#efba53; background:var(--at-accent-soft) }
+  .at-sidebar nav[hidden] { display:none }
+}
+@media screen and (width > 1200px) {
+  body:has(.at-sidebar) {
+    --largura-menu: 12rem;
+    --at-sidebar-inset: calc(var(--largura-menu) + 1.5rem);
+  }
+  body:has(.alternar-atividades[aria-expanded=false]) { --largura-menu: 2.2rem; --at-content-width: 54rem }
+  .at-main > .at-sidebar {
+    width:var(--largura-menu);
+    margin-inline-end:1.5rem;
+    top:calc(var(--at-nav-height) + 1rem);
+    max-height:calc(100dvh - var(--at-nav-height) - 2rem);
+    overflow:auto;
+  }
+  .alternar-atividades[aria-expanded=false] {
+    justify-content:center;
+    padding:0;
+    border:1px solid var(--at-border);
+  }
+  .alternar-atividades[aria-expanded=false] span { display:none }
+  .alternar-atividades[aria-expanded=false] svg { transform:rotate(180deg) }
+}
+@media screen and (width <= 1200px) {
+  .at-main > .at-sidebar {
+    display:block;
+    grid-column: content-start / content-end;
+    position:static;
+    width:100%;
+    margin:0 0 1rem;
+  }
+  .alternar-atividades svg { transform:rotate(90deg) }
+  .alternar-atividades[aria-expanded=false] svg { transform:rotate(-90deg) }
+}
