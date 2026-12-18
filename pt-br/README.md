@@ -21,3 +21,12 @@ A prévia serve a pasta compilada em HTTP. Depois de editar, reinicie a prévia.
 - Para atualizar a base, revise a nova árvore oficial em uma branch de desenvolvimento e confira as adaptações antes da produção. A versão original é fixada para evitar mudanças automáticas de autoria e conteúdo.
 
 O Render acompanha mvp-pt-br e executa testes e compilação antes de publicar. O endereço /versao.json informa o commit publicado.
+
+## Produção
+
+1. Desenvolva na branch develop-pt-br. Pull requests para ela passam pela validação sem publicar.
+2. Um push em develop-pt-br dispara .github/workflows/pt-br.yml. O GitHub faz a instalação limpa, executa os testes e verifica páginas e índice de busca.
+3. Após aprovação, a automação avança mvp-pt-br para o commit testado, sem sobrescrever histórico divergente. Se houver divergência, incorpore a produção ao desenvolvimento antes de repetir.
+4. O Render detecta a atualização e reconstrói a versão. A última etapa do workflow verifica o SHA em /versao.json e a resposta das páginas. Alterações diretas em mvp-pt-br iniciam o Render em paralelo com o CI. Use develop-pt-br para garantir a validação prévia.
+
+A versão oficial incorporada fica fixa até uma atualização revisada do código. O fluxo não publica alterações vindas diretamente do repositório australiano.
