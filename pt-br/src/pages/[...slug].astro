@@ -1,0 +1,54 @@
+---
+import sorteio from '../textos/sorteio.html?raw';
+import treinamento from '../textos/treinamento.html?raw';
+import amostragem from '../textos/amostragem.html?raw';
+export function getStaticPaths(){
+ return ['index','atividades','sorteio','treinamento','amostragem','sobre'].map(slug=>({params:{slug:slug==='index'?undefined:slug}}));
+}
+const slug=Astro.params.slug||'index';
+const lessons=[
+ {id:'sorteio',title:'Aleatoriedade ponderada',img:'weighted-randomness',desc:'Sorteie sabores de sorvete e descubra como dar mais chances a uma opção.',author:'Anna Luisa',body:sorteio},
+ {id:'treinamento',title:'Treinamento',img:'grid-training',desc:'Conte pares de palavras nas frases de Bia e construa seu primeiro modelo de linguagem.',author:'Victor Hugo Candido Malvão',body:treinamento},
+ {id:'amostragem',title:'Amostragem',img:'sampling',desc:'Use a tabela de Bia para gerar frases e observe como a temperatura muda o sorteio.',author:'Victor Hugo Candido Malvão',body:amostragem}
+];
+const index=lessons.findIndex(l=>l.id===slug),lesson=lessons[index];
+const menu=[['index','Início'],['atividades','Atividades'],['sobre','Sobre e créditos']];
+const title=lesson?.title||menu.find(m=>m[0]===slug)?.[1];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} | LLMs Unplugged em português</title>
+<link rel="icon" href="./logo.svg"/>
+{['common','hero','sim','site'].map(name=><link rel="stylesheet" href={'./'+name+'.css'}/>)}
+{lesson && <script is:inline defer src={index===0?'./sorteio.js':'./simuladores.js'}></script>}
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<header><nav><a class="brand" href="./index.html"><img src="./logo.svg" alt="" width="32" height="32"/> LLMs Unplugged <small>PT-BR</small></a>
+<div>{menu.map(([id,label])=><a href={'./'+id+'.html'} aria-current={(lesson?'atividades':slug)===id?'page':undefined}>{label}</a>)}</div></nav></header>
+<main id="conteudo">
+{slug==='index' && <>
+<section class="hero"><div class="hero-content"><h1 class="hero-title"><span class="hero-name">LLMs Unplugged</span><span class="hero-text">Entenda a IA com papel, lápis e dados</span></h1>
+<p class="hero-tagline">Construa um modelo de linguagem à mão e descubra como ele escolhe a próxima palavra. Sem precisar programar.</p>
+<div class="hero-actions"><a href="./atividades.html" class="hero-button primary">Começar</a><a href="./sobre.html" class="hero-button secondary">Saiba mais</a></div></div>
+<div class="hero-image"><img src="./index.avif" alt="Participantes de uma oficina trabalhando com papel e lápis"/></div></section>
+<section class="home-content"><h2>Como uma frase ganha a próxima palavra?</h2><p class="intro-text">Imagine que você leu “Bia joga…”. O que viria depois? Bola, vôlei, cartas? Nesta sequência, você vai contar quantas vezes cada opção aparece em um texto e usar essas contagens para criar novas frases.</p>
+<a href="./sorteio.html">Ir para o primeiro sorteio →</a></section></>}
+{slug==='atividades' && <section class="page"><small>LLMs Unplugged · Português do Brasil</small><h1>Atividades</h1><p>Comece pelo sorteio. Depois, use a mesma ideia para construir um modelo e gerar frases. Cada atividade inclui uma prática em papel e um simulador opcional.</p>
+{lessons.map((l,i)=><a class="item" href={'./'+l.id+'.html'}><img src={'./'+l.img+'.avif'} alt=""/><div><small>0{i+1} / 03</small><h2>{l.title} →</h2><p>{l.desc}</p></div></a>)}</section>}
+{lesson && <article class="lesson page"><a href="./atividades.html">← Atividades</a><p><small>Atividade 0{index+1} de 03</small></p><h1>{lesson.title}</h1>
+<p class="lead">{lesson.desc}</p><p class="by">{index===0?'Tradução de referência e exemplo dos sabores':'Tradução e adaptação'} · {lesson.author}</p>
+<div class="jump"><a href="#materiais">Prática em papel</a><a href="#simulador">Simulador</a></div>
+<Fragment set:html={lesson.body}/>
+<div class="next"><a href={index===2?'./atividades.html':'./'+lessons[index+1].id+'.html'}>{index===2?'Voltar às atividades':lessons[index+1].title} →</a></div></article>}
+{slug==='sobre' && <section class="page"><h1>Sobre e créditos</h1><p>O <a href="https://www.llmsunplugged.org/">LLMs Unplugged</a> é um projeto de Ben Swift, do Cybernetic Studio da ANU School of Cybernetics, na Austrália.</p>
+<h2>Versão brasileira</h2><p>Este protótipo independente reúne três atividades para o projeto de extensão de letramento em inteligência artificial da UNIRIO, sob orientação do professor Sean. As explicações usam contagens de pares de palavras para explorar algumas ideias dos modelos de linguagem atuais.</p>
+<h2>Contribuições</h2><p><strong>Anna Luisa</strong> · Tradução de referência de Aleatoriedade ponderada e exemplo do sorteio de sorvetes. A versão deste site abrevia o <a href="https://hackmd.io/@FXRxrcbfRsqIC7C_H-PyEg/r1TQfVTJfg">texto de origem</a> e adapta a dinâmica para cartões.</p>
+<p><strong>Victor Hugo Candido Malvão</strong> · Tradução e adaptação de Treinamento e Amostragem, com o exemplo de Bia. Integração técnica desta versão com apoio de IA.</p>
+<p>Os simuladores foram adaptados para o percurso em português. A seleção cobre parte do material original e está em revisão.</p>
+<h2>Fontes e licença</h2><p><a href="https://github.com/ANUcybernetics/llms-unplugged">Repositório original</a> · <a href="./LICENSE.txt">Código do site (MIT)</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">Materiais didáticos (CC BY-NC-SA 4.0)</a></p></section>}
+</main>
+<footer>LLMs Unplugged · Ben Swift / Cybernetic Studio, ANU <a href="./sobre.html">Adaptação brasileira e créditos</a></footer>
+</body></html>
