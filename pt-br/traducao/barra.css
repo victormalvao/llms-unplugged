@@ -79,3 +79,14 @@
   .alternar-atividades svg { transform:rotate(90deg) }
   .alternar-atividades[aria-expanded=false] svg { transform:rotate(-90deg) }
 }
+
+.lesson .credito-discente {
+  margin-block: 2rem 1.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  display: grid;
+  gap: .25rem;
+  break-inside: avoid;
+  text-align: start;
+}
+.lesson .credito-discente :is(a,p) { font-size: .9em; margin: .25rem 0 0; }

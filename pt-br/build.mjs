@@ -57,9 +57,18 @@ const ids=Object.keys(atividades);
 for(const [id,name] of Object.entries(atividades)){
  const lesson=read('src/textos/'+name+'.html');
  const meta=read('traducao/'+id+'.mdx');
+ const discente=meta.match(/^discente: (.+)$/m)?.[1];
+ if(!discente || !/^[\p{L} .’-]+$/u.test(discente)) throw new Error('Confira o nome do discente em '+id);
+ const nota=id==='generation' ? '<p>O crédito se refere ao sorteio ponderado e ao exemplo dos sorvetes. A geração de texto com Bia é um complemento da versão brasileira.</p>' : '';
+ const credito=`<footer class="credito-discente" id="autoria" aria-label="Créditos da atividade">
+  <strong>Tradução e adaptação</strong>
+  <span>${discente}</span>
+  ${nota}
+  <a href="/about/">Créditos e fontes do projeto</a>
+ </footer>`;
  const next=ids[ids.indexOf(id)+1];
  const link=next?'[Próxima atividade →](/modules/'+next+'/)':'[Voltar ao catálogo](/modules/)';
- write(root+'/src/content/modules/'+id+'.mdx',meta+'\n\n<div class="lesson" set:html={'+JSON.stringify(lesson)+'} />\n\n'+link+'\n');
+ write(root+'/src/content/modules/'+id+'.mdx',meta+'\n\n<div class="lesson" set:html={'+JSON.stringify(lesson+credito)+'} />\n\n'+link+'\n');
 }
 run('run','build');
 rmSync('dist',{recursive:true,force:true});
