@@ -1,0 +1,11 @@
+---
+interface Props {
+  is: "grid" | "ledger" | "cutouts";
+}
+
+const { is } = Astro.props;
+---
+
+<div class={`${is}-only`}>
+  <slot />
+</div>

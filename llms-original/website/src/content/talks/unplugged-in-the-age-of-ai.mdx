@@ -1,0 +1,77 @@
+---
+title: Unplugged in the age of AI
+description:
+  A twenty-minute talk that runs the room as a bigram model of The Cat in the
+  Hat, then puts the paper model's three scales beside a frontier LLM's and asks
+  whether unplugged still matters.
+audience: any audience, 20 to 100 people
+duration: 20 minutes
+flavour: sheets
+status: early-access
+decks:
+  - slug: unplugged-in-the-age-of-ai
+    label: Unplugged in the age of AI (20 min)
+modules:
+  - search-sheets
+heroImage: search-sheets
+listed: false
+order: 21
+---
+
+import UsingTheSlides from "../../components/UsingTheSlides.astro";
+import GlossaryTerm from "../../components/GlossaryTerm.astro";
+
+In this talk the audience holds a [search sheet](/modules/search-sheets/) and
+participates by putting a hand up. The room runs a <GlossaryTerm id="bigram-model">bigram model</GlossaryTerm> of _The Cat in the
+Hat_ for five minutes, maps what it did onto the real vocabulary (<GlossaryTerm id="token">tokens</GlossaryTerm>, <GlossaryTerm id="parameters">parameters</GlossaryTerm>, <GlossaryTerm id="probability-distribution">distribution</GlossaryTerm>, <GlossaryTerm id="weighted-random-sampling">sampling</GlossaryTerm>), sees the
+same model in <GlossaryTerm id="grid">grid</GlossaryTerm> form, and then watches
+three scales (context, training text, learned numbers) grow from the paper
+model to a frontier <GlossaryTerm id="llm">LLM</GlossaryTerm>, without
+pretending the two are the same kind of machine. It ends on the claim that you
+can't build Claude, but twenty minutes of paper and hands in the air makes you
+harder to fool.
+
+We gave it at ANU in August 2026, straight after Tim Bell's introduction to CS
+Unplugged; the Bandura quote it opens with had been on his screen fifteen
+minutes earlier. The deck below keeps the quote as its own opener and drops the
+event-specific close.
+
+## Running order
+
+| Time  | Beat                                         | Slides |
+| ----- | -------------------------------------------- | ------ |
+| 0:00  | the frame: understand, and believe you can   | 1--4   |
+| 3:00  | what you've just been given, then the recipe | 5--6   |
+| 5:00  | run the room                                 | 7      |
+| 11:00 | what just happened; the whole book; the grid | 8--12  |
+| 14:00 | what Claude does differently, at scale       | 13--16 |
+| 18:00 | back to Bandura, the claim, then the QR      | 17--20 |
+
+## You will need
+
+- one <GlossaryTerm id="search-sheets">search sheet</GlossaryTerm> per attendee, sized to the head count: the ready-to-print
+  [Cat in the Hat set](https://pdf.llmsunplugged.org/sheets/the-cat-in-the-hat.pdf)
+  holds 36 sheets (or [A5 two-up](https://pdf.llmsunplugged.org/sheets/the-cat-in-the-hat-2up-a4.pdf)), or
+  deal your own with
+  `llms_unplugged sheets -i data/the-cat-in-the-hat.txt -n 2 --sheets <count>`
+- the brief (page 1 of the PDF) on the lectern; it carries the worked example
+- the deck's annotation layer (⇧W on the board slide) for the generated text,
+  and a scribe if you'd rather not write and talk
+- a projector for the slides
+
+## Before you deliver
+
+- don't hand the sheets out early; they get read, and the "nobody here is
+  holding a story" beat depends on the shuffle
+- the numbers on the "between us we have the whole book" and scale slides are
+  for _The Cat in the Hat_ at n=2; if you swap the corpus, rebuild them with
+  `llms_unplugged build` and read the metadata block
+
+<UsingTheSlides
+  decks={[
+    {
+      slug: "unplugged-in-the-age-of-ai",
+      label: "Unplugged in the age of AI (20 min)",
+    },
+  ]}
+/>

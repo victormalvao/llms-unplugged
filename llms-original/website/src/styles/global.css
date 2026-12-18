@@ -1,0 +1,290 @@
+@import url("./common.css");
+
+:root {
+  color-scheme: dark;
+
+  /* The favicon is a square mark centred in its box; offset by -50% so the
+     content rule passes through its centre. (The theme already pulls the logo
+     left by one --at-content-inset to bring box-left onto the rule; this token
+     is the additive nudge on top of that.) */
+  --at-logo-offset-x: -50%;
+
+  /* Website-specific token: widgets.css references --color-bg (shared with
+     decks, where deck/theme.css provides its own value). */
+  --color-bg: #0a0a0a;
+
+  /* Spacing */
+  --nav-height: 4rem;
+  --content-max-width: 48rem;
+
+  font-size: 20px;
+}
+
+/* Content images - full width */
+.prose img {
+  width: 100%;
+}
+
+/* Below 640px the ANU theme (base.css, @layer at.base) bleeds prose images to
+   the screen edges via a matched negative margin-inline + widened width. Our
+   unlayered width:100% above wins the width half but leaves the negative
+   margins in place, shoving body images off-centre (overhang left, gap right).
+   Cancel the bleed so they stay aligned with the text column and inset hero. */
+@media (width < 640px) {
+  .prose :where(p, figure) > img {
+    margin-inline: 0;
+  }
+}
+
+/* Theme defaults to a symmetric grid: both gutters reserve sidebar-inset so
+   content stays centred whether or not a sidebar is shown. On lesson pages
+   this halves the available content width. Make the sidebar-page grid
+   asymmetric — only the leading gutter holds the sidebar, the trailing gutter
+   collapses to spacing-lg — so content can grow to its natural max. */
+@media (width > 1200px) {
+  body:has(.at-sidebar) {
+    grid-template-columns:
+      [full-start]
+      minmax(calc(var(--at-spacing-lg) + var(--at-sidebar-inset)), 1fr)
+      [inset-start]
+      var(--at-content-inset)
+      [content-start]
+      min(
+        var(--at-content-width),
+        100% - 2 * var(--at-spacing-lg) - var(--at-content-inset) - var(--at-sidebar-inset)
+      )
+      [content-end]
+      minmax(var(--at-spacing-lg), 1fr)
+      [full-end];
+  }
+}
+
+/* The theme hides the sidebar at 768px and below, but a 16rem sidebar beside
+   the content leaves tablets (iPads in either orientation) a column too narrow
+   for the widgets and too narrow for the top nav, which shares it. Hide it up
+   to 1200px, matching the theme's own mobile rule. */
+@media (768px < width <= 1200px) {
+  body:has(.at-sidebar) {
+    --at-sidebar-inset: 0px;
+  }
+
+  body:has(.at-sidebar) .at-main {
+    grid-column: inset-start / content-end;
+  }
+
+  .at-sidebar {
+    display: none;
+  }
+}
+
+/* The theme's one-row nav scrolls its links behind a fade when they don't fit,
+   which between 640px and 900px (every iPad in portrait) hides the last ones,
+   and Safari before 26 draws no fade to say so. Tighten the links there so the
+   row fits from about 744px up. */
+@media (640px <= width < 900px) {
+  .at-nav-links {
+    gap: 0;
+  }
+
+  .at-nav-links a {
+    padding-inline: 0.4rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* A wide table scrolls inside the theme's .at-table-wrap, but nothing shows it
+   does. Scroll shadows: the two local-attached covers move with the content
+   and hide the scroll-attached shadows at whichever end is already in view. */
+.at-table-wrap {
+  background:
+    linear-gradient(to right, var(--at-bg) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--at-bg) 40%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(
+        farthest-side at 0 50%,
+        color-mix(in srgb, var(--at-text) 30%, transparent),
+        transparent
+      )
+      left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(
+        farthest-side at 100% 50%,
+        color-mix(in srgb, var(--at-text) 30%, transparent),
+        transparent
+      )
+      right / 0.75rem 100% no-repeat scroll;
+}
+
+@media (width < 640px) {
+  .at-table-wrap > table {
+    font-size: 0.85em;
+  }
+
+  /* Four or more columns scroll on a phone anyway; a floor on the cell width
+     makes them scroll further instead of breaking "5–6, 7–8" a character at
+     a time. */
+  .at-table-wrap > table:has(th:nth-child(4)) :is(th, td) {
+    min-width: 6rem;
+  }
+}
+
+/* All callouts use site accent (gold) — overrides theme's per-type semantic
+   palette (info=teal, tip=green, warning=amber). Unlayered, so it beats
+   theme's @layer at.components rules. */
+.at-callout {
+  --at-accent: var(--anu-gold);
+  --at-accent-soft: rgb(from var(--anu-gold) r g b / 14%);
+}
+
+/* Tally mark styling */
+.tally {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+/* LM table styling — grid and cutouts share most of this; the grid adds
+   square, centred cells and a highlighted leading column. */
+.lm-grid,
+.lm-cutouts {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+:is(.lm-grid, .lm-cutouts) table {
+  border-collapse: collapse;
+  border: 1px solid var(--at-border);
+  font-size: 0.875rem;
+}
+
+:is(.lm-grid, .lm-cutouts) :is(th, td) {
+  padding: 0.5rem;
+  border: 1px solid var(--at-border);
+}
+
+:is(.lm-grid, .lm-cutouts) th {
+  background-color: var(--at-accent-soft);
+  font-weight: 600;
+}
+
+:is(.lm-grid, .lm-cutouts) td code,
+.lm-grid th code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.lm-grid :is(th, td) {
+  text-align: center;
+  min-width: 3rem;
+  height: 2.5rem;
+}
+
+.lm-grid td:first-child {
+  background-color: var(--at-accent-soft);
+  font-weight: 600;
+}
+
+/* Card lists (lessons, talks, news, the home page): the description and the
+   badge line under a card's title. */
+.card-description {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--at-text-secondary);
+}
+
+.card-badges {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--at-text-secondary);
+}
+
+/* The facts line under a module or lesson title (audience, time, materials). */
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 0;
+  border-block: 1px solid var(--at-divider);
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--at-text-secondary);
+}
+
+.page-meta li {
+  margin: 0;
+}
+
+.page-meta strong {
+  margin-inline-end: 0.35rem;
+  color: var(--at-text);
+}
+
+/* Shared content container. width:100% is load-bearing: .content-container is a
+   grid item of .at-main (a subgrid), and `margin-inline: auto` suppresses grid
+   stretch — so without an explicit width the item sizes to max-content, and a
+   wide prose image balloons it to the 960px max-width, overflowing narrow
+   viewports (was breaking /about and /faq on mobile). A definite width makes it
+   fill the track instead, capped by max-width, with auto margins still centring. */
+.content-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding-block: 2rem;
+}
+
+/* Variant toggle: CSS-only show/hide */
+[data-variant="grid"] :is(.ledger-only, .cutouts-only),
+[data-variant="ledger"] :is(.grid-only, .cutouts-only),
+[data-variant="cutouts"] :is(.grid-only, .ledger-only) {
+  display: none;
+}
+
+/* Print styles */
+.print-wordmark {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm 10mm;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  .print-wordmark {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    font-size: 9pt;
+    line-height: 1.2;
+    text-align: center;
+    padding: 6mm 0 3mm;
+    color: #000;
+    background: #fff;
+    border-bottom: 0.2mm solid #ddd;
+  }
+
+  /* Chrome-hiding (.at-nav/.at-sidebar/.at-footer) and grid collapse now come
+     from the theme's own @media print block (astro-theme-anu >= 0.4.2). Only
+     the site-specific print padding remains here. */
+  .at-main {
+    padding: 8mm !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .prose {
+    margin-top: 18mm;
+  }
+}
+
+/* GitHub source link at the end of the footer meta line (src/lib/source-link.ts). */
+.at-footer-meta .source-link svg {
+  display: inline;
+  vertical-align: -0.125em;
+}

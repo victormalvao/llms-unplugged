@@ -1,0 +1,17 @@
+.simulator {
+  --accent:#efba53; --muted:#c2c2c2; --ink:#fafafa; --surface:#0a0a0a;
+  --line:#393939; --on-accent:#161209; color:var(--ink); color-scheme:dark;
+  font-size:17px; overflow-wrap:anywhere;
+}
+.simulator :is(input,select,textarea,button) {font:inherit}
+.simulator progress {display:block; width:100%; accent-color:var(--accent)}
+.simulator button {cursor:pointer}
+.simulator .sim-field small {color:var(--muted)}
+.simulator .sim-actions button {font-weight:650}
+.simulator .sim-display :is(th,td) {white-space:normal}
+.simulator .sim-table-wrap {overflow:auto}
+@media print {.simulator,.simulator * {color:black!important;background:white!important}
+body:has(.sim-printable) :is(.prose,.lesson)>:not(.simulator):not(.lesson) {display:none!important}}
+#simulador, #materiais { scroll-margin-top: 8rem; }
+.simulator .sim-table-wrap table {width:100%; margin:0}
+.simulator .sim-table-wrap .sim-cell.active {color:var(--on-accent)}

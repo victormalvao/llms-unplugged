@@ -1,0 +1,109 @@
+/* The shared look of the LLMs Unplugged explainer videos: the paper objects on
+   the participant's desk, standing on astromotion's video stage (motion/
+   stage.css: the stage, the caption band, Public Sans) in the ANU brand
+   (brand/video/anu.css). Values copied from website/src/styles/common.css
+   (ground, text) and website/src/decks/theme.css (paper, the tc-N token
+   palette); those files win if these ever disagree. Every composition links
+   this file through its `kit/` symlink to ops/video/_kit. */
+
+@import url("motion/stage.css");
+@import url("brand/video/anu.css");
+
+@font-face { font-family: "Libertinus Serif"; src: url("fonts/LibertinusSerif-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Libertinus Serif"; src: url("fonts/LibertinusSerif-Italic.otf") format("opentype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Libertinus Serif"; src: url("fonts/LibertinusSerif-Semibold.otf") format("opentype"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Libertinus Serif"; src: url("fonts/LibertinusSerif-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; }
+
+:root {
+  /* the stage's tokens, set to the site's: its dark ground and caption size */
+  --video-ground: #0d0d0d;
+  --video-text-2: rgb(255 255 255 / 78%);
+  --video-caption-size: 34px;
+  --video-caption-inset: 96px;
+  --ground: var(--video-ground);
+  --desk: var(--video-ground);       /* the table top: the decks' slide ground (--anu-dark-grey) */
+  --gold: var(--video-accent);       /* --anu-gold */
+  --gold-2: var(--video-accent-2);   /* lighter gold for text on the dark ground */
+  --gold-soft: rgb(190 131 14 / 22%);
+  --text: var(--video-text);
+  --text-2: var(--video-text-2);
+  --muted: rgb(255 255 255 / 56%);
+  --hairline: rgb(255 255 255 / 18%);
+  --paper: #fff;                     /* --paper-ground: white, what the sheets print on */
+  --paper-edge: rgb(0 0 0 / 22%);
+  --ink: #1a1a1a;                    /* --paper-ink */
+  --ink-muted: rgb(0 0 0 / 64%);
+  --pencil: #3a3a3a;                 /* what a participant writes in */
+  --font-ui: var(--video-font);
+  --font-tok: "Libertinus Serif", serif;   /* what the printed sheets and booklets use */
+  /* ledger counters (cli/ledger-palette-four.json, LEDGER_PALETTE in
+     website/src/lib/ledger.ts) */
+  --counter-red: #e50002;
+  --counter-blue: #0043df;
+  --counter-green: #129f01;
+  --counter-yellow: #eab308;
+}
+
+/* the token palette (website/src/decks/theme.css .tc-N); a word is the colour
+   the hash in kit.js gives it, on screen as on paper */
+.tc-0 { --c: oklch(0% 0 0deg); }
+.tc-1 { --c: oklch(62.9% 0.008 145deg); }
+.tc-2 { --c: oklch(57.9% 0.238 29deg); }
+.tc-3 { --c: oklch(38.6% 0.089 62deg); }
+.tc-4 { --c: oklch(61% 0.205 142deg); }
+.tc-5 { --c: oklch(47.2% 0.241 263deg); }
+.tc-6 { --c: oklch(45.2% 0.195 316deg); }
+.tc-7 { --c: oklch(53.4% 0.221 353deg); }
+
+/* ---- paper objects ---- */
+.paper {
+  position: absolute; background: var(--paper); color: var(--ink);
+  box-shadow: 0 2px 0 var(--paper-edge), 0 10px 24px rgb(0 0 0 / 45%);
+}
+.paper-strip { height: 120px; }
+.tile {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 2px 0 var(--paper-edge), 0 8px 18px rgb(0 0 0 / 40%);
+  font-family: var(--font-tok); font-size: 56px; line-height: 1; white-space: nowrap;
+  transform-origin: 50% 50%;
+}
+.tile.punct { font-weight: 700; }
+.tok { font-family: var(--font-tok); font-weight: 700; color: var(--c); }
+.tok.box { background: var(--c); color: #fff; padding: 0.04em 0.18em; }
+
+/* pencil writing on paper */
+.pencil { font-family: var(--font-tok); font-style: italic; color: var(--pencil); font-size: 54px; line-height: 1; white-space: nowrap; }
+.pencil .w { display: inline-block; margin-right: 0.28em; }
+
+/* ---- SVG objects share the same ink and paper ---- */
+svg text { font-family: var(--font-tok); fill: var(--ink); }
+svg .ui { font-family: var(--font-ui); }
+.draw { stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.tally { stroke: var(--ink); stroke-width: 3; }
+.highlight { fill: var(--gold); opacity: 0; }
+/* K.ring: the layer's scale channels size its box rather than scale it, so
+   its border stays one width (the engine's [data-motion] rule sets scale) */
+.ring[data-motion] { scale: none; }
+.ring > div { --astromotion-sx: inherit; --astromotion-sy: inherit; width: calc(var(--w) * var(--astromotion-sx)); height: calc(var(--h) * var(--astromotion-sy)); }
+.dimmer { fill: var(--desk); opacity: 0; }
+
+/* text on the desk (labels, headings, the wordmark) */
+.label { position: absolute; font-family: var(--font-ui); color: var(--text-2); font-size: 34px; white-space: nowrap; }
+.label.gold { color: var(--gold-2); font-weight: 500; }
+.wordmark { font-family: var(--font-ui); font-weight: 600; font-size: 96px; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+.rule { position: absolute; height: 6px; background: var(--gold); transform-origin: 0 50%; }
+
+/* ---- line art (STYLE.md): white single-weight lines, gold on what matters ---- */
+.line { fill: none; stroke: rgb(255 255 255 / 92%); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.line.faint { stroke: rgb(255 255 255 / 40%); }
+.line.gold { stroke: var(--gold-2); }
+.gold-fill { fill: var(--gold); stroke: none; }
+.icon { color: rgb(255 255 255 / 92%); overflow: visible; }
+.icon.gold { color: var(--gold-2); }
+.icon path { stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.glint-gold { fill: none; stroke: var(--gold-2); stroke-width: 3px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.glint-gap { fill: none; stroke: #000; stroke-width: 6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.line.desk { fill: var(--desk); }
+/* end card: the site's TokenLogo bricks */
+.brick-bg { fill: #1a1a1a; stroke: rgb(190 131 14 / 28%); stroke-width: 1; }

@@ -1,0 +1,121 @@
+name: Deploy Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      # The website embeds cli/ artefacts (the typst templates, the committed
+      # wasm bundle, the shared tokenisation
+      # fixture), and the test suite asserts they agree with cli/src --- so a
+      # cli change must rebuild and recheck the website too.
+      - "cli/**"
+      - "typst-wasm/**"
+      - ".github/workflows/deploy-website.yml"
+      - "mise.toml"
+      - "mise.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      # node + pnpm come from the repo-root mise.toml, so CI resolves the same
+      # versions as local dev (pnpm = "latest"; package.json declares a floor
+      # via engines.pnpm rather than a packageManager pin).
+      - uses: jdx/mise-action@v5.3.0
+        with:
+          install_args: node pnpm
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-v2-${{ hashFiles('website/pnpm-lock.yaml', 'mise.lock') }}
+
+      - name: Install dependencies
+        working-directory: website
+        run: pnpm install --frozen-lockfile
+
+      # The tools page's Typst compiler, built from typst-wasm/ only when that
+      # or the Rust version changes. No auto-install: the task needs rust, not
+      # every other tool in mise.toml.
+      - name: Cache the Typst compiler
+        id: typst-wasm
+        uses: actions/cache@v6.1.0
+        with:
+          path: website/src/typst-pkg
+          key: typst-wasm-${{ hashFiles('typst-wasm/Cargo.*', 'typst-wasm/src/**', 'mise.toml') }}
+
+      - name: Build the Typst compiler
+        if: steps.typst-wasm.outputs.cache-hit != 'true'
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: "false"
+        run: mise install --locked rust && mise run typst-wasm
+
+      # Static checks first, so a type, lint or format error fails before the
+      # build's image encoding.
+      - name: Format check
+        working-directory: website
+        run: pnpm run format:check
+
+      - name: Typecheck
+        working-directory: website
+        run: pnpm run typecheck
+
+      - name: Lint
+        working-directory: website
+        run: pnpm run lint
+
+      # Image transforms (avif encodes especially) dominate cold build time;
+      # the cache keeps rebuilds warm so only changed images re-encode.
+      - name: Cache Astro image transforms
+        uses: actions/cache@v6.1.0
+        with:
+          path: website/node_modules/.astro
+          key: ${{ runner.os }}-astro-images-${{ hashFiles('website/src/assets/**', 'website/src/decks/assets/**') }}
+          restore-keys: |
+            ${{ runner.os }}-astro-images-
+
+      # The accessibility scan is deliberately not run here (it adds ~8 min and
+      # doesn't change the output) — see the weekly a11y-audit workflow.
+      - name: Build
+        working-directory: website
+        run: pnpm run build
+
+      # build.test reuses dist/
+      - name: Test
+        working-directory: website
+        run: pnpm run test
+
+      - name: Check decks
+        working-directory: website
+        run: pnpm run decks:check
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: website/dist
+
+  deploy:
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

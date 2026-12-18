@@ -1,0 +1,36 @@
+:root {
+  /* ANU brand colours */
+  --anu-white: #fff;
+  --anu-black: #000;
+  --anu-gold: #be830e;
+  --anu-gold-tint: hsl(from var(--anu-gold) h calc(s - 30) 90);
+
+  /* Semantic colour tokens */
+  --color-bg-alt: #111;
+  --color-bg-soft: #1a1a1a;
+  --color-text: rgb(255 255 255 / 95%);
+  --color-text-secondary: rgb(255 255 255 / 78%);
+  --color-text-muted: rgb(255 255 255 / 56%);
+  --color-brand: var(--anu-gold);
+  --color-brand-soft: rgb(from var(--anu-gold) r g b / 14%);
+  --color-divider: rgb(from var(--anu-gold) r g b / 30%);
+  --color-border: rgb(from var(--anu-gold) r g b / 40%);
+
+  /* The rule every grid widget draws between its cells. Split out from
+     --color-divider (which also edges cards and panels) so the decks can
+     redeclare it for a projector without touching the website's chrome ---
+     see the override in src/decks/theme.css. */
+  --grid-rule-color: var(--color-divider);
+  --grid-rule-width: 1px;
+
+  /* Wash behind a grid row or cell a widget is pointing at. */
+  --grid-cell-band: rgb(from var(--anu-gold) r g b / 15%);
+
+  /* LM widget highlight colours */
+  --lm-highlight-soft: rgb(from var(--anu-gold) r g b / 10%);
+  --lm-highlight-medium: rgb(from var(--anu-gold) r g b / 30%);
+  --lm-highlight-strong: rgb(from var(--anu-gold) r g b / 40%);
+
+  /* Monospace font stack (system fonts only; modern browsers) */
+  --font-mono: ui-monospace, monospace;
+}

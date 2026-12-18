@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from "astro:content";
+import ModuleLayout from "../../layouts/ModuleLayout.astro";
+import { moduleHeroImage, moduleHeroImageAlt } from "../../lib/hero-images";
+
+export async function getStaticPaths() {
+  const modules = await getCollection("modules");
+  return modules.map((module) => ({
+    params: { slug: module.id },
+    props: { module },
+  }));
+}
+
+const { module } = Astro.props;
+const { Content } = await render(module);
+
+// Resolve through the asset pipeline so og:image points at the real
+// (hashed) URL rather than a source path that 404s in production.
+const ogImage = moduleHeroImage(module.id);
+const ogImageAlt = moduleHeroImageAlt(module.id);
+
+// Listed lessons that run this module, for the "Used in" box.
+const usedIn = (await getCollection("lessons"))
+  .filter((l) => l.data.listed !== false && l.data.modules.includes(module.id))
+  .toSorted((a, b) => a.data.order - b.data.order)
+  .map((l) => ({ title: l.data.title, href: `/lessons/${l.id}/` }));
+
+const replacement = module.data.replacedBy
+  ? (await getCollection("modules")).find((m) => m.id === module.data.replacedBy)
+  : undefined;
+if (module.data.replacedBy && !replacement) {
+  throw new Error(`${module.id}: replacedBy names unknown module ${module.data.replacedBy}`);
+}
+const replacedBy = replacement && {
+  title: replacement.data.title,
+  href: `/modules/${replacement.id}/`,
+};
+---
+
+<ModuleLayout
+  title={module.data.title}
+  description={module.data.description}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  keyIdea={module.data.keyIdea}
+  audience={module.data.audience}
+  duration={module.data.duration}
+  bases={module.data.bases}
+  usedIn={usedIn}
+  replacedBy={replacedBy}
+  noindex={module.data.listed === false}
+>
+  <Content />
+</ModuleLayout>

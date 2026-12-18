@@ -1,0 +1,396 @@
+{/* _class: hero */}
+
+# Worked example
+
+![bg](./assets/bg-generation-chain.avif)
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it" fresh />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="it"
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_IT} palette={PALETTE} empty id="cup-it" />
+</div>
+
+```notes
+Walk through the next slides slowly; the mechanics are simple, but the hand-over ("who has the next row?") is where groups stall. Give every group four jobs: a reader (finds the row), a filler, a drawer, and a writer. If you have a real cup and a visualiser, do the draws for real and use the slides as the backup.
+
+The sheet on screen gathers the six rows of the magpie's ledger that this story visits; in the room they are spread across the five sheets. A story can start with any word you like. We'll start with "it": write it down, and whoever has the row for "it" finds it. Three words ever came after "it" in this book, and the cup is empty.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it" />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="it"
+    highlight={0}
+    counters={{ cup: "cup-it", lifted: 0 }}
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_IT} palette={PALETTE} loaded={0} id="cup-it" />
+</div>
+
+```notes
+First word in the row: "is", one tally mark, red box. One red counter into the cup.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it" />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="it"
+    highlight={1}
+    counters={{ cup: "cup-it", lifted: 1 }}
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_IT} palette={PALETTE} loaded={1} id="cup-it" />
+</div>
+
+```notes
+Next word: "sits", four marks, blue box. Four blue counters.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it" />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="it"
+    highlight={2}
+    counters={{ cup: "cup-it", lifted: 2 }}
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_IT} palette={PALETTE} loaded={2} id="cup-it" />
+</div>
+
+```notes
+Last word: "watches", two marks, green box. Two green counters, and the row is in the cup.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it" />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="it"
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_IT} palette={PALETTE} id="cup-it" />
+</div>
+
+```notes
+Seven counters for seven marks. The cup now holds the row's counts: the more marks, the more counters, the more likely. Ask before you draw: which colour do you think will come out?
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits" fresh />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="it"
+    highlight={1}
+    counters={{ cup: "cup-it", drawn: 1 }}
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_IT} palette={PALETTE} drawn={1} id="cup-it" />
+</div>
+
+```notes
+Blue: the likeliest one, four chances in seven. Write "sits" down, tip the cup back into the tub, and pass to whoever has the row for "sits".
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on" fresh />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="sits"
+    highlight={0}
+    id="story-sheet"
+  />
+</div>
+
+```notes
+No cup needed: after "sits" this book only ever said "on". A one-word row needs no draw at all. Groups will hit a few of these, and they speed things up.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the" fresh />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="on"
+    highlight={0}
+    id="story-sheet"
+  />
+</div>
+
+```notes
+And after "on", only ever "the". Another one-word row, straight onto the page.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the" />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="the"
+    counters={{ cup: "cup-the", lifted: "all" }}
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_THE} palette={PALETTE} empty id="cup-the" />
+</div>
+
+```notes
+The biggest row in the book: all four boxes have marks. One counter for every mark, each in its box's colour.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the" />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="the"
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_THE} palette={PALETTE} id="cup-the" />
+</div>
+
+```notes
+Eighteen counters across all four colours: four red for "fence", four blue for "postie", six green for "magpie", four yellow for "dog". The book always said "sits on the fence"; ask what they think will come out.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the magpie" fresh />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="the"
+    highlight={2}
+    counters={{ cup: "cup-the", drawn: 2 }}
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_THE} palette={PALETTE} drawn={2} id="cup-the" />
+</div>
+
+```notes
+Green comes out: "magpie". Draw from this cup again and it could just as easily be "fence" or "dog", which is why two groups with the same book don't write the same story.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the magpie" />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="magpie"
+    counters={{ cup: "cup-magpie", lifted: "all" }}
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_MAGPIE} palette={PALETTE} empty id="cup-magpie" />
+</div>
+
+```notes
+Two things ever came after "magpie", and neither is a word: "!" and ".". Punctuation gets a box and a colour like any word.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the magpie" />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="magpie"
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_MAGPIE} palette={PALETTE} id="cup-magpie" />
+</div>
+
+```notes
+Six counters: three red for "!", three blue for the full stop.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the magpie ." fresh />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="magpie"
+    highlight={1}
+    counters={{ cup: "cup-magpie", drawn: 1 }}
+    id="story-sheet"
+  />
+  <LedgerCup entry={ROW_MAGPIE} palette={PALETTE} drawn={1} id="cup-magpie" />
+</div>
+
+```notes
+Blue, and the sentence ends. Five words in, we have a sentence this book never said: the book has "It sits on the fence." and "Back goes the magpie.", and the model has spliced them together because each step only looks at the current word.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the magpie ." />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="."
+    id="story-sheet"
+  />
+</div>
+
+```notes
+The full stop has a row too: the four words this book starts its sentences with. Stop at a full stop or a question mark you like, or pass to whoever has the row for "." and keep going.
+```
+
+---
+
+{/* _class: impact */}
+
+_"It sits on the magpie."_
+
+the book said _"It sits on the fence."_ and _"Back goes the magpie."_
+
+```notes
+Read it aloud with feeling, then read the book's two lines underneath it. Ask which bits come from the book and which combination is new.
+```
+
+---
+
+## Your turn
+
+![bg right:40%](./assets/bg-cup-draw.avif)
+
+write down a starting word, then repeat:
+
+1. **find the row** for the current word
+2. **fill the cup**: one counter for every tally mark, each in its word's colour
+3. **draw one** without looking --- its colour tells you the next word
+4. **write it down** (it's the new current word), tip the cup back into the tub,
+   and pass the job to whoever has its row
+
+<Timer minutes={10} overlay />
+
+```notes
+Leave this slide up while they work. Hand out the cups and tubs now. Four jobs per group: a reader who finds the row, a filler, a drawer, and a writer. Any word will do to start, and when they hit a "." or "?" they like, they can keep going or start again from any word.
+
+Circulate. Common stalls: forgetting to tip the cup back into the tub between draws (the counters from the last row are still in there); a row with no marks at all (the word only ever ended the text; start again from any word); arguing about which box a colour is (read the name printed in the box's corner).
+```
+
+---
+
+{/* _class: hero */}
+
+# Shareback
+
+![bg](./assets/bg-shareback-generation.avif)
+
+---
+
+## No two stories the same
+
+![bg right:40%](./assets/bg-information-flow-generation.avif)
+
+two groups with the **same book**: why aren't your stories the same?
+
+could any group's model write a story about a **crocodile**?
+
+```notes
+Hear from four or five groups. Three things to draw out:
+- the stories sound like their books because the model only has the words and pairs from its book
+- two groups with the same sheets get different stories because the cup draw is random, so asking the model twice gives two answers (the wrap-up comes back to this)
+- "crocodile" isn't on any sheet, so no model in the room can produce it
+
+Finish by asking where the tally marks came from: someone had to count the book, and in the next section they'll do the counting.
+```

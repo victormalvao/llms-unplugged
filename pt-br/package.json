@@ -1,1 +1,1 @@
-{"name":"llms-unplugged-pt-br","private":true,"type":"module","scripts":{"build":"astro build && node offline.mjs","dev":"npm run build && astro preview"},"dependencies":{"astro":"6.2.1","@fontsource-variable/public-sans":"5.2.6"}}
+{"name":"llms-unplugged-pt-br","private":true,"type":"module","scripts":{"build":"node build.mjs","dev":"npm run build && cd .br && pnpm exec astro preview"},"dependencies":{"pnpm":"11.25.0","@fontsource-variable/public-sans":"5.2.6"}}

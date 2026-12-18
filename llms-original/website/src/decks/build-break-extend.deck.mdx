@@ -1,0 +1,143 @@
+---
+title: LLMs Unplugged — Build, break, extend
+description:
+  A 3-hour cutouts workshop for high schoolers to adults — build paper
+  language models, combine them, break them, extend them with tools, and
+  finish with a poetry slam
+unlisted: true
+---
+
+import Token from "../components/Token.astro";
+import Cutout from "../components/Cutout.astro";
+import CutoutRow from "../components/CutoutRow.astro";
+import CutoutsOverview from "../components/CutoutsOverview.svelte";
+import Timer from "astromotion/components/Timer.astro";
+import PresenterGrid from "../components/PresenterGrid.astro";
+import SocyLogo from "astro-theme-anu/components/SocyLogo.astro";
+import "../styles/widgets.css";
+
+export const components = { code: Token };
+
+export const OVERVIEW_TOKENS =
+  "and i will eat them here and there . say ! i will eat them anywhere ! i do so like green eggs and ham !";
+
+```comment
+Print script for McCusker session --- run from the repo root.
+Each command writes cli/out/cutouts-print/<base>-<ngram>-print.pdf (duplex,
+long-edge bound, even pages rotated 180°).
+
+Bigrams (--pages 16):
+  mise run cutouts-print the-cat-in-the-hat --pages 16
+  mise run cutouts-print green-eggs-and-ham --pages 16
+  mise run cutouts-print peter-rabbit --pages 16
+  mise run cutouts-print were-going-on-a-bear-hunt --pages 16
+  mise run cutouts-print fun-with-dick-and-jane --pages 16
+
+Trigrams (--pages 20):
+  mise run cutouts-print the-cat-in-the-hat --pages 30 -n 3
+
+Sycophancy with GOOGLE/FRIEND tools (full corpus, repeated 5x so the
+sycophancy cutouts don't get swamped when pooled into a base-corpus pile):
+  mise run cutouts-print sycophancy --repeat 5 --tool GOOGLE --tool FRIEND
+```
+
+{/* _class: hero */}
+
+# LLMs Unplugged
+
+## Build a model. Break a model. Extend a model.
+
+![bg](./assets/bg-build-break-extend.avif)
+
+```notes
+Open with energy: by the end they'll have built, broken and extended their own language model on paper, without computers.
+```
+
+---
+
+{/* @include ./partials/ack-country.mdx */}
+
+---
+
+{/* @include ./partials/presenters.mdx */}
+
+---
+
+{/* @include ./partials/icebreaker.mdx */}
+
+---
+
+## What is this about?
+
+![bg right:40%](./assets/bg-cutouts-overview.avif)
+
+over the next 3 hours you'll **build** your own language model (well, a few actually)---from scratch,
+with paper cutouts---then push it to its limits
+
+```notes
+Set expectations: three hours, build then break then extend your own models. ~1 min.
+```
+
+---
+
+| Section          | Time   |
+| ---------------- | ------ |
+| Training         | 20 min |
+| Generation       | 20 min |
+| Combining models | 25 min |
+| _Break_          | 10 min |
+| Sycophancy       | 20 min |
+| Agentic AI       | 20 min |
+| Poetry slam      | 45 min |
+
+```notes
+Run of show. Flag the break and mention that the back half (sycophancy, tool use, poetry slam) is where it gets weird.
+```
+
+---
+
+{/* _class: centered */}
+
+![qr](https://www.llmsunplugged.org)
+
+---
+
+{/* @include ./partials/cutouts-training.mdx */}
+
+---
+
+{/* @include ./partials/cutouts-generation.mdx */}
+
+---
+
+{/* @include ./partials/cutouts-combining-models.mdx */}
+
+---
+
+{/* _class: hero */}
+
+# Break
+
+![bg](./assets/bg-pause.avif)
+
+---
+
+{/* @include ./partials/cutouts-sycophancy.mdx */}
+
+---
+
+{/* @include ./partials/cutouts-agentic-ai.mdx */}
+
+---
+
+{/* @include ./partials/cutouts-poetry-slam.mdx */}
+
+---
+
+{/* @include ./partials/qualtrics.mdx */}
+
+---
+
+{/* _class: socy-logo */}
+
+<SocyLogo />

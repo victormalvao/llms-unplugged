@@ -1,0 +1,337 @@
+---
+title: Unplugged in the age of AI
+description:
+  A 20-minute talk in which the room becomes a bigram language model of The Cat
+  in the Hat, then sees the paper model's three scales beside a frontier LLM's
+unlisted: true
+---
+
+import GridRowToggle from "../components/GridRowToggle.astro";
+import StaticGrid from "../components/StaticGrid.svelte";
+import ModelScaleBars from "../components/ModelScaleBars.svelte";
+import BoardText from "../components/BoardText.astro";
+import Timer from "astromotion/components/Timer.astro";
+import SocyLogo from "astro-theme-anu/components/SocyLogo.astro";
+import BgMusic from "../components/BgMusic.astro";
+import { CAT_TOKENS, CAT_VOCAB } from "./examples";
+import "../styles/widgets.css";
+
+export const runMinutes = 4; // the board timer in partials/sheets-run.mdx
+
+<BgMusic />
+
+<GridRowToggle />
+
+```comment
+The generic version of the ~20 minute talk first given at ANU on 10 Aug
+2026, straight after Tim Bell's CS Unplugged introduction. During the talk,
+the audience holds a search sheet and raises a hand when their token is called.
+The room-run (sheets, algorithm, board, "we just ran a language model", and the
+role mapping) is the shared partial sheets-run.mdx, which
+demystifying-large-language-models.deck.mdx also includes.
+
+This deck is corpus-specific: the numbers on the "between us" slide and
+the scale slides are for The Cat in the Hat at n=2. If you swap the
+corpus, rebuild them with `llms_unplugged build` and read the metadata
+block.
+
+Before each delivery, print the sheet set:
+https://pdf.llmsunplugged.org/sheets/the-cat-in-the-hat.pdf (37 pages:
+the brief on page 1 stays on the lectern, then 36 sheets, one per
+attendee, single-sided). A room bigger than 36 deals its own set with a
+`--sheets` of its own.
+
+Running order:
+  0:00  Bandura: understand, and believe you can  (slides 1-4,   ~3 min)
+  0:03  What you've just been given, the recipe   (slides 5-6,   ~2 min)
+  0:05  Run the room                              (slide 7,      ~6 min)
+  0:11  What just happened                        (slides 8-12,  ~3 min)
+  0:14  What Claude does differently, at scale    (slides 13-16, ~4 min)
+  0:18  The claim, then the QR                    (slides 17-20, ~3 min)
+
+The Bandura quote (slide 2) is the deck's only fragment build: two clicks
+light up the two clauses in turn, and the second is the one the whole talk
+is aimed at. It is repeated, already lit, on the "back to Bandura" slide to
+close the loop.
+
+The scale run makes one claim only: compared with the paper model, a
+frontier LLM looks at vastly more context, has seen vastly more training
+text and contains vastly more learned numbers. Those quantities scale
+independently, and the machinery is different, so the bars deliberately do
+not share an axis. Do not turn this into an argument that transformers are
+a more parameter-efficient n-gram.
+
+Add an Acknowledgement of Country slide at the top if the session hasn't
+already had one.
+
+Before delivery:
+  - print the sheets, one per attendee, and have them ready to hand out:
+      llms_unplugged sheets -i data/the-cat-in-the-hat.txt -n 2 --sheets 24
+    (--sheets should match the expected head count; the deal spreads each
+    context across as many sheets as it will go, so a bigger room makes the
+    hands-up distribution sharper). The ready-to-print Cat in the Hat set on
+    the Materials page is the same thing at 36 sheets.
+  - keep the brief (page 1 of the PDF) on the lectern for the worked example
+    and the loud seeds
+  - the board slide uses the annotation layer (⇧W); have a scribe lined up
+    if you would rather not write and talk
+
+Vocabulary: a *token* is one word or punctuation mark, matching the workshop
+and the printed sheets. A *token pair* is two of them, the boxed one and the
+one that follows. The partial's first slide introduces the terms; the
+role-mapping slide reinforces them. Never call the pair a token.
+```
+
+{/* _class: hero */}
+
+# LLMs Unplugged
+
+## Does 'Unplugged' still matter in the age of AI?
+
+![bg](./assets/bg-title-wide.avif)
+
+```notes
+Twenty minutes, and most of it is you doing the work. Introduce yourself briefly, and mention that you've spent the last couple of years teaching people how language models work with paper and dice.
+
+Hold the sheets back until slide 4 so the room doesn't read ahead.
+```
+
+---
+
+{/* _class: quote */}
+
+![bg](./assets/bg-bandura-quote.avif)
+
+{/* prettier-ignore */}
+> Everyday life is increasingly regulated by complex technologies that most
+> people <span class="fragment quote-emph-minor">neither understand</span>
+> <span class="fragment quote-emph">nor believe they can do much to
+> influence</span>.
+>
+> <cite>Albert Bandura, 2001</cite>
+
+```notes
+Bandura wrote this in 2001, about technology in general, and it has aged into a description of this year. I want to point it at one technology in particular.
+
+Read it out whole first, with nothing lit up. Then two clicks for the two distinct failures in that sentence.
+
+First click, `neither understand`: ordinary. I don't understand my car's transmission and I get by.
+
+Second click, `nor believe they can do much to influence`: the expensive one, where people conclude in advance that they get no say in it. AI is currently manufacturing that failure at scale, and this talk is aimed at it.
+```
+
+---
+
+## what we get told about AI
+
+![bg right:40%](./assets/bg-dialogue.avif)
+
+it **understands** you---it's basically a mind
+
+it's **just autocomplete**---it's basically a parlour trick
+
+```notes
+Both of these are on offer everywhere, usually from people who sound confident. Notice that they are opposites doing the same job: each one tells you there's nothing in the middle worth your attention. Either it's beyond you, or it's beneath you. Either way, don't look inside.
+
+The reality sits between the two, and it fits in a room like this one.
+```
+
+---
+
+{/* _class: impact */}
+
+it's hard to have an opinion<br />
+on a machine you've never seen<br />
+the inside of
+
+![bg](./assets/bg-machine-interior.avif)
+
+```notes
+So let's look inside an actual language model. Have the sheets handed out; once everyone has one, ask them to pick it up.
+```
+
+---
+
+{/* @include ./partials/sheets-run.mdx */}
+
+---
+
+{/* _class: impact */}
+
+the sentence we wrote
+
+is **not in the book**
+
+```notes
+Check it if you like: unless we got very unlucky, that exact sentence isn't in The Cat in the Hat. Nobody wrote it, and there was no lookup in a database of sentences. It came out of a pile of paper and a series of coin tosses.
+```
+
+---
+
+## between us, we have the whole book
+
+![bg right:40%](./assets/bg-participants.avif)
+
+**1,962** words · **240** distinct · **1,961** token pairs dealt round the room
+
+no single sheet has the whole picture
+
+```notes
+Every one of the 1,961 word-pairs in the book was dealt to one person, and the deal spreads each context across as many people as possible. For the last five minutes, the model existed across the whole room. If somebody had stayed home, part of it would be missing and some contexts would draw no hands at all.
+```
+
+---
+
+## the same model in grid form
+
+```comment
+step 13 is one past the last of the 12 pairs, so the grid shows complete
+with no pair still ringed, matching the finished state at the end of
+grid-training.
+```
+
+<StaticGrid tokens={CAT_TOKENS} vocabulary={CAT_VOCAB} step={13} />
+
+```notes
+One line out of the book you're all holding ("Look at me! Look at me! Look at me now!"), small enough that the whole model fits on a slide. Every pair from your sheets is a tally mark in a cell: the row is the token we're on, and the column is the token that could come next.
+
+Point at the `me` row: two marks under `!`, one under `now`. That corresponds to three hands going up, two of them holding `!`: the same distribution you were making with your arms five minutes ago.
+
+We use this grid form in the workshop, where each table builds their own grid from scratch.
+```
+
+---
+
+## three things Claude\* does that we didn't
+
+![bg right:40%](./assets/bg-attention.avif)
+
+it looks at **more than one word** of context
+
+it can say what it **never saw**---`cat` teaches it about `dog`
+
+it's been taught to **answer**, not just continue
+
+```notes
+Explain the asterisk in one line: Claude here stands for any frontier model (ChatGPT, Gemini, Llama).
+
+Give each point a single sentence; each one has a full activity on the website.
+
+One word of context is why our sentence wandered: when I called `the`, nobody could tell whether we'd just written "sat in the" or "hit the". Claude looks back over the whole conversation.
+
+Our model treats any pair it never saw as impossible. A neural model spreads what it learns across billions of numbers instead of separate cells, so what it learns about `cat` carries over to `dog`.
+
+And ours only ever continues text. Ask it a question and it continues the question, because continuing text is all it does. Turning a base model into something that answers questions takes another round of training on conversations.
+
+The core loop stays the same: look at the context, weigh the options, pick one, write it down.
+```
+
+---
+
+{/* _class: centered */}
+
+<ModelScaleBars
+  startLabel="the room's model"
+  contextFrom={1}
+  contextFromLabel="1 token"
+  trainingFrom={1962}
+  trainingFromLabel="1,962 tokens"
+  modelFrom={1961}
+  modelFromLabel="1,961 token pairs"
+  footer="one axis, in powers of ten · three independent dials · different kinds of model"
+/>
+
+```notes
+Three independent dials separate our room from a frontier LLM. First, context window: how much text the model sees before each guess. We looked one token back; Claude looks back up to a million tokens.
+
+Second, training data: how many tokens went past the counter. Ours saw 1,962 tokens; Thinking Machines' open-weights Inkling model (July 2026) trained on forty-five trillion.
+
+Third, model size: we held 1,961 token pairs on paper, where Claude Fable 5 is estimated at about five trillion learned parameters (Anthropic doesn't publish the figure).
+
+Each bar has its own scale because the three dials move independently, and the endpoints are different architectures: lookup counts on the left, neural network weights on the right.
+```
+
+---
+
+{/* _class: impact */}
+
+**much more** context
+
+**much more** training text
+
+**many more** learned numbers
+
+a **different kind** of model
+
+```notes
+Context, training text and learned numbers are all differences of scale, and none of them determines the others. What makes them worth scaling is the last line: sharing what the model learns between related words and looking across a whole conversation require a neural architecture, rather than a larger grid.
+
+Next slide: what stays the same.
+```
+
+---
+
+{/* _class: impact */}
+
+still just **words in** → **words out**
+
+```notes
+Every reply from Claude or ChatGPT is produced one token at a time by the loop you just ran with your hand in the air.
+```
+
+---
+
+## back to Bandura
+
+![bg right:40%](./assets/bg-confluence.avif)
+
+> most people neither understand nor **believe they can do much to influence**
+
+a room full of people just did, slowly, the thing you're told needs a data
+centre
+
+```notes
+Read the clause off the slide again: it's the one we lit up at the start, and the one the last twenty minutes were aimed at.
+
+This is why unplugged activities matter even more now than when CS Unplugged started.
+
+The technologies Bandura was worried about in 2001 were at least visibly machines. This one talks back, and the people selling it have an interest in you believing it's either a mind or a magic trick. Both stories leave you with no view of your own.
+
+Twenty minutes of paper and hands in the air is the quickest cure for that.
+```
+
+---
+
+{/* _class: impact */}
+
+it doesn't make you an expert
+
+it makes you **harder to bullsh\*t**
+
+```notes
+You can't build Claude from this, and nothing here tells you whether it should be marking your students' essays.
+
+What you can do is hear a claim about AI and have somewhere to stand: you know what kind of mechanism it is, which claims need more than confidence behind them, and which questions to ask.
+
+And it's portable: everything here is free, printable, and needs no devices.
+```
+
+---
+
+{/* _class: centered */}
+
+![qr](https://www.llmsunplugged.org/talks/unplugged-in-the-age-of-ai/)
+
+```notes
+This talk (with its running order and what to print), the workshops where you build your own model from scratch and take it home, the printable materials, and the tool that made your sheets are all at that address, free and CC-licensed. Hold here long enough for the room to scan it, then finish on the School mark.
+```
+
+---
+
+{/* @include ./partials/qualtrics.mdx */}
+
+---
+
+{/* _class: socy-logo */}
+
+<SocyLogo />

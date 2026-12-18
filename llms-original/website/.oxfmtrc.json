@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": ["src/wasm-pkg/**", "src/typst-pkg/**"],
+  "astro": { "compressHTML": "html" },
+  "svelte": true,
+  "overrides": [
+    {
+      "files": ["**/*.md", "**/*.mdx"],
+      "options": {
+        "printWidth": 80
+      }
+    }
+  ]
+}

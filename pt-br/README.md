@@ -1,26 +1,23 @@
 # LLMs Unplugged em português brasileiro
 
-Recorte independente do site no fork de Victor Malvão. A aplicação Astro reutiliza o CSS da capa, as cores, as ilustrações e o símbolo de website/. O cabeçalho local, as seis páginas e os simuladores permitem uso sem internet. O tema completo da ANU e os serviços do site oficial não são necessários.
+A pasta llms-original, na raiz do fork, preserva a árvore oficial de [17/12/2026](https://github.com/ANUcybernetics/llms-unplugged/tree/772f941d51c9f699a00e497a9bf0984153ec4de5). O código de maio em website fornece apenas a imagem de Aleatoriedade ponderada, que deixou de ser uma atividade isolada na edição atual.
 
-## Windows
+A partir de pt-br, com Node 24, execute
 
-Na raiz do clone da branch mvp-pt-br, com Node 24, abra o PowerShell e execute
-
-```powershell
-cd pt-br
+```sh
 npm ci
-npm run build
-Start-Process .\dist\index.html
+node --test
+npm run dev
 ```
 
-Para um servidor local, use npm run dev. O comando gera a distribuição e inicia a prévia do Astro. Reinicie após editar. Execute node --test para validar o modelo.
+A prévia serve a pasta compilada em HTTP. Depois de editar, reinicie a prévia. Para gerar só o site, execute npm run build. Sirva pt-br/dist na raiz do domínio.
 
-## Hospedagem estática
+## Como editar
 
-Use a branch mvp-pt-br, raiz do repositório, comando de build `cd pt-br && npm ci && npm run build` e pasta pública `pt-br/dist`. Também é possível enviar somente o conteúdo de dist para um servidor estático. Mantenha a extensão .html e os caminhos relativos. Não use o fluxo de publicação do site original nem o CNAME da ANU.
+- src/textos traz as três atividades adaptadas. Mantenha os créditos de Anna Luisa e Victor Hugo Candido Malvão. Os simuladores didáticos ficam em app.mjs, model.mjs e public/sorteio.js.
+- traducao reúne as traduções da capa, títulos, navegação, créditos e catálogo.
+- build.mjs prepara .br usando os arquivos oficiais de llms-original/website, os layouts Astro e a versão fixada de astro-theme-university. A paleta de anu.css foi extraída do CSS publicado em /modules/. A compilação local dispensa o repositório GitLab da ANU e os slides institucionais.
+- A página original de módulos mantém o CardList e o agrupamento por tema. Somente as atividades com adaptação local são geradas. EN indica recursos em inglês no site original.
+- Para atualizar a base, revise a nova árvore oficial em uma branch de desenvolvimento e confira as adaptações antes da produção. A versão original é fixada para evitar mudanças automáticas de autoria e conteúdo.
 
-## Créditos e escopo
-
-Ben Swift e Cybernetic Studio, ANU School of Cybernetics, são os responsáveis pelo projeto original. Consulte website/LICENSE e os créditos na página Sobre. A referência para o exemplo dos sorvetes é [a tradução de Anna Luisa](https://hackmd.io/@FXRxrcbfRsqIC7C_H-PyEg/r1TQfVTJfg). O exercício foi abreviado e adaptado para cartões. Treinamento e Amostragem vieram do ramo pt-br-extensao, com traduções e adaptações de Victor Hugo Candido Malvão. A geração de frases faz parte de Amostragem. Nenhuma tradução de Geração foi atribuída a outro aluno. Os simuladores locais são implementações didáticas. A versão está em revisão.
-
-Para gerar o HTML portátil, execute `python portable.py` após o build, com Python 3.10 ou posterior.
+O Render acompanha mvp-pt-br e executa testes e compilação antes de publicar. O endereço /versao.json informa o commit publicado.

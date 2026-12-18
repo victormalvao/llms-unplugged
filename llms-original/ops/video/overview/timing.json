@@ -1,0 +1,1567 @@
+{
+  "slug": "overview",
+  "audio": "assets/voice.wav",
+  "duration": 113.204,
+  "lines": [
+    {
+      "i": 0,
+      "speaker": "BEN",
+      "tc": true,
+      "caption": "Your class can build a language model with a picture book and a pencil. Pick a likely next word, write it down, go again. You'll be able to follow every choice it makes, by hand.",
+      "start": 0.15,
+      "end": 11.08,
+      "words": [
+        {
+          "w": "Your",
+          "start": 0.3,
+          "end": 0.76
+        },
+        {
+          "w": "class",
+          "start": 0.76,
+          "end": 1.08
+        },
+        {
+          "w": "can",
+          "start": 1.08,
+          "end": 1.34
+        },
+        {
+          "w": "build",
+          "start": 1.34,
+          "end": 1.6
+        },
+        {
+          "w": "a",
+          "start": 1.6,
+          "end": 1.72
+        },
+        {
+          "w": "language",
+          "start": 1.72,
+          "end": 2.0
+        },
+        {
+          "w": "model",
+          "start": 2.0,
+          "end": 2.26
+        },
+        {
+          "w": "with",
+          "start": 2.26,
+          "end": 2.54
+        },
+        {
+          "w": "a",
+          "start": 2.54,
+          "end": 2.66
+        },
+        {
+          "w": "picture",
+          "start": 2.66,
+          "end": 2.9
+        },
+        {
+          "w": "book",
+          "start": 2.9,
+          "end": 3.06
+        },
+        {
+          "w": "and",
+          "start": 3.06,
+          "end": 3.34
+        },
+        {
+          "w": "a",
+          "start": 3.34,
+          "end": 3.42
+        },
+        {
+          "w": "pencil.",
+          "start": 3.42,
+          "end": 3.7
+        },
+        {
+          "w": "Pick",
+          "start": 3.96,
+          "end": 4.48
+        },
+        {
+          "w": "a",
+          "start": 4.48,
+          "end": 4.6
+        },
+        {
+          "w": "likely",
+          "start": 4.6,
+          "end": 4.86
+        },
+        {
+          "w": "next",
+          "start": 4.86,
+          "end": 5.08
+        },
+        {
+          "w": "word,",
+          "start": 5.08,
+          "end": 5.42
+        },
+        {
+          "w": "write",
+          "start": 5.62,
+          "end": 6.1
+        },
+        {
+          "w": "it",
+          "start": 6.1,
+          "end": 6.26
+        },
+        {
+          "w": "down,",
+          "start": 6.26,
+          "end": 6.54
+        },
+        {
+          "w": "go",
+          "start": 6.66,
+          "end": 7.0
+        },
+        {
+          "w": "again.",
+          "start": 7.0,
+          "end": 7.28
+        },
+        {
+          "w": "You'll",
+          "start": 7.66,
+          "end": 8.18
+        },
+        {
+          "w": "be",
+          "start": 8.18,
+          "end": 8.28
+        },
+        {
+          "w": "able",
+          "start": 8.28,
+          "end": 8.54
+        },
+        {
+          "w": "to",
+          "start": 8.54,
+          "end": 8.72
+        },
+        {
+          "w": "follow",
+          "start": 8.72,
+          "end": 8.92
+        },
+        {
+          "w": "every",
+          "start": 8.92,
+          "end": 9.3
+        },
+        {
+          "w": "choice",
+          "start": 9.3,
+          "end": 9.64
+        },
+        {
+          "w": "it",
+          "start": 9.64,
+          "end": 9.8
+        },
+        {
+          "w": "makes,",
+          "start": 9.8,
+          "end": 10.12
+        },
+        {
+          "w": "by",
+          "start": 10.24,
+          "end": 10.5
+        },
+        {
+          "w": "hand.",
+          "start": 10.5,
+          "end": 10.88
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "Take a picture book. Read it two words at a time, and count the number of times one word follows another.",
+      "start": 11.81,
+      "end": 18.96,
+      "words": [
+        {
+          "w": "Take",
+          "start": 11.96,
+          "end": 12.48
+        },
+        {
+          "w": "a",
+          "start": 12.48,
+          "end": 12.62
+        },
+        {
+          "w": "picture",
+          "start": 12.62,
+          "end": 12.88
+        },
+        {
+          "w": "book.",
+          "start": 12.88,
+          "end": 13.1
+        },
+        {
+          "w": "Read",
+          "start": 13.88,
+          "end": 14.4
+        },
+        {
+          "w": "it",
+          "start": 14.4,
+          "end": 14.54
+        },
+        {
+          "w": "two",
+          "start": 14.54,
+          "end": 14.66
+        },
+        {
+          "w": "words",
+          "start": 14.66,
+          "end": 15.06
+        },
+        {
+          "w": "at",
+          "start": 15.06,
+          "end": 15.26
+        },
+        {
+          "w": "a",
+          "start": 15.26,
+          "end": 15.36
+        },
+        {
+          "w": "time,",
+          "start": 15.36,
+          "end": 15.76
+        },
+        {
+          "w": "and",
+          "start": 15.8,
+          "end": 16.26
+        },
+        {
+          "w": "count",
+          "start": 16.26,
+          "end": 16.54
+        },
+        {
+          "w": "the",
+          "start": 16.54,
+          "end": 16.68
+        },
+        {
+          "w": "number",
+          "start": 16.68,
+          "end": 16.92
+        },
+        {
+          "w": "of",
+          "start": 16.92,
+          "end": 17.1
+        },
+        {
+          "w": "times",
+          "start": 17.1,
+          "end": 17.34
+        },
+        {
+          "w": "one",
+          "start": 17.34,
+          "end": 17.76
+        },
+        {
+          "w": "word",
+          "start": 17.76,
+          "end": 18.08
+        },
+        {
+          "w": "follows",
+          "start": 18.08,
+          "end": 18.4
+        },
+        {
+          "w": "another.",
+          "start": 18.4,
+          "end": 18.76
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "Then write something new. Take the last word, look at what came after it in the book, and draw the next word by those counts. More counts, more likely.",
+      "start": 20.21,
+      "end": 31.124,
+      "words": [
+        {
+          "w": "Then",
+          "start": 20.36,
+          "end": 20.88
+        },
+        {
+          "w": "write",
+          "start": 20.88,
+          "end": 21.16
+        },
+        {
+          "w": "something",
+          "start": 21.16,
+          "end": 21.5
+        },
+        {
+          "w": "new.",
+          "start": 21.5,
+          "end": 21.86
+        },
+        {
+          "w": "Take",
+          "start": 22.1,
+          "end": 22.62
+        },
+        {
+          "w": "the",
+          "start": 22.62,
+          "end": 22.84
+        },
+        {
+          "w": "last",
+          "start": 22.84,
+          "end": 23.04
+        },
+        {
+          "w": "word,",
+          "start": 23.04,
+          "end": 23.38
+        },
+        {
+          "w": "look",
+          "start": 23.58,
+          "end": 24.02
+        },
+        {
+          "w": "at",
+          "start": 24.02,
+          "end": 24.16
+        },
+        {
+          "w": "what",
+          "start": 24.16,
+          "end": 24.28
+        },
+        {
+          "w": "came",
+          "start": 24.28,
+          "end": 24.5
+        },
+        {
+          "w": "after",
+          "start": 24.5,
+          "end": 24.8
+        },
+        {
+          "w": "it",
+          "start": 24.8,
+          "end": 24.94
+        },
+        {
+          "w": "in",
+          "start": 24.94,
+          "end": 25.04
+        },
+        {
+          "w": "the",
+          "start": 25.04,
+          "end": 25.12
+        },
+        {
+          "w": "book,",
+          "start": 25.12,
+          "end": 25.34
+        },
+        {
+          "w": "and",
+          "start": 25.44,
+          "end": 25.84
+        },
+        {
+          "w": "draw",
+          "start": 25.84,
+          "end": 26.04
+        },
+        {
+          "w": "the",
+          "start": 26.04,
+          "end": 26.2
+        },
+        {
+          "w": "next",
+          "start": 26.2,
+          "end": 26.4
+        },
+        {
+          "w": "word",
+          "start": 26.4,
+          "end": 26.72
+        },
+        {
+          "w": "by",
+          "start": 26.72,
+          "end": 26.92
+        },
+        {
+          "w": "those",
+          "start": 26.92,
+          "end": 27.12
+        },
+        {
+          "w": "counts.",
+          "start": 27.12,
+          "end": 27.42
+        },
+        {
+          "w": "More",
+          "start": 27.944,
+          "end": 28.296
+        },
+        {
+          "w": "counts,",
+          "start": 28.768,
+          "end": 29.172
+        },
+        {
+          "w": "more",
+          "start": 29.592,
+          "end": 30.048
+        },
+        {
+          "w": "likely.",
+          "start": 30.416,
+          "end": 30.924
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "You can count using tally marks, or marks on a ledger. You can select the next word using a die, a cup of counters or a pile of paper slips.",
+      "start": 31.61,
+      "end": 41.44,
+      "words": [
+        {
+          "w": "You",
+          "start": 31.76,
+          "end": 32.06
+        },
+        {
+          "w": "can",
+          "start": 32.06,
+          "end": 32.36
+        },
+        {
+          "w": "count",
+          "start": 32.36,
+          "end": 32.7
+        },
+        {
+          "w": "using",
+          "start": 32.7,
+          "end": 32.94
+        },
+        {
+          "w": "tally",
+          "start": 32.94,
+          "end": 33.38
+        },
+        {
+          "w": "marks,",
+          "start": 33.38,
+          "end": 33.66
+        },
+        {
+          "w": "or",
+          "start": 33.96,
+          "end": 34.38
+        },
+        {
+          "w": "marks",
+          "start": 34.38,
+          "end": 34.68
+        },
+        {
+          "w": "on",
+          "start": 34.68,
+          "end": 34.88
+        },
+        {
+          "w": "a",
+          "start": 34.88,
+          "end": 34.98
+        },
+        {
+          "w": "ledger.",
+          "start": 34.98,
+          "end": 35.28
+        },
+        {
+          "w": "You",
+          "start": 36.14,
+          "end": 36.42
+        },
+        {
+          "w": "can",
+          "start": 36.42,
+          "end": 36.56
+        },
+        {
+          "w": "select",
+          "start": 36.56,
+          "end": 36.88
+        },
+        {
+          "w": "the",
+          "start": 36.88,
+          "end": 37.1
+        },
+        {
+          "w": "next",
+          "start": 37.1,
+          "end": 37.28
+        },
+        {
+          "w": "word",
+          "start": 37.28,
+          "end": 37.56
+        },
+        {
+          "w": "using",
+          "start": 37.56,
+          "end": 37.8
+        },
+        {
+          "w": "a",
+          "start": 37.8,
+          "end": 38.02
+        },
+        {
+          "w": "die,",
+          "start": 38.02,
+          "end": 38.2
+        },
+        {
+          "w": "a",
+          "start": 38.42,
+          "end": 38.98
+        },
+        {
+          "w": "cup",
+          "start": 38.98,
+          "end": 39.24
+        },
+        {
+          "w": "of",
+          "start": 39.24,
+          "end": 39.32
+        },
+        {
+          "w": "counters",
+          "start": 39.32,
+          "end": 39.7
+        },
+        {
+          "w": "or",
+          "start": 39.88,
+          "end": 40.16
+        },
+        {
+          "w": "a",
+          "start": 40.16,
+          "end": 40.28
+        },
+        {
+          "w": "pile",
+          "start": 40.28,
+          "end": 40.54
+        },
+        {
+          "w": "of",
+          "start": 40.54,
+          "end": 40.72
+        },
+        {
+          "w": "paper",
+          "start": 40.72,
+          "end": 40.96
+        },
+        {
+          "w": "slips.",
+          "start": 40.96,
+          "end": 41.24
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "Here are some other sentences this little model could have written. Each branch is another possible next word.",
+      "start": 43.03,
+      "end": 49.14,
+      "words": [
+        {
+          "w": "Here",
+          "start": 43.18,
+          "end": 43.54
+        },
+        {
+          "w": "are",
+          "start": 43.54,
+          "end": 43.72
+        },
+        {
+          "w": "some",
+          "start": 43.72,
+          "end": 43.94
+        },
+        {
+          "w": "other",
+          "start": 43.94,
+          "end": 44.22
+        },
+        {
+          "w": "sentences",
+          "start": 44.22,
+          "end": 44.64
+        },
+        {
+          "w": "this",
+          "start": 44.64,
+          "end": 45.04
+        },
+        {
+          "w": "little",
+          "start": 45.04,
+          "end": 45.3
+        },
+        {
+          "w": "model",
+          "start": 45.3,
+          "end": 45.56
+        },
+        {
+          "w": "could",
+          "start": 45.56,
+          "end": 45.84
+        },
+        {
+          "w": "have",
+          "start": 45.84,
+          "end": 45.96
+        },
+        {
+          "w": "written.",
+          "start": 45.96,
+          "end": 46.2
+        },
+        {
+          "w": "Each",
+          "start": 46.48,
+          "end": 46.96
+        },
+        {
+          "w": "branch",
+          "start": 46.96,
+          "end": 47.28
+        },
+        {
+          "w": "is",
+          "start": 47.28,
+          "end": 47.56
+        },
+        {
+          "w": "another",
+          "start": 47.56,
+          "end": 47.8
+        },
+        {
+          "w": "possible",
+          "start": 47.8,
+          "end": 48.16
+        },
+        {
+          "w": "next",
+          "start": 48.16,
+          "end": 48.58
+        },
+        {
+          "w": "word.",
+          "start": 48.58,
+          "end": 48.94
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "Our model generates its next word based on the last word it produced. Claude or ChatGPT uses much more of its previous text to generate its next word, and learns to predict by adjusting numbers during the training process. Choosing what word comes next is the part of text generation our models have in common with Claude and ChatGPT.",
+      "start": 49.99,
+      "end": 72.22,
+      "words": [
+        {
+          "w": "Our",
+          "start": 50.14,
+          "end": 50.44
+        },
+        {
+          "w": "model",
+          "start": 50.44,
+          "end": 50.74
+        },
+        {
+          "w": "generates",
+          "start": 50.74,
+          "end": 51.24
+        },
+        {
+          "w": "its",
+          "start": 51.24,
+          "end": 51.56
+        },
+        {
+          "w": "next",
+          "start": 51.56,
+          "end": 51.8
+        },
+        {
+          "w": "word",
+          "start": 51.8,
+          "end": 52.14
+        },
+        {
+          "w": "based",
+          "start": 52.14,
+          "end": 52.38
+        },
+        {
+          "w": "on",
+          "start": 52.38,
+          "end": 52.66
+        },
+        {
+          "w": "the",
+          "start": 52.66,
+          "end": 52.78
+        },
+        {
+          "w": "last",
+          "start": 52.78,
+          "end": 53.0
+        },
+        {
+          "w": "word",
+          "start": 53.0,
+          "end": 53.34
+        },
+        {
+          "w": "it",
+          "start": 53.34,
+          "end": 53.52
+        },
+        {
+          "w": "produced.",
+          "start": 53.52,
+          "end": 53.78
+        },
+        {
+          "w": "Claude",
+          "start": 54.8,
+          "end": 55.36
+        },
+        {
+          "w": "or",
+          "start": 55.36,
+          "end": 55.54
+        },
+        {
+          "w": "ChatGPT",
+          "start": 55.54,
+          "end": 56.48
+        },
+        {
+          "w": "uses",
+          "start": 56.48,
+          "end": 56.8
+        },
+        {
+          "w": "much",
+          "start": 56.8,
+          "end": 57.22
+        },
+        {
+          "w": "more",
+          "start": 57.22,
+          "end": 57.4
+        },
+        {
+          "w": "of",
+          "start": 57.54,
+          "end": 57.7
+        },
+        {
+          "w": "its",
+          "start": 57.7,
+          "end": 57.86
+        },
+        {
+          "w": "previous",
+          "start": 57.86,
+          "end": 58.22
+        },
+        {
+          "w": "text",
+          "start": 58.22,
+          "end": 58.6
+        },
+        {
+          "w": "to",
+          "start": 58.6,
+          "end": 58.8
+        },
+        {
+          "w": "generate",
+          "start": 58.8,
+          "end": 59.14
+        },
+        {
+          "w": "its",
+          "start": 59.14,
+          "end": 59.44
+        },
+        {
+          "w": "next",
+          "start": 59.44,
+          "end": 59.64
+        },
+        {
+          "w": "word,",
+          "start": 59.64,
+          "end": 60.04
+        },
+        {
+          "w": "and",
+          "start": 60.2,
+          "end": 60.76
+        },
+        {
+          "w": "learns",
+          "start": 60.76,
+          "end": 61.08
+        },
+        {
+          "w": "to",
+          "start": 61.08,
+          "end": 61.3
+        },
+        {
+          "w": "predict",
+          "start": 61.3,
+          "end": 61.6
+        },
+        {
+          "w": "by",
+          "start": 61.6,
+          "end": 61.82
+        },
+        {
+          "w": "adjusting",
+          "start": 61.82,
+          "end": 62.16
+        },
+        {
+          "w": "numbers",
+          "start": 62.16,
+          "end": 62.6
+        },
+        {
+          "w": "during",
+          "start": 62.6,
+          "end": 63.0
+        },
+        {
+          "w": "the",
+          "start": 63.0,
+          "end": 63.16
+        },
+        {
+          "w": "training",
+          "start": 63.16,
+          "end": 63.48
+        },
+        {
+          "w": "process.",
+          "start": 63.48,
+          "end": 63.92
+        },
+        {
+          "w": "Choosing",
+          "start": 65.26,
+          "end": 65.84
+        },
+        {
+          "w": "what",
+          "start": 65.84,
+          "end": 66.04
+        },
+        {
+          "w": "word",
+          "start": 66.04,
+          "end": 66.3
+        },
+        {
+          "w": "comes",
+          "start": 66.3,
+          "end": 66.6
+        },
+        {
+          "w": "next",
+          "start": 66.6,
+          "end": 66.98
+        },
+        {
+          "w": "is",
+          "start": 66.98,
+          "end": 67.24
+        },
+        {
+          "w": "the",
+          "start": 67.24,
+          "end": 67.38
+        },
+        {
+          "w": "part",
+          "start": 67.38,
+          "end": 67.64
+        },
+        {
+          "w": "of",
+          "start": 67.64,
+          "end": 67.76
+        },
+        {
+          "w": "text",
+          "start": 67.76,
+          "end": 68.0
+        },
+        {
+          "w": "generation",
+          "start": 68.0,
+          "end": 68.38
+        },
+        {
+          "w": "our",
+          "start": 68.38,
+          "end": 68.96
+        },
+        {
+          "w": "models",
+          "start": 68.96,
+          "end": 69.36
+        },
+        {
+          "w": "have",
+          "start": 69.36,
+          "end": 69.76
+        },
+        {
+          "w": "in",
+          "start": 69.76,
+          "end": 69.9
+        },
+        {
+          "w": "common",
+          "start": 69.9,
+          "end": 70.24
+        },
+        {
+          "w": "with",
+          "start": 70.24,
+          "end": 70.56
+        },
+        {
+          "w": "Claude",
+          "start": 70.56,
+          "end": 70.98
+        },
+        {
+          "w": "and",
+          "start": 70.98,
+          "end": 71.12
+        },
+        {
+          "w": "ChatGPT.",
+          "start": 71.12,
+          "end": 72.02
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "In 1913 Andrey Markov went through a Russian poem by hand, counting whether a vowel or a consonant came next. Claude Shannon generated text using word sequences in 1948. Everyone can have a go at that with a book.",
+      "start": 73.87,
+      "end": 87.06,
+      "words": [
+        {
+          "w": "In",
+          "start": 74.02,
+          "end": 74.26
+        },
+        {
+          "w": "1913",
+          "start": 74.26,
+          "end": 74.62
+        },
+        {
+          "w": "Andrey",
+          "start": 74.62,
+          "end": 75.13
+        },
+        {
+          "w": "Markov",
+          "start": 75.12,
+          "end": 75.56
+        },
+        {
+          "w": "went",
+          "start": 75.56,
+          "end": 75.84
+        },
+        {
+          "w": "through",
+          "start": 75.84,
+          "end": 76.04
+        },
+        {
+          "w": "a",
+          "start": 76.04,
+          "end": 76.16
+        },
+        {
+          "w": "Russian",
+          "start": 76.16,
+          "end": 76.38
+        },
+        {
+          "w": "poem",
+          "start": 76.38,
+          "end": 76.66
+        },
+        {
+          "w": "by",
+          "start": 76.66,
+          "end": 76.92
+        },
+        {
+          "w": "hand,",
+          "start": 76.92,
+          "end": 77.24
+        },
+        {
+          "w": "counting",
+          "start": 77.4,
+          "end": 77.98
+        },
+        {
+          "w": "whether",
+          "start": 77.98,
+          "end": 78.26
+        },
+        {
+          "w": "a",
+          "start": 78.26,
+          "end": 78.46
+        },
+        {
+          "w": "vowel",
+          "start": 78.46,
+          "end": 78.66
+        },
+        {
+          "w": "or",
+          "start": 78.66,
+          "end": 78.96
+        },
+        {
+          "w": "a",
+          "start": 78.96,
+          "end": 79.06
+        },
+        {
+          "w": "consonant",
+          "start": 79.06,
+          "end": 79.38
+        },
+        {
+          "w": "came",
+          "start": 79.38,
+          "end": 79.64
+        },
+        {
+          "w": "next.",
+          "start": 79.64,
+          "end": 79.94
+        },
+        {
+          "w": "Claude",
+          "start": 80.28,
+          "end": 80.86
+        },
+        {
+          "w": "Shannon",
+          "start": 80.86,
+          "end": 81.1
+        },
+        {
+          "w": "generated",
+          "start": 81.1,
+          "end": 81.54
+        },
+        {
+          "w": "text",
+          "start": 81.54,
+          "end": 82.06
+        },
+        {
+          "w": "using",
+          "start": 82.06,
+          "end": 82.34
+        },
+        {
+          "w": "word",
+          "start": 82.34,
+          "end": 82.7
+        },
+        {
+          "w": "sequences",
+          "start": 82.7,
+          "end": 83.14
+        },
+        {
+          "w": "in",
+          "start": 83.14,
+          "end": 83.54
+        },
+        {
+          "w": "1948.",
+          "start": 83.54,
+          "end": 84.06
+        },
+        {
+          "w": "Everyone",
+          "start": 84.66,
+          "end": 85.24
+        },
+        {
+          "w": "can",
+          "start": 85.24,
+          "end": 85.58
+        },
+        {
+          "w": "have",
+          "start": 85.58,
+          "end": 85.74
+        },
+        {
+          "w": "a",
+          "start": 85.74,
+          "end": 85.84
+        },
+        {
+          "w": "go",
+          "start": 85.84,
+          "end": 86.02
+        },
+        {
+          "w": "at",
+          "start": 86.02,
+          "end": 86.14
+        },
+        {
+          "w": "that",
+          "start": 86.14,
+          "end": 86.32
+        },
+        {
+          "w": "with",
+          "start": 86.32,
+          "end": 86.52
+        },
+        {
+          "w": "a",
+          "start": 86.52,
+          "end": 86.62
+        },
+        {
+          "w": "book.",
+          "start": 86.62,
+          "end": 86.86
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "LLMs Unplugged has the lessons, the slides, the printouts and a short video for every activity. It also has the tools that made them: paste in any text you like, and out come the grids, the sheets and the booklets for it.",
+      "start": 88.07,
+      "end": 102.22,
+      "words": [
+        {
+          "w": "LLMs",
+          "start": 88.22,
+          "end": 88.74
+        },
+        {
+          "w": "Unplugged",
+          "start": 88.74,
+          "end": 89.26
+        },
+        {
+          "w": "has",
+          "start": 89.26,
+          "end": 89.4
+        },
+        {
+          "w": "the",
+          "start": 89.4,
+          "end": 89.54
+        },
+        {
+          "w": "lessons,",
+          "start": 89.54,
+          "end": 89.9
+        },
+        {
+          "w": "the",
+          "start": 90.14,
+          "end": 90.36
+        },
+        {
+          "w": "slides,",
+          "start": 90.36,
+          "end": 90.84
+        },
+        {
+          "w": "the",
+          "start": 91.02,
+          "end": 91.4
+        },
+        {
+          "w": "printouts",
+          "start": 91.4,
+          "end": 91.96
+        },
+        {
+          "w": "and",
+          "start": 91.98,
+          "end": 92.26
+        },
+        {
+          "w": "a",
+          "start": 92.26,
+          "end": 92.34
+        },
+        {
+          "w": "short",
+          "start": 92.34,
+          "end": 92.6
+        },
+        {
+          "w": "video",
+          "start": 92.6,
+          "end": 92.92
+        },
+        {
+          "w": "for",
+          "start": 92.92,
+          "end": 93.26
+        },
+        {
+          "w": "every",
+          "start": 93.26,
+          "end": 93.56
+        },
+        {
+          "w": "activity.",
+          "start": 93.56,
+          "end": 94.02
+        },
+        {
+          "w": "It",
+          "start": 94.68,
+          "end": 95.2
+        },
+        {
+          "w": "also",
+          "start": 95.2,
+          "end": 95.48
+        },
+        {
+          "w": "has",
+          "start": 95.48,
+          "end": 95.8
+        },
+        {
+          "w": "the",
+          "start": 95.8,
+          "end": 95.9
+        },
+        {
+          "w": "tools",
+          "start": 95.9,
+          "end": 96.24
+        },
+        {
+          "w": "that",
+          "start": 96.24,
+          "end": 96.44
+        },
+        {
+          "w": "made",
+          "start": 96.44,
+          "end": 96.7
+        },
+        {
+          "w": "them:",
+          "start": 96.7,
+          "end": 96.92
+        },
+        {
+          "w": "paste",
+          "start": 97.02,
+          "end": 97.52
+        },
+        {
+          "w": "in",
+          "start": 97.52,
+          "end": 97.74
+        },
+        {
+          "w": "any",
+          "start": 97.74,
+          "end": 97.98
+        },
+        {
+          "w": "text",
+          "start": 97.98,
+          "end": 98.24
+        },
+        {
+          "w": "you",
+          "start": 98.24,
+          "end": 98.44
+        },
+        {
+          "w": "like,",
+          "start": 98.44,
+          "end": 98.82
+        },
+        {
+          "w": "and",
+          "start": 98.86,
+          "end": 99.26
+        },
+        {
+          "w": "out",
+          "start": 99.26,
+          "end": 99.5
+        },
+        {
+          "w": "come",
+          "start": 99.5,
+          "end": 99.68
+        },
+        {
+          "w": "the",
+          "start": 99.68,
+          "end": 99.86
+        },
+        {
+          "w": "grids,",
+          "start": 99.86,
+          "end": 100.28
+        },
+        {
+          "w": "the",
+          "start": 100.34,
+          "end": 100.7
+        },
+        {
+          "w": "sheets",
+          "start": 100.7,
+          "end": 101.06
+        },
+        {
+          "w": "and",
+          "start": 101.06,
+          "end": 101.22
+        },
+        {
+          "w": "the",
+          "start": 101.22,
+          "end": 101.34
+        },
+        {
+          "w": "booklets",
+          "start": 101.34,
+          "end": 101.68
+        },
+        {
+          "w": "for",
+          "start": 101.68,
+          "end": 101.88
+        },
+        {
+          "w": "it.",
+          "start": 101.88,
+          "end": 102.02
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "speaker": "BEN",
+      "tc": true,
+      "caption": "It's all free, under a Creative Commons licence, at llmsunplugged.org. Grab a picture book, and come and see how it works.",
+      "start": 103.29,
+      "end": 111.88,
+      "words": [
+        {
+          "w": "It's",
+          "start": 103.44,
+          "end": 103.96
+        },
+        {
+          "w": "all",
+          "start": 103.96,
+          "end": 104.04
+        },
+        {
+          "w": "free,",
+          "start": 104.04,
+          "end": 104.4
+        },
+        {
+          "w": "under",
+          "start": 104.54,
+          "end": 105.02
+        },
+        {
+          "w": "a",
+          "start": 105.02,
+          "end": 105.2
+        },
+        {
+          "w": "Creative",
+          "start": 105.2,
+          "end": 105.54
+        },
+        {
+          "w": "Commons",
+          "start": 105.54,
+          "end": 105.82
+        },
+        {
+          "w": "licence,",
+          "start": 106.01,
+          "end": 106.38
+        },
+        {
+          "w": "at",
+          "start": 106.48,
+          "end": 106.94
+        },
+        {
+          "w": "llmsunplugged.org.",
+          "start": 107.61,
+          "end": 108.1
+        },
+        {
+          "w": "Grab",
+          "start": 108.74,
+          "end": 109.26
+        },
+        {
+          "w": "a",
+          "start": 109.26,
+          "end": 109.46
+        },
+        {
+          "w": "picture",
+          "start": 109.46,
+          "end": 109.72
+        },
+        {
+          "w": "book,",
+          "start": 109.72,
+          "end": 109.88
+        },
+        {
+          "w": "and",
+          "start": 110.02,
+          "end": 110.44
+        },
+        {
+          "w": "come",
+          "start": 110.44,
+          "end": 110.64
+        },
+        {
+          "w": "and",
+          "start": 110.64,
+          "end": 110.82
+        },
+        {
+          "w": "see",
+          "start": 110.82,
+          "end": 111.02
+        },
+        {
+          "w": "how",
+          "start": 111.02,
+          "end": 111.24
+        },
+        {
+          "w": "it",
+          "start": 111.24,
+          "end": 111.34
+        },
+        {
+          "w": "works.",
+          "start": 111.34,
+          "end": 111.68
+        }
+      ]
+    }
+  ]
+}

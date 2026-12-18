@@ -1,0 +1,288 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Callout from "../components/Callout.astro";
+import TypstCompiler from "../components/TypstCompiler.svelte";
+---
+
+<PageLayout
+  title="Materials"
+  description="Ready-to-print booklets, worksheets, ledger sheets, search sheets and token cutouts for LLMs Unplugged—or generate your own from any text, in your browser."
+>
+  <h1>Materials</h1>
+
+  <p>
+    Everything to print for the lessons and activities, plus a
+    <a href="#generate-your-own">generator</a> that makes the same printouts from any text. If
+    you're running one of the lessons with slides, its page has a single download of everything it
+    needs: <a href="/lessons/how-ai-writes-stories/">How AI writes stories</a> (ledger sheets and
+    counters) or <a href="/lessons/my-first-language-model/">My First Language Model</a> (the grid,
+    a training text and booklets).
+  </p>
+
+  <p>
+    For hardbound editions of the same models, see the <a href="/library/">Library of Babble</a>.
+  </p>
+
+  <h2 id="ledgers">Ledgers</h2>
+
+  <p>
+    A ledger holds the model on a landscape sheet with one row per word, a cell for each word that
+    followed it, and a coloured tally box beside every cell. Training is tallying by hand while
+    somebody reads the text aloud. Generation is a cup of counters: one counter per tally mark in
+    the colour of its box, draw one, read the word beside that colour. The cup handles the weighted
+    sampling, and the boxes are coloured by column so one set of counters serves every row.
+  </p>
+
+  <Callout type="info" title="Ready-to-print ledger sets">
+    <p>
+      <a href="https://pdf.llmsunplugged.org/packs/how-ai-writes-stories.zip">
+        The printouts for How AI writes stories
+      </a
+      >{" "} (zip): five pre-tallied picture books, blank training sheets, six training texts, a
+      counters page and an instruction sheet, with a README saying what to print. The
+      <a href="/lessons/how-ai-writes-stories/">lesson page</a> has the plan.
+    </p>
+  </Callout>
+
+  <p>
+    The generator below builds a ledger set from any text: the sheets, dealt across a group in
+    alphabetical runs with a one-page facilitator brief in front; a page of counters to print
+    double-sided and cut up; and the training text as the tokeniser read it, marked where each word
+    starts a new row, for whoever reads it aloud. The sheets print in the colours of whatever
+    counters you have: pick a preset (there's one each for Skittles and M&amp;M's) or build your own
+    set. You can also choose whether the sheets come printed with only the prefixes, the prefixes
+    and their followers, or the whole trained model as an answer key.
+  </p>
+
+  <h2 id="worksheets">Worksheets</h2>
+
+  <p>
+    The printed grid for the <a href="/modules/training/">Training</a> activity (grid flavour), and
+    the flattering training text for the
+    <a href="/modules/fine-tuning/#a-nasty-adapter-flattery">Fine-tuning and LoRA</a> activity.
+  </p>
+
+  <Callout type="info" title="Ready-to-print worksheets">
+    <ul>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/worksheets/grid.pdf"> Bigram grid </a>{" "} (A3, one
+        per pair or group)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/worksheets/grid-48.pdf"> 48-word bigram grid </a>
+        {" "} (A3, smaller cells; for a model that grows past 32 words, as in Fine-tuning and LoRA)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/worksheets/sycophancy-text.pdf">
+          Sycophancy training text
+        </a
+        >{" "} (one per pair or group; tally it into an existing grid)
+      </li>
+    </ul>
+  </Callout>
+
+  <h2 id="booklets-for-dice-generation">Booklets (for dice generation)</h2>
+
+  <p>
+    A booklet is a model of a whole book, already trained and printed as dice tables. Look up the
+    word you just wrote, roll the dice, and read off the next word. Print one double-sided and
+    staple it down the left edge. Used in the{" "}
+    <a href="/modules/pretrained-generation/"> Pre-trained Model Generation </a>{" "} activity.
+  </p>
+
+  <Callout type="info" title="Ready-to-print booklets">
+    <ul>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/green-eggs-and-ham.pdf">
+          Green Eggs and Ham
+        </a
+        >{" "} (Dr Seuss, 4 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/the-cat-in-the-hat.pdf">
+          The Cat in the Hat
+        </a
+        >{" "} (Dr Seuss, 6 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/green-eggs-and-ham-trigram.pdf">
+          Green Eggs and Ham
+        </a
+        >{" "} (trigram, 5 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/the-cat-in-the-hat-trigram.pdf">
+          The Cat in the Hat
+        </a
+        >{" "} (trigram, 11 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/beatles.pdf"> Beatles Lyrics </a>{" "} (35
+        pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/the-man-from-snowy-river.pdf">
+          The Man from Snowy River
+        </a
+        >{" "} (Paterson, 48 pages; the one the My First Language Model decks use)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/a-christmas-carol.pdf">
+          A Christmas Carol
+        </a
+        >{" "} (Dickens, 54 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/frankenstein.pdf"> Frankenstein </a>
+        (Shelley, 106 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/collected-hemingway.pdf">
+          Collected Hemingway
+        </a
+        >{" "} (395 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/jiangnan.pdf"> 江南 <em>Jiangnan</em> </a
+        >{" "} (Han-dynasty folk poem, in Chinese, 4 pages)
+      </li>
+    </ul>
+    <p>
+      A trigram booklet keys each entry on the <em>two</em> previous words rather than one; each one
+      goes with its bigram booklet in the <a href="/modules/more-context/">More Context</a>
+      activity&rsquo;s comparison.
+    </p>
+  </Callout>
+
+  <p>
+    The generator below handles Chinese text too, tokenised into words (or single characters, with
+    the toggle) and ordered by pinyin; see
+    <a href="/news/2026-07-03-chinese-language-support/"> the announcement </a>{" "} for how the
+    Chinese booklets work.
+  </p>
+
+  <h2 id="search-sheets">Search sheets</h2>
+
+  <p>
+    A whole text's word pairs, shuffled and dealt across one page per participant. Everyone searches
+    their own sheet for the word just called out, and reads out what follows it. Each person holds
+    only a slice of the model, which makes these a quick way to run generation with a large group
+    and no scissors. The{" "}
+    <a href="/modules/search-sheets/">Search Sheets</a>
+    activity has the algorithm, running notes and discussion questions.
+  </p>
+
+  <Callout type="info" title="Ready-to-print search sheets">
+    <p>
+      Print these single-sided and hand out one sheet each. The first page is the briefing for
+      whoever is running the activity; every page after it is one participant&rsquo;s sheet, and
+      they are all different. How many sheets a set holds is set by the length of its text, given in
+      brackets: a set only works properly for roughly that many people, because every missing sheet
+      takes its share of the model with it. A shorter text makes a smaller set.
+    </p>
+    <ul>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/sheets/green-eggs-and-ham.pdf">
+          Green Eggs and Ham
+        </a
+        >{" "} (Dr Seuss, 15 sheets)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/sheets/peter-rabbit.pdf">
+          The Tale of Peter Rabbit
+        </a
+        >{" "} (Beatrix Potter, 17 sheets)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/sheets/the-cat-in-the-hat.pdf">
+          The Cat in the Hat
+        </a
+        >{" "} (Dr Seuss, 36 sheets;{" "}
+        <a href="https://pdf.llmsunplugged.org/sheets/the-cat-in-the-hat-2up-a4.pdf">
+          A5 sheets two-up on A4
+        </a>
+        )
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/sheets/australia.pdf"> Australia </a>{" "} (Simple
+        English Wikipedia, 79 sheets)
+      </li>
+    </ul>
+  </Callout>
+
+  <h2 id="cutouts">Cutouts</h2>
+
+  <p>
+    Printable token cards for hands-on training. Cut out the tokens, read the previous-word label on
+    each card. Spread them on a table during the{" "} <a href="/modules/training/">Training</a>
+    activity (cutouts variant), or sort them into piles as an optional extension.
+  </p>
+
+  <Callout type="info" title="Ready-to-print cutouts">
+    <p>
+      Print these double-sided. They're pre-rotated so the back of each sheet lines up with the
+      front for clean cutting under the default{" "} <em>long-edge</em> duplex binding. If your
+      printer comes out misaligned, switch to <em>short-edge</em> binding instead.
+    </p>
+    <ul>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/cutouts/green-eggs-and-ham.pdf">
+          Green Eggs and Ham
+        </a
+        >{" "} (Dr Seuss, 38 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/cutouts/where-is-the-green-sheep.pdf">
+          Where Is the Green Sheep?
+        </a
+        >{" "} (Mem Fox and Judy Horacek, 12 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/cutouts/were-going-on-a-bear-hunt.pdf">
+          We&rsquo;re Going on a Bear Hunt
+        </a
+        >{" "} (Michael Rosen, 26 pages)
+      </li>
+    </ul>
+  </Callout>
+
+  <h2 id="generate-your-own">Generate your own</h2>
+
+  <p>
+    Upload a text file or paste text, choose your options, and download a PDF. Your text is
+    processed in your browser without a server.
+  </p>
+
+  <ol>
+    <li><strong>Enter your text</strong>: upload a file or paste text directly</li>
+    <li><strong>Add metadata</strong>: provide a title (required) and optionally an author</li>
+    <li>
+      <strong>Choose options</strong>: select the n-gram size and output type (booklet, cutouts or
+      ledger)
+    </li>
+    <li><strong>Generate</strong>: preview as SVG or download as PDF</li>
+  </ol>
+
+  <h3>Supported file formats</h3>
+
+  <ul>
+    <li><code>.txt</code> &mdash; plain text files</li>
+    <li><code>.md</code> &mdash; markdown files (treated as plain text)</li>
+    <li>
+      <code>.docx</code> &mdash; Microsoft Word documents (text extracted, formatting ignored)
+    </li>
+    <li>
+      <code>.pdf</code> &mdash; PDF documents (best-effort text extraction; scanned/image-based PDFs
+      won&rsquo;t work)
+    </li>
+  </ul>
+
+  <Callout type="info" title="First use">
+    <p>
+      The in-browser compiler and processing modules are downloaded on first use, which may take a
+      moment.
+    </p>
+  </Callout>
+
+  <TypstCompiler client:visible />
+</PageLayout>

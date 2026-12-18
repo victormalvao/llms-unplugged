@@ -1,0 +1,99 @@
+---
+title: Demystifying large language models
+description:
+  A fifteen-minute talk in which the whole audience becomes a bigram language
+  model built from three unnamed books, generates a sentence nobody wrote, then
+  finds out which books the words came from.
+audience: any audience, up to a few hundred
+duration: 15 minutes
+flavour: sheets
+status: early-access
+decks:
+  - slug: demystifying-large-language-models
+    label: Demystifying large language models (15 min)
+modules:
+  - search-sheets
+heroImage: search-sheets
+listed: false
+order: 20
+---
+
+import UsingTheSlides from "../../components/UsingTheSlides.astro";
+import GlossaryTerm from "../../components/GlossaryTerm.astro";
+
+A TED-style talk where the speaking carries the argument and the slides act as
+brief cues. The audience is handed [search sheets](/modules/search-sheets/) as
+the house lights come up, runs the model for four minutes by show of hands, and
+then learns what it just did. The three source books are never named until near
+the end, and nothing on the printed sheets names them either, so a hall that has
+just generated "the old man sat in the hat" finds out it was Hemingway, Poe and
+Dr Seuss---in that order, because Seuss is the biggest recognition hit and has
+to land last.
+
+We gave it at the ANU Visionaries Among Us Showcase in August 2026, to a hall of
+about 360. The deck below is that talk with the event-specific slides taken
+out.
+
+## Running order
+
+Target thirteen minutes against a fifteen-minute slot; the run is where the
+spare time goes.
+
+| Time  | Beat                                                | Slides |
+| ----- | --------------------------------------------------- | ------ |
+| 0:00  | the tool before the story; two stories              | 1--3   |
+| 2:00  | look inside (sheets go out)                         | 4      |
+| 3:00  | what you've just been given, then the recipe + seed | 5--6   |
+| 5:00  | run the room (four minutes, 12--15 tokens)          | 7      |
+| 9:00  | what just happened: the role mapping                | 8--9   |
+| 10:00 | the sentence is in no book; three books             | 10--11 |
+| 13:00 | close and QR                                        | 12--15 |
+
+Only three slides carry real text: the algorithm, the role mapping and the
+three-book reveal. If a slide is tempting you to read it out, cut it rather than
+the sentence you were going to say.
+
+## You will need
+
+- one <GlossaryTerm id="search-sheets">search sheet</GlossaryTerm> per seat, dealt from the three texts together, with the title
+  and author left off every sheet (see "Printing it" below)
+- ushers to hand the sheets out on cue, fast: "take one, pass the rest along"
+- a whiteboard, or the deck's annotation layer, to write the growing sentence
+  where the back of the hall can read it
+- a projector for the slides
+
+## Before you deliver
+
+- rehearse the hand-out: the sheets go out on slide 4, not before, and the run
+  can't start until nearly everyone is holding one
+- pick loud seeds in case you need to restart; the deck notes list them for each
+  text
+- write big: fifteen <GlossaryTerm id="token">tokens</GlossaryTerm> at whiteboard size is the whole output, and the back
+  row has to be able to read it
+- the deck leaves out the ANU-at-80 slides that closed the first delivery;
+  they were for that event only
+
+## Printing it
+
+[The 120 search sheets](https://pdf.llmsunplugged.org/sheets/demystifying-large-language-models.pdf)
+cover a room of 120. For a bigger hall, print the whole set again rather than
+dealing more sheets: three copies covers about 360, every token pair is then
+held by three people, the proportions are unchanged, and one empty seat no
+longer takes a pair out of the room. Print single-sided at full A4, not two-up
+on A5: the sheets are read at arm's length, in a darkened hall, by people who
+have never seen one before.
+
+[The lectern brief](https://pdf.llmsunplugged.org/sheets/demystifying-large-language-models-brief.pdf)
+is a page of its own, so it never ends up in the handout stack. The deal is
+pinned in `cli/Makefile` in the
+[repo](https://github.com/ANUcybernetics/llms-unplugged), so a reprint matches
+the copies already in the hall.
+
+<UsingTheSlides
+  decks={[
+    {
+      slug: "demystifying-large-language-models",
+      label: "Demystifying large language models (15 min)",
+    },
+  ]}
+/>

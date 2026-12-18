@@ -1,0 +1,77 @@
+---
+title: Build, break, extend
+description:
+  An extended cutouts workshop. Build paper language models from scratch,
+  combine them, break them (sycophancy), extend them with tools, and finish with
+  a poetry slam.
+audience: high school to adults
+duration: 3 hours
+flavour: cutouts
+decks:
+  - slug: build-break-extend
+    label: Build, break, extend (3 hours)
+modules:
+  - training
+  - generation
+  - sycophancy
+  - agentic-ai
+order: 4
+status: early-access
+listed: false
+heroImage: build-break-extend
+---
+
+import Callout from "../../components/Callout.astro";
+import UsingTheSlides from "../../components/UsingTheSlides.astro";
+import GlossaryTerm from "../../components/GlossaryTerm.astro";
+
+A half-day deep dive using the paper <GlossaryTerm id="cutouts">cutout</GlossaryTerm> models. Participants build their own <GlossaryTerm id="language-model">language models</GlossaryTerm>, pool them into
+bigger ones, deliberately break them (<GlossaryTerm id="training">training</GlossaryTerm>
+in <GlossaryTerm id="sycophancy">sycophancy</GlossaryTerm>), extend them with <GlossaryTerm id="tool-use">tools</GlossaryTerm>, and put everything together in
+a closing poetry slam where each group designs a model to perform its own
+generated verse.
+
+<Callout type="info">
+
+We delivered this lesson once and it worked, but we won't run it this way again.
+For a half day with Years 9 and up, run [Shaping a model](/lessons/shaping-a-model/)
+instead. This page stays up for anyone already using it.
+
+</Callout>
+
+## Lesson plan
+
+| Section                            | Time   |
+| ---------------------------------- | ------ |
+| Icebreaker and intro               | 20 min |
+| [Training](/modules/training/)     | 20 min |
+| [Generation](/modules/generation/) | 20 min |
+| Combining models                   | 25 min |
+| _Break_                            | 10 min |
+| [Sycophancy](/modules/sycophancy/) | 20 min |
+| [Agentic AI](/modules/agentic-ai/) | 20 min |
+| Poetry slam                        | 45 min |
+
+Combining models is a deck-only section (it doesn't have a standalone activity
+page yet): it pools two groups' cutout spreads to show what more <GlossaryTerm id="training-data">training data</GlossaryTerm>
+buys you. The poetry slam, where each group chooses training data and sampling
+rules for a model that another group builds and performs, is described in the
+[Sampling](/modules/sampling/) activity.
+
+## You will need
+
+- printed token cutouts for several texts (bigram, `-n 2`); see the
+  [Materials](/tools/#cutouts) page for ready-to-print packs
+- sycophancy cutouts for the "break" section: there's no ready-to-print pack
+  yet, so generate them with the CLI
+  (`llms_unplugged cutouts -i data/originals/sycophancy.txt -n 2 --duplex`)
+- clear table space per group of 2-4, plus room to pool spreads when groups
+  combine models
+- pen and paper per group
+- a projector for the slides
+
+<UsingTheSlides
+  decks={[
+    { slug: "build-break-extend", label: "Build, break, extend (3 hours)" },
+  ]}
+/>

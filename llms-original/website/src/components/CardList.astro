@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import Card from "astro-theme-university/components/Card.astro";
+import { moduleHeroImage } from "../lib/hero-images";
+import { type Module, modulesInTopic } from "../lib/modules";
+import type { Topic } from "../lib/topics";
+
+interface Props {
+  /** Explicit module slugs (may span topics), rendered in `order`. */
+  modules?: string[];
+  /** A topic: renders that topic's listed modules, in `order`. */
+  topic?: Topic;
+}
+
+const { modules: filterSlugs, topic } = Astro.props;
+
+let cards: Module[];
+if (topic) {
+  cards = await modulesInTopic(topic);
+} else if (filterSlugs) {
+  const all = (await getCollection("modules")).toSorted((a, b) => a.data.order - b.data.order);
+  cards = all.filter((m) => filterSlugs.includes(m.id));
+} else {
+  cards = [];
+}
+---
+
+<div class="at-card-grid at-card-grid--2">
+  {cards.map((module) => <Card
+    href={`/modules/${module.id}/`}
+    title={module.data.title}
+    image={moduleHeroImage(module.id)}
+  >
+    <p class="card-description">{module.data.description}</p>
+    <p class="card-badges">
+      {module.data.audience} &middot; {module.data.duration} &middot;{" "}
+      {module.data.bases.join(", ")}
+    </p>
+  </Card>)}
+</div>

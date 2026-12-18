@@ -1,0 +1,9 @@
+  lang:"pt-BR",
+  labels:{skipToContent:"Ir ao conteúdo",mainNav:"Principal",search:"Buscar",searchButton:"Buscar (Ctrl+K)",searchPlaceholder:"Buscar…",searchResults:"Resultados",searching:"Buscando…",searchUnavailable:"Busca indisponível",noResults:"Sem resultados para “{query}”",legal:"Licenças",licence:"Licença {licence}"},
+  links:[
+    {text:"Aulas (EN)",href:"https://www.llmsunplugged.org/lessons/"},
+    {text:"Atividades",href:"/modules/"},
+    {text:"Materiais (EN)",href:"https://www.llmsunplugged.org/tools/"},
+    {text:"Educadores (EN)",href:"https://www.llmsunplugged.org/educators/"},
+    {text:"Sobre",href:"/about/"}
+  ],

@@ -1,0 +1,94 @@
+/* The ledger deck's generation walkthrough: the story's ledger and its cup
+   side by side, under the story-so-far line.
+
+   A fixed two-track grid rather than a centred flex row: the cup's column is
+   held open even on a frame that has no cup ("only one place to go"), so the
+   sheet sits in the same place on every frame of the walkthrough and the eye
+   has only the lit row to follow. The whole run auto-animates, so the sheet
+   and the story line are left alone and only the counters going into a cup,
+   the one coming out, and the word landing on the page move. */
+.reveal .ledger-step {
+  display: grid;
+  grid-template-columns: auto 15rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-inline: auto;
+
+  /* Six rows under the story line; the walkthrough's frames have no
+     heading, so the sheet takes the height a heading would have used. */
+  --sheet-size: 1.12rem;
+}
+
+/* A bare row in the step (the finale's call-out) clusters with its cup
+   around the centre rather than its own auto margins pushing the cup to the
+   edge. Direct child only: a sheet's rows take the sheet's size. */
+.reveal .ledger-step > .ledger-row {
+  margin-inline: 0;
+  --row-size: 1.15rem;
+}
+
+/* Several rows read top to bottom, for a set of rows compared at once (the
+   the training texts' rows for the same word in the finale). */
+.reveal .ledger-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin-inline: auto;
+}
+
+.reveal .ledger-stack .ledger-row {
+  --row-size: 1rem;
+}
+
+/* The training texts' rows for "the", alone under their heading: their
+   followers run longer than the picture books' ("kookaburra"), so the word
+   boxes are wider than a sheet's, and the rows take the full content width
+   (50.8em across at these boxes). */
+.reveal .ledger-stack.long-words .ledger-row {
+  --cell: 7em;
+  --row-size: calc(1120px / 50.8);
+}
+
+/* A sheet on its own under a heading: four rows and no caption, so it takes
+   the full content width of the slide. The sheet's tracks are fixed in em
+   (46.6em across, padding included), so the width is set through its size:
+   1120px of content on the fixed 1280px canvas. */
+.reveal [data-id="ledger-sheet"] {
+  --sheet-size: calc(1120px / 46.6);
+}
+
+/* The five sheets of a group's set, side by side across the full width. */
+.reveal .sheets {
+  --sheets-size: 1.08rem;
+}
+
+/* The quick training's opening pairs: no heading, the text on one line
+   above a sheet that only ever reaches eight rows, so both take the full
+   width; the rows are a little shorter so all eight fit the height. */
+.reveal .training[data-training="quick-train"] {
+  grid-template-columns: auto;
+  gap: 1.5rem;
+  font-size: 1.6rem;
+
+  --sheet-size: 1.8rem;
+  --row-height: 2em;
+}
+
+/* The quick training's row for "the", alone under its heading at the full
+   content width. */
+.reveal .ledger-row[data-id="quick-the"] {
+  --row-size: 1.55rem;
+}
+
+/* Reveal fades in every element of an auto-animate slide that has no data-id
+   match on the slide before, which re-draws the cup's outline, the row and
+   the labels on every step. Only the tokens should move: a counter going
+   into the cup and a word landing on the page. */
+.reveal
+  section[data-auto-animate]
+  [data-auto-animate-target^="unmatched"]:not(.counter, .ledger-token, .tok) {
+  opacity: 1 !important;
+  transition: none !important;
+}

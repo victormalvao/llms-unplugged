@@ -1,0 +1,104 @@
+{/* _class: hero */}
+
+# Combining models
+
+![bg](./assets/bg-models-meet.avif)
+
+```notes
+New idea: merge two groups' trained piles into one bigger model. Sets up sycophancy and tool-use, which are both just "add more cutouts".
+```
+
+---
+
+## Your goal
+
+![bg right:40%](./assets/bg-confluence.avif)
+
+pair up with another group and **pool your cutouts** into one big spread, then
+generate from the combined pile
+
+your model just got bigger, and its training data just got more varied
+
+```notes
+Pool two groups' piles; the model gets bigger and its data more varied. ~2 min to pair up and merge spreads.
+```
+
+---
+
+## Worked example: two piles, one spread
+
+you trained on _Green Eggs and Ham_; they trained on _Peter Rabbit_:
+
+<CutoutRow>
+  <Cutout prev="i" next="am" />
+  <Cutout prev="am" next="sam" />
+  <Cutout prev="sam" next="." />
+  <Cutout prev="the" next="rabbit" />
+  <Cutout prev="rabbit" next="ran" />
+  <Cutout prev="ran" next="away" />
+</CutoutRow>
+
+shared words like <Token next>the</Token>, <Token next>i</Token>, <Token next>.</Token>
+let your chain drift mid-sentence:
+
+> alone: _"i am sam . sam i am ."_
+>
+> combined: _"i am sam . the rabbit ran away ."_
+
+```notes
+Shared words (the, i, .) bridge the two books, so the chain can drift from one into the other mid-sentence. Same mechanism as before, with a richer pile pulling in two directions.
+```
+
+---
+
+## You will need
+
+![bg right:40%](./assets/bg-group-activity.avif)
+
+**pair up with another pair**
+
+both groups' trained cutouts (pooled into one spread)
+
+pen and paper to write down the generated text
+
+---
+
+## Activity (15 min)
+
+![bg right:40%](./assets/bg-activity-generation.avif)
+
+combine both spreads on one table
+
+generate 1--2 sentences from the merged pile
+
+notice: does it sound like one book, the other, or a mash-up?
+
+```notes
+Generate 1--2 sentences from the merged pile, then have them judge whose book it sounds like. 15 min, circulate.
+```
+
+---
+
+{/* _class: hero */}
+
+# Shareback
+
+![bg](./assets/bg-shareback.avif)
+
+```notes
+Take 2--3 groups: one book, or a mash-up? ~5 min.
+```
+
+---
+
+## The _language_ of language models
+
+![bg right:60%](./assets/bg-vocabulary.avif)
+
+domain
+
+scale
+
+```notes
+Everyday sense first, then ours, one line each: a domain is a website address or someone's area of expertise; here it's the subject or style a text belongs to. Scale is fish scales or bathroom scales; here it means more data and a bigger model.
+```

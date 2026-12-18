@@ -1,0 +1,100 @@
+---
+title: LLMs Unplugged — How AI writes stories with cutouts
+description:
+  A 90-minute primary-school workshop (years 5-6) using paper cutout language
+  models to discover how AI writes stories
+unlisted: true
+---
+
+import Token from "../components/Token.astro";
+import Cutout from "../components/Cutout.astro";
+import CutoutRow from "../components/CutoutRow.astro";
+import CutoutsOverview from "../components/CutoutsOverview.svelte";
+import Timer from "astromotion/components/Timer.astro";
+import PresenterGrid from "../components/PresenterGrid.astro";
+import SocyLogo from "astro-theme-anu/components/SocyLogo.astro";
+import BgMusic from "../components/BgMusic.astro";
+import CopyButton from "../components/CopyButton.astro";
+import { STORY_FIELDS, STORY_PROMPT } from "../lib/storyPrompt";
+import "../styles/widgets.css";
+
+<BgMusic />
+
+export const components = { code: Token };
+
+export const OVERVIEW_TOKENS =
+  "and i will eat them here and there . say ! i will eat them anywhere ! i do so like green eggs and ham !";
+
+```comment
+90-minute workshop for year 5-6 primary-school students. Five parts:
+  Part 1 (15 min)  What is AI? (yr5-6-what-is-ai)
+  Part 2 (20 min)  Training (yr5-6-pattern-warmup + yr5-6-definitions + cutouts-training)
+  Part 3 (25 min)  Generation (cutouts-generation)
+  Part 4 (15 min)  Class story (yr5-6-class-story; optional, drop if running over)
+  Part 5 (10 min)  Wrap-up + Q&A (yr5-6-wrap-up)
+Allow 5 min for arrival/settle/introductions before Part 1.
+
+Before each delivery:
+- have a few "predict the next word" prompts ready for the whiteboard
+  (include this school's values); see yr5-6-pattern-warmup.mdx
+- print the token cutouts (-n 2) for the chosen books and (ideally) pre-cut
+  into strips
+```
+
+{/* _class: hero */}
+
+# LLMs Unplugged
+
+## How AI writes stories
+
+![bg](./assets/bg-title-wide.avif)
+
+```notes
+Open warm: today we'll find out how AI writes stories, and build our own with paper, without computers.
+```
+
+---
+
+{/* @include ./partials/ack-country.mdx */}
+
+---
+
+{/* @include ./partials/presenters.mdx */}
+
+---
+
+{/* @include ./partials/yr5-6-what-is-ai.mdx */}
+
+---
+
+{/* @include ./partials/yr5-6-pattern-warmup.mdx */}
+
+---
+
+{/* @include ./partials/yr5-6-definitions.mdx */}
+
+---
+
+{/* @include ./partials/cutouts-training.mdx */}
+
+---
+
+{/* @include ./partials/cutouts-generation.mdx */}
+
+---
+
+{/* @include ./partials/yr5-6-class-story.mdx */}
+
+---
+
+{/* @include ./partials/yr5-6-wrap-up.mdx */}
+
+---
+
+{/* @include ./partials/qualtrics.mdx */}
+
+---
+
+{/* _class: socy-logo */}
+
+<SocyLogo />

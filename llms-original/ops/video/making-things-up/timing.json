@@ -1,0 +1,1827 @@
+{
+  "slug": "making-things-up",
+  "audio": "assets/voice.wav",
+  "duration": 145.524,
+  "lines": [
+    {
+      "i": 0,
+      "speaker": "BEN",
+      "tc": true,
+      "caption": "AI models sometimes give an answer that sounds right and isn't. People call it hallucinating. Our paper model can do it too, and we can check it against the book.",
+      "start": 0.42,
+      "end": 10.03,
+      "words": [
+        {
+          "w": "AI",
+          "start": 0.57,
+          "end": 0.81
+        },
+        {
+          "w": "models",
+          "start": 0.81,
+          "end": 1.13
+        },
+        {
+          "w": "sometimes",
+          "start": 1.13,
+          "end": 1.49
+        },
+        {
+          "w": "give",
+          "start": 1.49,
+          "end": 1.97
+        },
+        {
+          "w": "an",
+          "start": 1.97,
+          "end": 2.07
+        },
+        {
+          "w": "answer",
+          "start": 2.07,
+          "end": 2.41
+        },
+        {
+          "w": "that",
+          "start": 2.41,
+          "end": 2.63
+        },
+        {
+          "w": "sounds",
+          "start": 2.63,
+          "end": 2.93
+        },
+        {
+          "w": "right",
+          "start": 2.93,
+          "end": 3.23
+        },
+        {
+          "w": "and",
+          "start": 3.23,
+          "end": 3.51
+        },
+        {
+          "w": "isn't.",
+          "start": 3.51,
+          "end": 3.97
+        },
+        {
+          "w": "People",
+          "start": 4.01,
+          "end": 4.61
+        },
+        {
+          "w": "call",
+          "start": 4.61,
+          "end": 4.95
+        },
+        {
+          "w": "it",
+          "start": 4.95,
+          "end": 5.23
+        },
+        {
+          "w": "hallucinating.",
+          "start": 5.23,
+          "end": 5.91
+        },
+        {
+          "w": "Our",
+          "start": 6.33,
+          "end": 6.63
+        },
+        {
+          "w": "paper",
+          "start": 6.63,
+          "end": 6.93
+        },
+        {
+          "w": "model",
+          "start": 6.93,
+          "end": 7.15
+        },
+        {
+          "w": "can",
+          "start": 7.15,
+          "end": 7.39
+        },
+        {
+          "w": "do",
+          "start": 7.39,
+          "end": 7.57
+        },
+        {
+          "w": "it",
+          "start": 7.57,
+          "end": 7.69
+        },
+        {
+          "w": "too,",
+          "start": 7.69,
+          "end": 7.91
+        },
+        {
+          "w": "and",
+          "start": 8.05,
+          "end": 8.55
+        },
+        {
+          "w": "we",
+          "start": 8.55,
+          "end": 8.71
+        },
+        {
+          "w": "can",
+          "start": 8.71,
+          "end": 8.85
+        },
+        {
+          "w": "check",
+          "start": 8.85,
+          "end": 9.11
+        },
+        {
+          "w": "it",
+          "start": 9.11,
+          "end": 9.23
+        },
+        {
+          "w": "against",
+          "start": 9.23,
+          "end": 9.45
+        },
+        {
+          "w": "the",
+          "start": 9.45,
+          "end": 9.65
+        },
+        {
+          "w": "book.",
+          "start": 9.65,
+          "end": 9.83
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "In the book's story, the magpie swoops. The dog runs. The magpie returns to the fence. We can check each of those against the page.",
+      "start": 10.88,
+      "end": 21.69,
+      "words": [
+        {
+          "w": "In",
+          "start": 11.03,
+          "end": 11.27
+        },
+        {
+          "w": "the",
+          "start": 11.27,
+          "end": 11.39
+        },
+        {
+          "w": "book's",
+          "start": 11.39,
+          "end": 11.67
+        },
+        {
+          "w": "story,",
+          "start": 11.67,
+          "end": 11.99
+        },
+        {
+          "w": "the",
+          "start": 12.19,
+          "end": 12.47
+        },
+        {
+          "w": "magpie",
+          "start": 12.47,
+          "end": 12.83
+        },
+        {
+          "w": "swoops.",
+          "start": 12.83,
+          "end": 13.53
+        },
+        {
+          "w": "The",
+          "start": 14.01,
+          "end": 14.61
+        },
+        {
+          "w": "dog",
+          "start": 14.61,
+          "end": 14.85
+        },
+        {
+          "w": "runs.",
+          "start": 14.85,
+          "end": 15.11
+        },
+        {
+          "w": "The",
+          "start": 15.91,
+          "end": 16.51
+        },
+        {
+          "w": "magpie",
+          "start": 16.51,
+          "end": 16.95
+        },
+        {
+          "w": "returns",
+          "start": 16.95,
+          "end": 17.39
+        },
+        {
+          "w": "to",
+          "start": 17.39,
+          "end": 17.83
+        },
+        {
+          "w": "the",
+          "start": 17.83,
+          "end": 17.95
+        },
+        {
+          "w": "fence.",
+          "start": 17.95,
+          "end": 18.27
+        },
+        {
+          "w": "We",
+          "start": 18.99,
+          "end": 19.59
+        },
+        {
+          "w": "can",
+          "start": 19.59,
+          "end": 19.73
+        },
+        {
+          "w": "check",
+          "start": 19.73,
+          "end": 19.99
+        },
+        {
+          "w": "each",
+          "start": 19.99,
+          "end": 20.21
+        },
+        {
+          "w": "of",
+          "start": 20.21,
+          "end": 20.45
+        },
+        {
+          "w": "those",
+          "start": 20.45,
+          "end": 20.65
+        },
+        {
+          "w": "against",
+          "start": 20.65,
+          "end": 20.95
+        },
+        {
+          "w": "the",
+          "start": 20.95,
+          "end": 21.19
+        },
+        {
+          "w": "page.",
+          "start": 21.19,
+          "end": 21.49
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "Now generate a sentence. \"Down swoops the dog.\"",
+      "start": 23.24,
+      "end": 27.53,
+      "words": [
+        {
+          "w": "Now",
+          "start": 23.39,
+          "end": 23.69
+        },
+        {
+          "w": "generate",
+          "start": 23.69,
+          "end": 23.99
+        },
+        {
+          "w": "a",
+          "start": 23.99,
+          "end": 24.29
+        },
+        {
+          "w": "sentence.",
+          "start": 24.29,
+          "end": 24.59
+        },
+        {
+          "w": "\"Down",
+          "start": 25.81,
+          "end": 26.41
+        },
+        {
+          "w": "swoops",
+          "start": 26.41,
+          "end": 26.91
+        },
+        {
+          "w": "the",
+          "start": 26.91,
+          "end": 27.09
+        },
+        {
+          "w": "dog.\"",
+          "start": 27.09,
+          "end": 27.33
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "Suppose we wanted an answer to \"Who swoops down in the story?\" Our generated sentence says the dog. The book says the magpie. We'd need to check the book before using that as an answer.",
+      "start": 29.37,
+      "end": 42.58,
+      "words": [
+        {
+          "w": "Suppose",
+          "start": 29.52,
+          "end": 30.04
+        },
+        {
+          "w": "we",
+          "start": 30.04,
+          "end": 30.44
+        },
+        {
+          "w": "wanted",
+          "start": 30.44,
+          "end": 30.74
+        },
+        {
+          "w": "an",
+          "start": 30.74,
+          "end": 30.92
+        },
+        {
+          "w": "answer",
+          "start": 30.92,
+          "end": 31.28
+        },
+        {
+          "w": "to",
+          "start": 31.28,
+          "end": 31.5
+        },
+        {
+          "w": "\"Who",
+          "start": 31.6,
+          "end": 31.9
+        },
+        {
+          "w": "swoops",
+          "start": 31.9,
+          "end": 32.32
+        },
+        {
+          "w": "down",
+          "start": 32.32,
+          "end": 32.56
+        },
+        {
+          "w": "in",
+          "start": 32.56,
+          "end": 32.74
+        },
+        {
+          "w": "the",
+          "start": 32.74,
+          "end": 32.82
+        },
+        {
+          "w": "story?\"",
+          "start": 32.82,
+          "end": 33.08
+        },
+        {
+          "w": "Our",
+          "start": 33.92,
+          "end": 34.44
+        },
+        {
+          "w": "generated",
+          "start": 34.44,
+          "end": 34.88
+        },
+        {
+          "w": "sentence",
+          "start": 34.88,
+          "end": 35.32
+        },
+        {
+          "w": "says",
+          "start": 35.32,
+          "end": 35.86
+        },
+        {
+          "w": "the",
+          "start": 35.86,
+          "end": 36.08
+        },
+        {
+          "w": "dog.",
+          "start": 36.08,
+          "end": 36.38
+        },
+        {
+          "w": "The",
+          "start": 36.96,
+          "end": 37.48
+        },
+        {
+          "w": "book",
+          "start": 37.48,
+          "end": 37.68
+        },
+        {
+          "w": "says",
+          "start": 37.68,
+          "end": 37.92
+        },
+        {
+          "w": "the",
+          "start": 37.92,
+          "end": 38.14
+        },
+        {
+          "w": "magpie.",
+          "start": 38.14,
+          "end": 38.46
+        },
+        {
+          "w": "We'd",
+          "start": 39.34,
+          "end": 39.86
+        },
+        {
+          "w": "need",
+          "start": 39.86,
+          "end": 40.04
+        },
+        {
+          "w": "to",
+          "start": 40.04,
+          "end": 40.2
+        },
+        {
+          "w": "check",
+          "start": 40.2,
+          "end": 40.42
+        },
+        {
+          "w": "the",
+          "start": 40.42,
+          "end": 40.56
+        },
+        {
+          "w": "book",
+          "start": 40.56,
+          "end": 40.76
+        },
+        {
+          "w": "before",
+          "start": 40.76,
+          "end": 41.02
+        },
+        {
+          "w": "using",
+          "start": 41.02,
+          "end": 41.44
+        },
+        {
+          "w": "that",
+          "start": 41.44,
+          "end": 41.7
+        },
+        {
+          "w": "as",
+          "start": 41.7,
+          "end": 41.88
+        },
+        {
+          "w": "an",
+          "start": 41.88,
+          "end": 42.02
+        },
+        {
+          "w": "answer.",
+          "start": 42.02,
+          "end": 42.38
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "Look at how it got there. \"Down swoops the\" is in the book. \"The dog\" is in the book. A full stop after \"dog\" is in the book too. Every pair is in the book. The sentence isn't.",
+      "start": 43.87,
+      "end": 60.22,
+      "words": [
+        {
+          "w": "Look",
+          "start": 44.02,
+          "end": 44.54
+        },
+        {
+          "w": "at",
+          "start": 44.54,
+          "end": 44.66
+        },
+        {
+          "w": "how",
+          "start": 44.66,
+          "end": 44.82
+        },
+        {
+          "w": "it",
+          "start": 44.82,
+          "end": 45.0
+        },
+        {
+          "w": "got",
+          "start": 45.0,
+          "end": 45.14
+        },
+        {
+          "w": "there.",
+          "start": 45.14,
+          "end": 45.42
+        },
+        {
+          "w": "\"Down",
+          "start": 46.7,
+          "end": 47.22
+        },
+        {
+          "w": "swoops",
+          "start": 47.22,
+          "end": 47.66
+        },
+        {
+          "w": "the\"",
+          "start": 47.66,
+          "end": 47.78
+        },
+        {
+          "w": "is",
+          "start": 47.78,
+          "end": 48.04
+        },
+        {
+          "w": "in",
+          "start": 48.04,
+          "end": 48.22
+        },
+        {
+          "w": "the",
+          "start": 48.22,
+          "end": 48.32
+        },
+        {
+          "w": "book.",
+          "start": 48.32,
+          "end": 48.52
+        },
+        {
+          "w": "\"The",
+          "start": 49.56,
+          "end": 50.08
+        },
+        {
+          "w": "dog\"",
+          "start": 50.08,
+          "end": 50.36
+        },
+        {
+          "w": "is",
+          "start": 50.36,
+          "end": 50.64
+        },
+        {
+          "w": "in",
+          "start": 50.64,
+          "end": 50.8
+        },
+        {
+          "w": "the",
+          "start": 50.8,
+          "end": 50.9
+        },
+        {
+          "w": "book.",
+          "start": 50.9,
+          "end": 51.12
+        },
+        {
+          "w": "A",
+          "start": 52.2,
+          "end": 52.72
+        },
+        {
+          "w": "full",
+          "start": 52.72,
+          "end": 52.9
+        },
+        {
+          "w": "stop",
+          "start": 52.9,
+          "end": 53.2
+        },
+        {
+          "w": "after",
+          "start": 53.2,
+          "end": 53.52
+        },
+        {
+          "w": "\"dog\"",
+          "start": 53.52,
+          "end": 53.82
+        },
+        {
+          "w": "is",
+          "start": 53.82,
+          "end": 54.1
+        },
+        {
+          "w": "in",
+          "start": 54.1,
+          "end": 54.24
+        },
+        {
+          "w": "the",
+          "start": 54.24,
+          "end": 54.34
+        },
+        {
+          "w": "book",
+          "start": 54.34,
+          "end": 54.52
+        },
+        {
+          "w": "too.",
+          "start": 54.52,
+          "end": 54.7
+        },
+        {
+          "w": "Every",
+          "start": 55.94,
+          "end": 56.46
+        },
+        {
+          "w": "pair",
+          "start": 56.46,
+          "end": 56.72
+        },
+        {
+          "w": "is",
+          "start": 56.72,
+          "end": 57.08
+        },
+        {
+          "w": "in",
+          "start": 57.08,
+          "end": 57.2
+        },
+        {
+          "w": "the",
+          "start": 57.2,
+          "end": 57.3
+        },
+        {
+          "w": "book.",
+          "start": 57.3,
+          "end": 57.5
+        },
+        {
+          "w": "The",
+          "start": 58.46,
+          "end": 59.02
+        },
+        {
+          "w": "sentence",
+          "start": 59.02,
+          "end": 59.38
+        },
+        {
+          "w": "isn't.",
+          "start": 59.38,
+          "end": 60.02
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "Rank the short sentences by how likely they are. \"It watches.\" first. \"It is spring.\" \"It sits on the fence.\" All in the book. Then three it never says: \"Here comes the fence.\", \"Down swoops the fence.\" and \"Back goes the fence.\"",
+      "start": 61.25,
+      "end": 79.26,
+      "words": [
+        {
+          "w": "Rank",
+          "start": 61.4,
+          "end": 61.76
+        },
+        {
+          "w": "the",
+          "start": 61.76,
+          "end": 61.94
+        },
+        {
+          "w": "short",
+          "start": 61.94,
+          "end": 62.14
+        },
+        {
+          "w": "sentences",
+          "start": 62.14,
+          "end": 62.66
+        },
+        {
+          "w": "by",
+          "start": 62.66,
+          "end": 63.12
+        },
+        {
+          "w": "how",
+          "start": 63.12,
+          "end": 63.34
+        },
+        {
+          "w": "likely",
+          "start": 63.34,
+          "end": 63.74
+        },
+        {
+          "w": "they",
+          "start": 63.74,
+          "end": 63.98
+        },
+        {
+          "w": "are.",
+          "start": 63.98,
+          "end": 64.22
+        },
+        {
+          "w": "\"It",
+          "start": 65.1,
+          "end": 65.38
+        },
+        {
+          "w": "watches.\"",
+          "start": 65.38,
+          "end": 65.76
+        },
+        {
+          "w": "first.",
+          "start": 66.02,
+          "end": 66.38
+        },
+        {
+          "w": "\"It",
+          "start": 67.24,
+          "end": 67.8
+        },
+        {
+          "w": "is",
+          "start": 67.8,
+          "end": 67.92
+        },
+        {
+          "w": "spring.\"",
+          "start": 67.92,
+          "end": 68.16
+        },
+        {
+          "w": "\"It",
+          "start": 68.9,
+          "end": 69.46
+        },
+        {
+          "w": "sits",
+          "start": 69.46,
+          "end": 69.64
+        },
+        {
+          "w": "on",
+          "start": 69.64,
+          "end": 69.88
+        },
+        {
+          "w": "the",
+          "start": 69.88,
+          "end": 70.0
+        },
+        {
+          "w": "fence.\"",
+          "start": 70.0,
+          "end": 70.28
+        },
+        {
+          "w": "All",
+          "start": 71.14,
+          "end": 71.7
+        },
+        {
+          "w": "in",
+          "start": 71.7,
+          "end": 71.84
+        },
+        {
+          "w": "the",
+          "start": 71.84,
+          "end": 71.96
+        },
+        {
+          "w": "book.",
+          "start": 71.96,
+          "end": 72.18
+        },
+        {
+          "w": "Then",
+          "start": 72.84,
+          "end": 73.4
+        },
+        {
+          "w": "three",
+          "start": 73.4,
+          "end": 73.72
+        },
+        {
+          "w": "it",
+          "start": 73.72,
+          "end": 73.88
+        },
+        {
+          "w": "never",
+          "start": 73.88,
+          "end": 74.06
+        },
+        {
+          "w": "says:",
+          "start": 74.06,
+          "end": 74.4
+        },
+        {
+          "w": "\"Here",
+          "start": 74.6,
+          "end": 75.08
+        },
+        {
+          "w": "comes",
+          "start": 75.08,
+          "end": 75.3
+        },
+        {
+          "w": "the",
+          "start": 75.3,
+          "end": 75.46
+        },
+        {
+          "w": "fence.\",",
+          "start": 75.46,
+          "end": 75.74
+        },
+        {
+          "w": "\"Down",
+          "start": 75.96,
+          "end": 76.46
+        },
+        {
+          "w": "swoops",
+          "start": 76.46,
+          "end": 76.86
+        },
+        {
+          "w": "the",
+          "start": 76.86,
+          "end": 77.06
+        },
+        {
+          "w": "fence.\"",
+          "start": 77.06,
+          "end": 77.36
+        },
+        {
+          "w": "and",
+          "start": 77.66,
+          "end": 78.14
+        },
+        {
+          "w": "\"Back",
+          "start": 78.14,
+          "end": 78.32
+        },
+        {
+          "w": "goes",
+          "start": 78.32,
+          "end": 78.62
+        },
+        {
+          "w": "the",
+          "start": 78.62,
+          "end": 78.84
+        },
+        {
+          "w": "fence.\"",
+          "start": 78.84,
+          "end": 79.06
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "Each of those is more likely than \"Here comes the dog\", which the book actually says. In the counts, \"fence\" follows \"the\" as often as \"dog\" does, and a full stop always follows \"fence\". After \"dog\", it's three times in four.",
+      "start": 80.75,
+      "end": 94.44,
+      "words": [
+        {
+          "w": "Each",
+          "start": 80.9,
+          "end": 81.26
+        },
+        {
+          "w": "of",
+          "start": 81.26,
+          "end": 81.36
+        },
+        {
+          "w": "those",
+          "start": 81.36,
+          "end": 81.56
+        },
+        {
+          "w": "is",
+          "start": 81.56,
+          "end": 81.82
+        },
+        {
+          "w": "more",
+          "start": 81.82,
+          "end": 81.98
+        },
+        {
+          "w": "likely",
+          "start": 81.98,
+          "end": 82.34
+        },
+        {
+          "w": "than",
+          "start": 82.34,
+          "end": 82.62
+        },
+        {
+          "w": "\"Here",
+          "start": 82.62,
+          "end": 82.9
+        },
+        {
+          "w": "comes",
+          "start": 82.9,
+          "end": 83.16
+        },
+        {
+          "w": "the",
+          "start": 83.16,
+          "end": 83.36
+        },
+        {
+          "w": "dog\",",
+          "start": 83.36,
+          "end": 83.58
+        },
+        {
+          "w": "which",
+          "start": 83.72,
+          "end": 84.26
+        },
+        {
+          "w": "the",
+          "start": 84.26,
+          "end": 84.38
+        },
+        {
+          "w": "book",
+          "start": 84.38,
+          "end": 84.6
+        },
+        {
+          "w": "actually",
+          "start": 84.6,
+          "end": 84.94
+        },
+        {
+          "w": "says.",
+          "start": 84.94,
+          "end": 85.24
+        },
+        {
+          "w": "In",
+          "start": 85.46,
+          "end": 86.0
+        },
+        {
+          "w": "the",
+          "start": 86.0,
+          "end": 86.1
+        },
+        {
+          "w": "counts,",
+          "start": 86.1,
+          "end": 86.42
+        },
+        {
+          "w": "\"fence\"",
+          "start": 86.52,
+          "end": 87.04
+        },
+        {
+          "w": "follows",
+          "start": 87.04,
+          "end": 87.46
+        },
+        {
+          "w": "\"the\"",
+          "start": 87.46,
+          "end": 87.76
+        },
+        {
+          "w": "as",
+          "start": 87.76,
+          "end": 87.96
+        },
+        {
+          "w": "often",
+          "start": 87.96,
+          "end": 88.26
+        },
+        {
+          "w": "as",
+          "start": 88.26,
+          "end": 88.44
+        },
+        {
+          "w": "\"dog\"",
+          "start": 88.44,
+          "end": 88.66
+        },
+        {
+          "w": "does,",
+          "start": 88.66,
+          "end": 88.88
+        },
+        {
+          "w": "and",
+          "start": 89.02,
+          "end": 89.48
+        },
+        {
+          "w": "a",
+          "start": 89.48,
+          "end": 89.54
+        },
+        {
+          "w": "full",
+          "start": 89.54,
+          "end": 89.7
+        },
+        {
+          "w": "stop",
+          "start": 89.7,
+          "end": 89.92
+        },
+        {
+          "w": "always",
+          "start": 89.92,
+          "end": 90.32
+        },
+        {
+          "w": "follows",
+          "start": 90.32,
+          "end": 90.8
+        },
+        {
+          "w": "\"fence\".",
+          "start": 90.8,
+          "end": 91.08
+        },
+        {
+          "w": "After",
+          "start": 91.74,
+          "end": 92.3
+        },
+        {
+          "w": "\"dog\",",
+          "start": 92.3,
+          "end": 92.64
+        },
+        {
+          "w": "it's",
+          "start": 92.88,
+          "end": 93.34
+        },
+        {
+          "w": "three",
+          "start": 93.34,
+          "end": 93.58
+        },
+        {
+          "w": "times",
+          "start": 93.58,
+          "end": 93.9
+        },
+        {
+          "w": "in",
+          "start": 93.9,
+          "end": 94.08
+        },
+        {
+          "w": "four.",
+          "start": 94.08,
+          "end": 94.24
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "Here's every complete sentence up to ten tokens long, including punctuation. Sixty-two of them. Eight are in the book. The other fifty-four are new combinations.",
+      "start": 95.21,
+      "end": 107.08,
+      "words": [
+        {
+          "w": "Here's",
+          "start": 95.36,
+          "end": 95.92
+        },
+        {
+          "w": "every",
+          "start": 95.92,
+          "end": 96.2
+        },
+        {
+          "w": "complete",
+          "start": 96.2,
+          "end": 96.56
+        },
+        {
+          "w": "sentence",
+          "start": 96.56,
+          "end": 96.96
+        },
+        {
+          "w": "up",
+          "start": 96.96,
+          "end": 97.3
+        },
+        {
+          "w": "to",
+          "start": 97.3,
+          "end": 97.42
+        },
+        {
+          "w": "ten",
+          "start": 97.42,
+          "end": 97.66
+        },
+        {
+          "w": "tokens",
+          "start": 97.66,
+          "end": 98.02
+        },
+        {
+          "w": "long,",
+          "start": 98.02,
+          "end": 98.34
+        },
+        {
+          "w": "including",
+          "start": 98.58,
+          "end": 99.08
+        },
+        {
+          "w": "punctuation.",
+          "start": 99.08,
+          "end": 99.86
+        },
+        {
+          "w": "Sixty-two",
+          "start": 100.37,
+          "end": 100.84
+        },
+        {
+          "w": "of",
+          "start": 101.66,
+          "end": 101.82
+        },
+        {
+          "w": "them.",
+          "start": 101.82,
+          "end": 102.0
+        },
+        {
+          "w": "Eight",
+          "start": 102.64,
+          "end": 103.2
+        },
+        {
+          "w": "are",
+          "start": 103.2,
+          "end": 103.38
+        },
+        {
+          "w": "in",
+          "start": 103.38,
+          "end": 103.6
+        },
+        {
+          "w": "the",
+          "start": 103.6,
+          "end": 103.68
+        },
+        {
+          "w": "book.",
+          "start": 103.68,
+          "end": 103.9
+        },
+        {
+          "w": "The",
+          "start": 104.44,
+          "end": 105.0
+        },
+        {
+          "w": "other",
+          "start": 105.0,
+          "end": 105.32
+        },
+        {
+          "w": "fifty-four",
+          "start": 105.48,
+          "end": 105.78
+        },
+        {
+          "w": "are",
+          "start": 105.96,
+          "end": 106.24
+        },
+        {
+          "w": "new",
+          "start": 106.24,
+          "end": 106.44
+        },
+        {
+          "w": "combinations.",
+          "start": 106.44,
+          "end": 106.88
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "A new sentence isn't necessarily wrong. \"Here comes the magpie\" could fit the story, even though the book doesn't say it. These colours tell us whether a sentence was in the book. They don't tell us whether it's true.",
+      "start": 108.93,
+      "end": 120.98,
+      "words": [
+        {
+          "w": "A",
+          "start": 109.08,
+          "end": 109.26
+        },
+        {
+          "w": "new",
+          "start": 109.26,
+          "end": 109.42
+        },
+        {
+          "w": "sentence",
+          "start": 109.42,
+          "end": 109.78
+        },
+        {
+          "w": "isn't",
+          "start": 109.78,
+          "end": 110.34
+        },
+        {
+          "w": "necessarily",
+          "start": 110.34,
+          "end": 110.7
+        },
+        {
+          "w": "wrong.",
+          "start": 110.7,
+          "end": 111.2
+        },
+        {
+          "w": "\"Here",
+          "start": 111.7,
+          "end": 111.98
+        },
+        {
+          "w": "comes",
+          "start": 111.98,
+          "end": 112.32
+        },
+        {
+          "w": "the",
+          "start": 112.32,
+          "end": 112.48
+        },
+        {
+          "w": "magpie\"",
+          "start": 112.48,
+          "end": 112.88
+        },
+        {
+          "w": "could",
+          "start": 112.88,
+          "end": 113.14
+        },
+        {
+          "w": "fit",
+          "start": 113.14,
+          "end": 113.34
+        },
+        {
+          "w": "the",
+          "start": 113.34,
+          "end": 113.48
+        },
+        {
+          "w": "story,",
+          "start": 113.48,
+          "end": 113.76
+        },
+        {
+          "w": "even",
+          "start": 113.94,
+          "end": 114.5
+        },
+        {
+          "w": "though",
+          "start": 114.5,
+          "end": 114.68
+        },
+        {
+          "w": "the",
+          "start": 114.68,
+          "end": 114.82
+        },
+        {
+          "w": "book",
+          "start": 114.82,
+          "end": 115.06
+        },
+        {
+          "w": "doesn't",
+          "start": 115.06,
+          "end": 115.42
+        },
+        {
+          "w": "say",
+          "start": 115.42,
+          "end": 115.58
+        },
+        {
+          "w": "it.",
+          "start": 115.58,
+          "end": 115.8
+        },
+        {
+          "w": "These",
+          "start": 116.42,
+          "end": 116.52
+        },
+        {
+          "w": "colours",
+          "start": 116.52,
+          "end": 116.82
+        },
+        {
+          "w": "tell",
+          "start": 116.82,
+          "end": 117.08
+        },
+        {
+          "w": "us",
+          "start": 117.08,
+          "end": 117.34
+        },
+        {
+          "w": "whether",
+          "start": 117.34,
+          "end": 117.54
+        },
+        {
+          "w": "a",
+          "start": 117.54,
+          "end": 117.72
+        },
+        {
+          "w": "sentence",
+          "start": 117.72,
+          "end": 118.04
+        },
+        {
+          "w": "was",
+          "start": 118.04,
+          "end": 118.3
+        },
+        {
+          "w": "in",
+          "start": 118.3,
+          "end": 118.46
+        },
+        {
+          "w": "the",
+          "start": 118.46,
+          "end": 118.54
+        },
+        {
+          "w": "book.",
+          "start": 118.54,
+          "end": 118.78
+        },
+        {
+          "w": "They",
+          "start": 118.96,
+          "end": 119.44
+        },
+        {
+          "w": "don't",
+          "start": 119.44,
+          "end": 119.78
+        },
+        {
+          "w": "tell",
+          "start": 119.78,
+          "end": 119.94
+        },
+        {
+          "w": "us",
+          "start": 119.94,
+          "end": 120.14
+        },
+        {
+          "w": "whether",
+          "start": 120.14,
+          "end": 120.34
+        },
+        {
+          "w": "it's",
+          "start": 120.34,
+          "end": 120.6
+        },
+        {
+          "w": "true.",
+          "start": 120.6,
+          "end": 120.78
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "Larger models use more context and learn differently from our counting grid. They can still produce incorrect answers. If you're using one to answer a question about a source, check what the source actually says.",
+      "start": 121.99,
+      "end": 135.4,
+      "words": [
+        {
+          "w": "Larger",
+          "start": 122.14,
+          "end": 122.62
+        },
+        {
+          "w": "models",
+          "start": 122.62,
+          "end": 122.86
+        },
+        {
+          "w": "use",
+          "start": 122.86,
+          "end": 123.18
+        },
+        {
+          "w": "more",
+          "start": 123.18,
+          "end": 123.44
+        },
+        {
+          "w": "context",
+          "start": 123.44,
+          "end": 123.88
+        },
+        {
+          "w": "and",
+          "start": 123.88,
+          "end": 124.26
+        },
+        {
+          "w": "learn",
+          "start": 124.26,
+          "end": 124.5
+        },
+        {
+          "w": "differently",
+          "start": 124.5,
+          "end": 124.96
+        },
+        {
+          "w": "from",
+          "start": 124.96,
+          "end": 125.28
+        },
+        {
+          "w": "our",
+          "start": 125.28,
+          "end": 125.5
+        },
+        {
+          "w": "counting",
+          "start": 125.5,
+          "end": 125.82
+        },
+        {
+          "w": "grid.",
+          "start": 125.82,
+          "end": 126.18
+        },
+        {
+          "w": "They",
+          "start": 126.9,
+          "end": 127.38
+        },
+        {
+          "w": "can",
+          "start": 127.38,
+          "end": 127.5
+        },
+        {
+          "w": "still",
+          "start": 127.5,
+          "end": 127.8
+        },
+        {
+          "w": "produce",
+          "start": 127.8,
+          "end": 128.18
+        },
+        {
+          "w": "incorrect",
+          "start": 128.18,
+          "end": 128.6
+        },
+        {
+          "w": "answers.",
+          "start": 128.6,
+          "end": 129.18
+        },
+        {
+          "w": "If",
+          "start": 130.1,
+          "end": 130.58
+        },
+        {
+          "w": "you're",
+          "start": 130.58,
+          "end": 130.74
+        },
+        {
+          "w": "using",
+          "start": 130.74,
+          "end": 131.04
+        },
+        {
+          "w": "one",
+          "start": 131.04,
+          "end": 131.26
+        },
+        {
+          "w": "to",
+          "start": 131.26,
+          "end": 131.48
+        },
+        {
+          "w": "answer",
+          "start": 131.48,
+          "end": 131.8
+        },
+        {
+          "w": "a",
+          "start": 131.8,
+          "end": 131.96
+        },
+        {
+          "w": "question",
+          "start": 131.96,
+          "end": 132.32
+        },
+        {
+          "w": "about",
+          "start": 132.32,
+          "end": 132.56
+        },
+        {
+          "w": "a",
+          "start": 132.56,
+          "end": 132.76
+        },
+        {
+          "w": "source,",
+          "start": 132.76,
+          "end": 133.04
+        },
+        {
+          "w": "check",
+          "start": 133.28,
+          "end": 133.76
+        },
+        {
+          "w": "what",
+          "start": 133.76,
+          "end": 134.0
+        },
+        {
+          "w": "the",
+          "start": 134.0,
+          "end": 134.16
+        },
+        {
+          "w": "source",
+          "start": 134.16,
+          "end": 134.4
+        },
+        {
+          "w": "actually",
+          "start": 134.4,
+          "end": 134.82
+        },
+        {
+          "w": "says.",
+          "start": 134.82,
+          "end": 135.2
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "speaker": "BEN",
+      "tc": true,
+      "caption": "Look back at the sentences you wrote. Which ones are true? Which ones could you check against the book, and how would you know?",
+      "start": 136.83,
+      "end": 144.16,
+      "words": [
+        {
+          "w": "Look",
+          "start": 136.98,
+          "end": 137.46
+        },
+        {
+          "w": "back",
+          "start": 137.46,
+          "end": 137.66
+        },
+        {
+          "w": "at",
+          "start": 137.66,
+          "end": 137.86
+        },
+        {
+          "w": "the",
+          "start": 137.86,
+          "end": 137.92
+        },
+        {
+          "w": "sentences",
+          "start": 137.92,
+          "end": 138.3
+        },
+        {
+          "w": "you",
+          "start": 138.3,
+          "end": 138.62
+        },
+        {
+          "w": "wrote.",
+          "start": 138.62,
+          "end": 138.82
+        },
+        {
+          "w": "Which",
+          "start": 139.2,
+          "end": 139.68
+        },
+        {
+          "w": "ones",
+          "start": 139.68,
+          "end": 140.02
+        },
+        {
+          "w": "are",
+          "start": 140.02,
+          "end": 140.16
+        },
+        {
+          "w": "true?",
+          "start": 140.16,
+          "end": 140.36
+        },
+        {
+          "w": "Which",
+          "start": 140.74,
+          "end": 141.22
+        },
+        {
+          "w": "ones",
+          "start": 141.22,
+          "end": 141.54
+        },
+        {
+          "w": "could",
+          "start": 141.54,
+          "end": 141.72
+        },
+        {
+          "w": "you",
+          "start": 141.72,
+          "end": 141.88
+        },
+        {
+          "w": "check",
+          "start": 141.88,
+          "end": 142.1
+        },
+        {
+          "w": "against",
+          "start": 142.1,
+          "end": 142.32
+        },
+        {
+          "w": "the",
+          "start": 142.32,
+          "end": 142.5
+        },
+        {
+          "w": "book,",
+          "start": 142.5,
+          "end": 142.72
+        },
+        {
+          "w": "and",
+          "start": 142.86,
+          "end": 143.3
+        },
+        {
+          "w": "how",
+          "start": 143.3,
+          "end": 143.48
+        },
+        {
+          "w": "would",
+          "start": 143.48,
+          "end": 143.68
+        },
+        {
+          "w": "you",
+          "start": 143.68,
+          "end": 143.78
+        },
+        {
+          "w": "know?",
+          "start": 143.78,
+          "end": 143.96
+        }
+      ]
+    }
+  ]
+}

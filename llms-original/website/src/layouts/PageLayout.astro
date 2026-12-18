@@ -1,0 +1,46 @@
+---
+import type { ImageMetadata } from "astro";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Frontmatter {
+  title?: string;
+  description?: string;
+  ogImage?: ImageMetadata | string;
+  ogImageAlt?: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: ImageMetadata | string;
+  ogImageAlt?: string;
+  frontmatter?: Frontmatter;
+  noindex?: boolean;
+}
+
+const { frontmatter } = Astro.props;
+const title = Astro.props.title ?? frontmatter?.title;
+const description = Astro.props.description ?? frontmatter?.description;
+const ogImage = Astro.props.ogImage ?? frontmatter?.ogImage;
+const ogImageAlt = Astro.props.ogImageAlt ?? frontmatter?.ogImageAlt;
+
+if (!title) {
+  throw new Error(
+    `PageLayout requires a 'title' prop (either passed directly or via markdown frontmatter). Path: ${Astro.url.pathname}`,
+  );
+}
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  noindex={Astro.props.noindex}
+>
+  <div class="content-container">
+    <article class="prose">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

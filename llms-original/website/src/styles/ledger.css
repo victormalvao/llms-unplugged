@@ -1,0 +1,113 @@
+/* Shared styles for the ledger widgets (LedgerRow, LedgerCup, LedgerTraining,
+   LedgerSheet, LedgerSheets): the pieces of a printed ledger sheet as
+   cli/ledger.typ prints it, drawn on the paper ground the cutouts use. The
+   colours come from the set's palette (src/lib/ledger.ts, which is the CLI's
+   --palette), so each strip sets --c to its own value and tints itself from
+   it exactly as ledger-common.typ does. Import beside widgets.css in any deck
+   that uses these widgets. */
+
+/* A token as the sheet prints it: bold, on paper. */
+.ledger-token {
+  font-weight: 700;
+  color: var(--paper-ink, #1a1a1a);
+  white-space: nowrap;
+}
+
+/* A token named in prose (a backtick in the ledger decks, via LedgerToken):
+   the word on a scrap of the paper it is printed on, so it matches the sheet
+   rather than the cutouts' per-word palette. */
+.ledger-inline {
+  display: inline-block;
+  padding: 0.05em 0.35em;
+  background: var(--paper-ground, #fff);
+  border: 1px solid var(--paper-edge, rgb(0 0 0 / 22%));
+  color: var(--paper-ink, #1a1a1a);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* A punctuation mark in its symbol tile (booklet-common.typ's punct-box): a
+   square at the size of the words beside it, so a full stop is not a speck. */
+.ledger-punct {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1em;
+  block-size: 1em;
+  border: 1px solid currentcolor;
+  border-radius: 0.12em;
+  line-height: 1;
+  vertical-align: -0.1em;
+}
+
+/* The tally strip: a tint of its colour to write on --- the same hue at a
+   fixed pale lightness and a fraction of its chroma that ledger-common.typ
+   uses, so every strip is equally faint whatever the colour. A pale colour
+   (white, and anything near it) has no tint to give, so its strip is the page
+   with a dashed edge; the widget adds .pale, since the palette is data and no
+   colour is special by name. */
+.ledger-strip {
+  --c: #888;
+
+  position: relative;
+  background: oklch(from var(--c) 94% calc(c * 0.15) h);
+  min-block-size: 2.4em;
+}
+
+.ledger-strip.pale {
+  background: #fff;
+  border: 1px dashed rgb(0 0 0 / 45%);
+}
+
+/* The rule along the bottom of every cell in a row, as the sheet prints it: a
+   follower's word and its strip sit on one rule in the strip's full colour,
+   which is what pairs them and what a counter is matched against. The cells
+   meet edge to edge, so the rules join into one line that changes colour
+   where one follower hands over to the next. After .ledger-strip.pale, whose
+   border shorthand would otherwise thin a pale strip's rule. */
+.ledger-rule {
+  --c: #888;
+
+  border-bottom: var(--ledger-rule, 0.25em) solid var(--c);
+}
+
+.ledger-rule.pale {
+  border-bottom: var(--ledger-rule, 0.25em) dashed rgb(0 0 0 / 45%);
+}
+
+/* The prefix cell: a neutral tint, to set the column apart from the
+   followers, on a grey rule --- fainter under a row the prefix continues
+   onto the next from. */
+.ledger-prefix {
+  background: #eee;
+  border-bottom: var(--ledger-rule, 0.25em) solid #a0a0a0;
+}
+
+.ledger-prefix.continued {
+  border-bottom-color: #dcdcdc;
+}
+
+/* The colour's name in the strip's corner, as the sheet prints it. */
+.ledger-strip-name {
+  position: absolute;
+  right: 0.3em;
+  bottom: 0.15em;
+  font-size: 0.5em;
+  font-weight: 400;
+  color: rgb(0 0 0 / 71%);
+  letter-spacing: 0.02em;
+}
+
+/* One counter (a ball): a disc in the full colour with a hairline so a pale
+   one is visible. */
+.ledger-counter {
+  --c: #888;
+
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  border-radius: 50%;
+  background: var(--c);
+  border: 1px solid rgb(0 0 0 / 55%);
+  vertical-align: middle;
+}

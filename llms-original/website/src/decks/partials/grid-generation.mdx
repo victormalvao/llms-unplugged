@@ -1,0 +1,292 @@
+{/* _class: hero */}
+
+# Generation
+
+![bg](./assets/bg-div-lessons.avif)
+
+---
+
+## The recipe
+
+![bg right:40%](./assets/bg-algorithm-generation.avif)
+
+```notes
+1. **choose** any starting word from your grid
+2. **look** at that word's row to find all possible next words and their counts
+3. **roll dice** weighted by the counts to pick the next word
+4. **write down** the chosen word and make it your new starting word
+5. **repeat** from step 2
+```
+
+use your grid to generate new text, rolling dice to choose each next word
+
+---
+
+## Generation: start with `see`
+
+```notes
+any word will do as a seed; we start from `see` (the last row) to show you can begin anywhere. Only one option here, so no roll.
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={0}
+/>
+
+---
+
+## Generation: from `joey`
+
+```notes
+two options in this row (`hop` and `,`) with equal tallies: highlight both, then roll
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={1}
+  phase="preroll"
+/>
+
+---
+
+## How the die chooses: `joey`
+
+```notes
+equal tallies, so the ten d10 faces split down the middle: `hop` gets 0-4 and `,` gets 5-9, reading the row's cells left to right (the same apportionment the printed booklets use). Pause here before rolling.
+```
+
+<DiceStrip
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={1}
+/>
+
+---
+
+## How the die chooses: `joey`
+
+```notes
+now roll: a 7 lands in the `,` band
+```
+
+<DiceStrip
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={1}
+  showRoll
+/>
+
+---
+
+## Generation: `joey` → `,`
+
+```notes
+the 7 landed in the `,` band, so `,` is our next word
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={1}
+/>
+
+---
+
+## Generation: from `,`
+
+```notes
+another two-option row (`hop` and `joey`), still equal: highlight both, then roll
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={2}
+  phase="preroll"
+/>
+
+---
+
+## Generation: `,` → `hop`
+
+```notes
+rolled a 2, which lands in the `hop` band
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={2}
+/>
+
+---
+
+## Generation: from `hop`
+
+```notes
+two options again, and `.` has two tallies to `,`'s one, so the split is uneven
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={3}
+  phase="preroll"
+/>
+
+---
+
+## How the die chooses: `hop`
+
+```notes
+`.` has twice the tallies, so it gets more faces (3-9) than `,` (0-2). That's the closest 2:1 split on a ten-sided die: more tallies mean more faces and a higher chance. Pause here before rolling.
+```
+
+<DiceStrip
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={3}
+/>
+
+---
+
+## How the die chooses: `hop`
+
+```notes
+now roll: a 6 sits in the `.` band
+```
+
+<DiceStrip
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={3}
+  showRoll
+/>
+
+---
+
+## Generation: `hop` → `.`
+
+```notes
+the 6 sits in the `.` band, so we pick `.`
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={3}
+/>
+
+---
+
+## Generation: from `.`
+
+```notes
+only one option (`see`), so no roll. We keep rolling straight past the full stop; to the grid, `.` is a token like any other.
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={4}
+/>
+
+---
+
+## Generation: back to `see`
+
+```notes
+we've looped back to where we started. Keep going for as long as you like; you decide when to stop.
+```
+
+<StaticGeneration
+  tokens={EXAMPLE_TOKENS}
+  vocabulary={EXAMPLE_VOCAB}
+  sequence={EXAMPLE_GENERATION}
+  rolls={EXAMPLE_GENERATION_ROLLS}
+  step={5}
+/>
+
+---
+
+## Generated text
+
+![bg right:40%](./assets/bg-generated-text.avif)
+
+_"see joey, hop. see"_
+
+a new sentence that wasn't in the training data
+
+---
+
+## Your turn
+
+![bg right:40%](./assets/bg-generation-chain.avif)
+
+write down a starting token, then repeat:
+
+1. **find the row** for the last token you wrote
+2. **share the ten faces** of the d10 across that row's cells, by their tallies
+3. **roll** to see which band it lands in (skip the roll if there's only one option)
+4. **write it down**, and look up its row next
+
+<Timer minutes={10} overlay />
+
+```notes
+Leave this slide up while they work. Groups generate from their own grid, rolling for each choice. 10 min, circulate.
+```
+
+---
+
+{/* _class: hero */}
+
+# Shareback
+
+![bg](./assets/bg-div-reception.avif)
+
+```notes
+Take a couple of groups' generated sentences; celebrate the weird ones. ~5 min.
+
+If the room has energy for it, close the shareback by turning it outward: does that change how you picture what's happening when you type into ChatGPT? Then wait; the silence is longer than feels comfortable and the first answer usually arrives just after you'd have given up. If nothing comes, narrow it: "did anything about that feel like something you've seen it do?"
+
+Don't answer your own question, and when someone raises something technical, flip it back before you take it: "what draws you to that?" or "has anyone else run into that?" The expertise in the room is more use to them than a lecture from the front.
+```
+
+---
+
+## The _language_ of language models
+
+![bg cover left:60%](./assets/bg-shannon.avif)
+
+- prompt
+- completion
+
+```notes
+Everyday sense first, then ours: to prompt is to cue an actor who's forgotten a line; here the prompt is the starting text you give the model. A completion is finishing something off; here it's the text the model generates back. A hallucination is seeing something that isn't there, a malfunction, yet the sentence you just generated wasn't in the training text either and came from the same tallies and dice as everything else. The model runs one process throughout; we call the output a hallucination when the answer is wrong or unwanted.
+```

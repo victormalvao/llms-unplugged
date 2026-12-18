@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import LessonLayout from "../../layouts/LessonLayout.astro";
+import { findHeroImage, heroImageAlt } from "../../lib/hero-images";
+
+export async function getStaticPaths() {
+  const talks = await getCollection("talks");
+  return talks.map((talk) => ({
+    params: { slug: talk.id },
+    props: { talk },
+  }));
+}
+
+const { talk } = Astro.props;
+const { Content } = await render(talk);
+
+const heroSlug = talk.data.heroImage && `hero-${talk.data.heroImage}`;
+const ogImage = heroSlug ? findHeroImage(heroSlug) : undefined;
+const ogImageAlt = heroSlug ? heroImageAlt(heroSlug) : undefined;
+---
+
+<LessonLayout
+  title={talk.data.title}
+  description={talk.data.description}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  kind="talk"
+  audience={talk.data.audience}
+  duration={talk.data.duration}
+  flavour={talk.data.flavour}
+  noindex={talk.data.listed === false}
+  decks={talk.data.decks}
+>
+  <Content />
+</LessonLayout>

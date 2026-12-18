@@ -1,0 +1,68 @@
+---
+import type { ImageMetadata } from "astro";
+import ThemeBaseLayout from "astro-theme-university/layouts/BaseLayout.astro";
+import CommonHead from "../components/CommonHead.astro";
+import { siteConfig, themeLogo, footerMeta } from "../site-config";
+import faviconAsset from "../assets/favicon.svg";
+import "../styles/global.css";
+import "../styles/widgets.css";
+import "../styles/glossary.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Link-preview card for this page; falls back to the site-wide default. */
+  ogImage?: ImageMetadata | string;
+  /** Alt text for `ogImage`; required with it. */
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+}
+
+// A page card carries its own alt (see hero-image-alts.ts); the site-wide
+// `socialImageAlt` applies only to the site-wide card.
+const {
+  title,
+  description = "Hands-on teaching resources that show how large language models work. No computers or coding required.",
+  ogImage,
+  ogImageAlt,
+  ogType,
+  noindex,
+} = Astro.props;
+
+if (ogImage && !ogImageAlt) {
+  throw new Error(`${Astro.url.pathname}: ogImage needs an ogImageAlt`);
+}
+
+const fullTitle = title === "LLMs Unplugged" ? title : `${title} | LLMs Unplugged`;
+---
+
+{/* data-pagefind-body on the theme's <main> scopes the Pagefind index to
+     page content (skipping nav/footer chrome); because at least one page
+     carries it, every page without it --- unlisted content, decks, redirect
+     stubs --- is excluded from search entirely. Set via mainAttrs rather
+     than a wrapper element so the theme's .at-main subgrid placement of
+     page sections is undisturbed. */}
+<ThemeBaseLayout
+  title={fullTitle}
+  description={description}
+  favicon={faviconAsset}
+  logo={themeLogo}
+  logoDark={themeLogo}
+  mainAttrs={noindex ? {} : { "data-pagefind-body": "" }}
+  {...siteConfig}
+  {...(ogImage && { socialImage: ogImage, socialImageAlt: ogImageAlt })}
+  meta={footerMeta(Astro.url.pathname)}
+  socialType={ogType}
+>
+  <Fragment slot="head">
+    <CommonHead noindex={noindex} />
+  </Fragment>
+
+  <div class="print-wordmark" data-pagefind-ignore>LLMs Unplugged (c) Ben Swift - CC BY-SA 4.0</div>
+  <slot />
+</ThemeBaseLayout>
+
+<script>
+  import "../scripts/glossary-popover";
+</script>

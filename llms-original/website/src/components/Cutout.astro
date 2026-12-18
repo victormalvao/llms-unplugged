@@ -1,0 +1,44 @@
+---
+// Renders a paper-cutout-style unit: previous word(s) as coloured pill(s)
+// stacked above a free-standing next word. Visually mirrors the printed
+// cutouts (cli/tokenized-cutouts.typ). Use this anywhere you would have
+// written `prev` → `next` in the deck source — the structure makes the
+// arrow redundant. Pass `tool="prev" | "next" | "both"` when a side
+// carries a tool-trigger word (VOTE, ACTION) so it renders with the
+// gold-on-black tool-trigger style instead of the per-word palette.
+// Pass `trailing` to render an extra free-standing token after the next
+// word; tool-trigger cutouts use this to show the closing period that
+// rides along on the same physical cutout.
+import Token from "./Token.astro";
+
+interface Props {
+  prev: string | string[];
+  next: string;
+  trailing?: string;
+  tool?: "prev" | "next" | "both";
+}
+
+const { prev, next, trailing, tool } = Astro.props;
+const prevs = Array.isArray(prev) ? prev : [prev];
+const prevIsTool = tool === "prev" || tool === "both";
+const nextIsTool = tool === "next" || tool === "both";
+---
+
+<span class="cutout-paper">
+  <span class="cutout-paper-prev">
+    {prevs.map((word, i) => (
+      <>
+        {i > 0 && " "}
+        <Token tool={prevIsTool}>{word}</Token>
+      </>
+    ))}
+  </span>
+  <span class="cutout-paper-next">
+    <Token next tool={nextIsTool}>
+      {next}
+    </Token>
+  </span>
+  {trailing && <span class="cutout-paper-next">
+    <Token next>{trailing}</Token>
+  </span>}
+</span>

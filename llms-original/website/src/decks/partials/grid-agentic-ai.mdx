@@ -1,0 +1,99 @@
+{/* _class: hero */}
+
+# Agentic AI
+
+![bg](./assets/bg-tool-use-banner.avif)
+
+```notes
+An agent is a model that can pause, call a tool, and use the result. We bolt that onto your model.
+```
+
+---
+
+## The recipe
+
+![bg right:40%](./assets/bg-tool-use-triggers.avif)
+
+```notes
+An agent is a model that can pause, get information from outside itself, then continue. Here's how we bolt that onto your model:
+
+1. **generate** from your model as before, rolling for each next word
+2. when you land on a **punctuation token** (like `.` or `,`), pause for a tool
+   call
+3. text **What comes next? "[sentence so far]..."** (everything since the last
+   full stop) to 3 friends
+4. **write down** the whole first reply, then the punctuation token you rolled
+5. **continue** generating from the punctuation token
+```
+
+an agent is a model that can **call tools**: pause generation, get information
+from "outside" the model, and continue
+
+generate from your model as before, but every punctuation token triggers a
+**tool call**: a real text message to 3 friends/group chats
+
+---
+
+## Worked example
+
+![bg right:40%](./assets/bg-example.avif)
+
+your text so far is "the cat sat", and the next dice roll gives you `.` as the next
+token: pause for a tool call
+
+text `What comes next? "the cat sat..."` to 3 friends/group chats;
+the first reply back might be "out on the verandah"
+
+write `out on the verandah`, then the `.` you rolled anyway, and continue
+generating from `.`
+
+```notes
+Walk it slowly: the punctuation is the trigger, the completion prompt plus the sentence so far is the tool input, and the whole first reply is the tool result. The prompt gives friends enough context to write a continuation. The punctuation still gets written; the tool result slots in just before it. If asked why we don't continue from the friend's reply: those words probably aren't in your model's vocabulary, so resuming from the punctuation token keeps generation inside the grid.
+```
+
+---
+
+## Your turn
+
+![bg right:40%](./assets/bg-activity-tool-use.avif)
+
+generate as before, but every punctuation token is a **tool call**:
+
+1. **pause** when you roll a `.` or a `,`
+2. **text** `What comes next? "[sentence so far]..."` to 3 friends or group
+   chats
+3. **write down** the whole first reply, then the punctuation token you rolled
+4. **carry on** generating from that punctuation token
+
+<Timer minutes={10} overlay />
+
+```notes
+Leave this up while they work. 10 min. Texting latency is real, so keep groups moving; if a reply hasn't landed by the next punctuation token, back-fill it later. Circulate.
+```
+
+---
+
+{/* _class: hero */}
+
+# Shareback
+
+![bg](./assets/bg-shareback-tool-use.avif)
+
+```notes
+What did the tool calls add that the bare model didn't have (fresh, outside information)? Did the friends' words fit the text, or derail it? Take about 5 groups. ~5 min.
+
+If the room is up for it: they have just acted as the harness, deciding when to pause, who to ask, and what to splice back in. Automate that harness and you have an agent acting on its own, which is what "agentic AI" means in most of the coverage they read. Ask what they would let an agent do without checking with them first. Answers get specific fast (booking something, sending an email on their behalf, moving money, writing to a system of record), and the discussion quickly turns to where they draw the line and why: reversibility, who gets blamed, whether they'd notice a mistake. Leave the question open.
+```
+
+---
+
+## The _language_ of language models
+
+![bg right:60%](./assets/bg-vocabulary.avif)
+
+- agent/agentic loop
+- tool call
+
+```notes
+Everyday sense first, then ours: an agent is a travel agent or a secret agent, someone who acts for you; here it's a model that can take action as well as generate text. The agentic loop is the cycle that action happens in: generate, call a tool, read the answer, generate again, repeating until the job is done. A tool call sounds like reaching for a hammer; here the model asks for something outside itself and waits for the answer. If anyone asks what runs the loop: *you* did. The harness is the scaffolding around the model that pauses it, makes the call, and splices the result back. Here, that was the students themselves.
+```

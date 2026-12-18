@@ -1,0 +1,68 @@
+// Base oficial preservada. Aplique o idioma somente na cópia de compilação.
+import {cpSync,rmSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+const read=f=>readFileSync(f,'utf8'), write=(f,s)=>writeFileSync(f,s);
+const original='../llms-original/website', root='.br';
+const copy=(a,b)=>cpSync(a,b,{recursive:true});
+const edit=(file,fn)=>write(root+'/'+file,fn(read(root+'/'+file)));
+const run=(...args)=>execFileSync(process.execPath,[resolve('node_modules/pnpm/bin/pnpm.cjs'),...args],{cwd:root,stdio:'inherit',env:{...process.env,CI:'true',ASTRO_TELEMETRY_DISABLED:'1'}});
+mkdirSync(root,{recursive:true});
+for(const f of ['package.json','pnpm-lock.yaml','pnpm-workspace.yaml','tsconfig.json','pagefind.yml']) copy(original+'/'+f,root+'/'+f);
+// O plugin de marca vem do GitLab da ANU. Usamos o próprio CSS publicado
+// em /modules/ e dispensamos o pacote dos slides institucionais.
+edit('package.json',s=>{const pkg=JSON.parse(s);delete pkg.dependencies['astro-theme-anu'];return JSON.stringify(pkg)});
+edit('pnpm-lock.yaml',s=>s.replace(/^      astro-theme-anu:\n(?:        .*\n)+/gm,'').replace(/^  astro-theme-anu@[^\n]+\n(?:    .*\n|\n)*/gm,''));
+run('install','--frozen-lockfile','--prod=false');
+for(const name of ['src','public','dist'])rmSync(root+'/'+name,{recursive:true,force:true});
+copy(original+'/src',root+'/src');
+for(const name of ['pages','content/modules','decks'])rmSync(root+'/src/'+name,{recursive:true,force:true});
+for(const name of ['pages/modules','content/modules'])mkdirSync(root+'/src/'+name,{recursive:true});
+for(const name of ['404.astro','index.astro','modules/index.astro','modules/[...slug].astro','about.mdx'])copy(original+'/src/pages/'+name,root+'/src/pages/'+name);
+copy('traducao/astro.config.ts',root+'/astro.config.ts');
+copy('traducao/anu.css',root+'/src/styles/anu.css');
+mkdirSync(root+'/public',{recursive:true}); for(const f of ['sim.css','sorteio.js']) copy('public/'+f,root+'/public/'+f);
+copy('node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2',root+'/public/public-sans.woff2');
+copy('node_modules/@fontsource-variable/public-sans/LICENSE',root+'/public/FONTE.txt');
+copy(original+'/LICENSE',root+'/public/LICENSE.txt');
+write(root+'/public/simuladores.js','(()=>{\n'+read('model.mjs').replace(/^export /gm,'')+'\n'+read('app.mjs').replace(/import \{[^}]+\} from ".\/model.mjs";/,'')+'\n})();');
+edit('src/styles/global.css',s=>s+'\n@font-face{font-family:"Public Sans";src:url("/public-sans.woff2");font-weight:100 900;font-display:swap}\n');
+edit('src/components/CommonHead.astro',s=>s.replace(/<link rel="alternate".*?\/>/,''));
+edit('src/layouts/BaseLayout.astro',s=>s.replace(/Hands-on teaching resources.*?required\./,'Atividades em português para entender modelos de linguagem com papel e lápis.'));
+edit('src/site-config.ts',s=>s.replace(/  links: \[[\s\S]*?\],/,read('traducao/menu.txt')).split('  return [')[0]+`  return [
+'LLMs Unplugged · <a href="https://benswift.me">Ben Swift</a>, <a href="https://cybernetics.anu.edu.au/cybernetic-studio/">Cybernetic Studio</a>, ANU School of Cybernetics.',
+'<a href="/about/">Adaptação brasileira e créditos</a> · <a href="https://www.llmsunplugged.org/">Site original em inglês</a> · <a href="https://github.com/victormalvao/llms-unplugged/tree/mvp-pt-br/pt-br">Código-fonte</a>'
+];}
+`);
+edit('src/pages/404.astro',s=>s.replace('Page not found','Página não encontrada').replaceAll("The page you're looking for doesn't exist.",'Não encontramos esta página.').replace('Back to homepage','Voltar ao início').replace(/<script>[\s\S]*?<\/script>/,''));
+edit('src/pages/index.astro' ,s=>s.replace('Understand AI by building it from scratch, with pen, paper, and dice','Entenda a IA com papel, lápis e dados').replace(/Hands-on teaching resources[\s\S]*?required\./,'Construa um modelo de linguagem à mão e descubra como ele escolhe a próxima palavra. Sem precisar programar.').replace(/Workshop participants.*?die/,'Participantes em volta de uma mesa com cartões e um dado').replace('  <UpcomingSessions titled />','').replace(/<p class="intro-text">[\s\S]*?<\/p>/,read('traducao/intro.html')).replace('Where do you want to start?','Por onde você quer começar?').replace(/<Card href="\/educators\/"[\s\S]*?<\/BaseLayout>/,read('traducao/portas.html')));
+edit('src/pages/modules/index.astro',s=>s.replace(/<PageLayout[\s\S]*?(?=<h2 id="fundamentals")/,read('traducao/catalogo.html')).replace('>Fundamentals<','>Fundamentos<').replace('>Extensions<','>Extensões<').replace(/These can be done[\s\S]*?work\./,'Use o modelo da etapa anterior para experimentar outras formas de escolher a próxima palavra.').replace(/  <h3 id="scaling-up"[\s\S]*?(?=  <h3 id="shaping-behaviour")/,'').replace(/  <h3 id="looking-inside"[\s\S]*?(?=<\/PageLayout>)/,''));
+edit('src/lib/topics.ts',s=>s.replace('Shaping behaviour','Como mudar o comportamento do modelo').replace(/Change what a model.*?output\./,'Experimente mudar a regra de sorteio sem alterar o texto de treinamento.'));
+edit('src/lib/modules.ts',s=>s.replace('"Fundamentals"','"Fundamentos"').replace('"Extensions"','"Extensões"'));
+edit('src/pages/modules/[...slug].astro',s=>s.replace('usedIn={usedIn}','usedIn={[]}'));
+for(const path of ['src/layouts/ModuleLayout.astro','src/components/CardList.astro'])
+ edit(path,s=>s.replace(/bases.join\(", "\)/g,'bases.map(b => ({grid:"tabela",cutouts:"cartões",dice:"sorteio"})[b]).join(", ")').replace('sidebarLabel="Activities"','sidebarLabel="Atividades"').replace('>Audience<','>Público<').replace('>Runs on<','>Materiais<').replace('>Duration<','>Duração<').replace('Key idea:','Ideia central:').replace('<CommonHead noindex={noindex} />','<CommonHead noindex={noindex} /><link rel="stylesheet" href="/sim.css" /><link rel="stylesheet" href="/simuladores.css" />'));
+edit('src/layouts/ModuleLayout.astro',s=>s.replace('<slot />','<slot /><script is:inline defer src={currentPath.includes("weighted-randomness")?"/sorteio.js":"/simuladores.js"}></script>'));
+copy('traducao/simuladores.css' ,root+'/public/simuladores.css');
+edit('src/pages/about.mdx',s=>s.replace(/title: About[\s\S]*?---/,'title: Sobre e créditos\ndescription: Contribuições para a versão em português do Brasil.\n---').replace('# About','# Sobre e créditos').replace(/_LLMs Unplugged_ is[\s\S]*/,read('traducao/creditos.md')));
+for(const [id,name] of Object.entries({'weighted-randomness':'sorteio',training:'treinamento',sampling:'amostragem'})){
+ const lesson=read('src/textos/'+name+'.html').replaceAll('href="./index.html"','href="/modules/training/"');
+ write(root+'/src/content/modules/'+id+'.mdx',read('traducao/'+id+'.mdx')+'\n\n<div class="lesson" set:html={'+JSON.stringify(lesson)+'} />\n');
+}
+copy('../website/src/assets/images/hero-weighted-randomness.avif',root+'/src/assets/images/hero-weighted-randomness.avif');
+edit('src/lib/hero-image-alts.ts',s=>s.replace(/("hero-grid-training":)/,'"hero-weighted-randomness": "Sorteio ponderado", $1'));
+run('run','build');
+rmSync('dist',{recursive:true,force:true});
+copy(root+'/dist','dist');
+for(const [key,url] of Object.entries({atividades:'modules',treinamento:'modules/training',sorteio:'modules/weighted-randomness',amostragem:'modules/sampling',sobre:'about'}))
+ write('dist/'+key+'.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>LLMs Unplugged</title><script>location.replace("/'+url+'/".concat(location.hash))</script><a href="/'+url+'/">Continuar</a></html>');
+const sha=process.env.RENDER_GIT_COMMIT || process.env.GITHUB_SHA || 'local';
+write('dist/versao.json',JSON.stringify({commit:sha}));
+for(const file of ['training','weighted-randomness','sampling']){
+ const page=read('dist/modules/'+file+'/index.html');
+ for (const mark of ['lang="pt-BR"','class="at-sidebar"','id="simulador"','id="materiais"','/about/']){
+   if(!page.includes(mark)) throw Error(file+' sem '+mark);
+ }
+ if(page.indexOf('id="materiais"')>page.indexOf('id="simulador"'))throw Error('Ordem da atividade: '+file);
+}
+if((read('dist/modules/index.html').match(/class="at-card"/g)||[]).length!==3)throw Error('Confira o catálogo');

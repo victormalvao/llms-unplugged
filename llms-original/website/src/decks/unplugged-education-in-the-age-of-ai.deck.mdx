@@ -1,0 +1,814 @@
+---
+title: Unplugged education in the age of AI
+description:
+  The Quantum Victoria STEM Conference keynote (Melbourne, 20 Nov 2026), a
+  45-minute talk in which the room becomes a bigram language model and then an
+  agent, then 15 minutes of questions
+unlisted: true
+---
+
+import ModelScaleBars from "../components/ModelScaleBars.svelte";
+import BoardText from "../components/BoardText.astro";
+import Timer from "astromotion/components/Timer.astro";
+import GenerationLoop from "../components/GenerationLoop.astro";
+import TrainingLoop from "../components/TrainingLoop.astro";
+import StaticGrid from "../components/StaticGrid.svelte";
+import LedgerSheet from "../components/LedgerSheet.svelte";
+import Cutout from "../components/Cutout.astro";
+import CutoutRow from "../components/CutoutRow.astro";
+import SocyLogo from "astro-theme-anu/components/SocyLogo.astro";
+import BgMusic from "../components/BgMusic.astro";
+import BrandMark from "../components/BrandMark.astro";
+import { PALETTE } from "./ledgerExamples";
+import { entriesFromTokens, splitTokens } from "../lib/ledger";
+import threeUpPhd from "./assets/bg-3up-phd.avif";
+import threeUpLecturer from "./assets/bg-3up-lecturer.avif";
+import threeUpKids from "./assets/bg-3up-kids.avif";
+import "../styles/widgets.css";
+import "../styles/ledger.css";
+
+export const runMinutes = 5; // the board timer in partials/sheets-run.mdx
+
+export const TOUR_TOKENS = "the cat sat on the mat . the dog sat on the cat ."; // the resources tour
+export const TOUR_LEDGER = entriesFromTokens(splitTokens(TOUR_TOKENS));
+
+<BgMusic />
+
+```comment
+The keynote at the Quantum Victoria STEM Conference, Macleod (Melbourne),
+Friday 20 Nov 2026: a 60-minute slot, about 45 minutes of talk then
+questions, to 70-120 STEM teachers in the lecture theatre. Everyone holds a
+search sheet and puts a hand up, and for the agent round a few check their
+email.
+
+The argument: Bandura's "nor believe they can do much to influence" is the
+failure AI is manufacturing, and unplugged (making the mechanism visible at
+human scale) is the remedy. The real systems are extraordinary, and the
+paper model runs the same loop at a scale you can see. Every limit of the
+paper model points at a concept, rather than a failing of real models.
+
+Corpus: The Cat in the Hat and Hemingway's Cat in the Rain, as two
+documents, dealt into 50 sheets (printed). The numbers on the "two books",
+she/he and scale slides are for this corpus at n=2.
+```
+
+{/* _class: hero */}
+
+# LLMs Unplugged
+
+## Unplugged education in the age of AI
+
+![bg](./assets/bg-title-wide.avif)
+
+```notes
+Forty-five minutes, then questions.
+
+Hold off handing out the sheets until slide 7 so people don't read ahead.
+```
+
+---
+
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; position: absolute; inset: 0;">
+  <img
+    src={threeUpPhd.src}
+    style="width: 100%; height: 100%; object-fit: cover;"
+    alt=""
+  />
+  <img
+    src={threeUpLecturer.src}
+    style="width: 100%; height: 100%; object-fit: cover;"
+    alt=""
+  />
+  <img
+    src={threeUpKids.src}
+    style="width: 100%; height: 100%; object-fit: cover;"
+    alt=""
+  />
+</div>
+
+```notes
+Left to right: the PhD, the lecturer, the kids. I've spent the last couple of years teaching language models with paper and dice, in primary classrooms through to university lecture theatres.
+```
+
+---
+
+{/* _class: quote */}
+
+![bg](./assets/bg-bandura-quote.avif)
+
+{/* prettier-ignore */}
+> Everyday life is increasingly regulated by complex technologies that most
+> people <span class="fragment quote-emph-minor">neither understand</span>
+> <span class="fragment quote-emph">nor believe they can do much to
+> influence</span>.
+>
+> <cite>Albert Bandura, 2001</cite>
+
+```notes
+Bandura wrote this in 2001 about technology in general, and it reads like a description of this year. Read it whole first, then two clicks for the two clauses.
+
+First click (`neither understand`): ordinary. I don't understand my car's transmission and I get by.
+
+Second click (`nor believe they can do much to influence`): the expensive one. Deciding in advance that you get no say in how this works. AI is manufacturing that belief at scale.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-two-stories.avif)
+
+it **understands** you---it's basically a mind
+
+{/* prettier-ignore */}
+<p class="fragment">it's **just autocomplete**---a parlour trick</p>
+
+```notes
+First line: the story from the people selling it. Let it land.
+
+Click: the opposite story, from the people who want you to stop worrying.
+
+They're opposites that do the same job: both tell you there's nothing in the middle worth looking at. Either it's beyond you or it's beneath you.
+
+To be clear on where I stand: it isn't a parlour trick. The frontier models are extraordinary, and I use them every day, which is why it's worth seeing how they work.
+```
+
+---
+
+![bg](./assets/bg-cs-unplugged.avif)
+
+```notes
+Hands up if you've run a CS Unplugged activity.
+```
+
+---
+
+## unplugged
+
+![bg right:40%](./assets/bg-paper-mechanism.avif)
+
+computer science **without the computer**
+
+binary on cards, sorting networks in chalk on the playground
+
+CS Unplugged: Tim Bell, Ian Witten and Mike Fellows, since the 1990s
+
+```notes
+For anyone who hasn't used it: CS Unplugged has taught computer science without computers for thirty years. Five dotted cards and a class counts in binary; a sorting network chalked on the asphalt and the class sorts itself by walking through it.
+
+A screen hides the mechanism. On paper, with people moving around, the steps happen slowly in front of you, and nobody is stuck waiting for a login.
+
+The less you can see inside a technology, the more you gain by taking it apart by hand.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-machine-interior-wide.avif)
+
+it's hard to have an opinion on a machine you've never seen **the inside of**
+
+```notes
+Hand the sheets out now. Once everyone has one, ask them to pick it up.
+```
+
+---
+
+{/* @include ./partials/sheets-run.mdx */}
+
+---
+
+<GenerationLoop />
+
+```notes
+Let it run while you state the loop once more: start with a token, check what can follow it, pick one at random in proportion to the counts, write it down, and repeat from the new token. Everything else in this talk is that loop scaled up.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-not-in-any-book.avif)
+
+any guesses what **book(s)** the model was trained on?
+
+```notes
+Nobody wrote that sentence. There was no database of sentences to look up; we generated it from a pile of paper and a series of coin tosses.
+
+Ask the room: which book do you think your sheets came from? Someone will spot The Cat in the Hat; almost nobody gets the second one.
+```
+
+---
+
+## everything it knows came from two books
+
+![bg right:40%](./assets/bg-many-texts.avif)
+
+_The Cat in the Hat_ and Hemingway's _Cat in the Rain_
+
+**3,278** tokens · **496** distinct · **3,276** token pairs dealt round the room
+
+nothing **outside the books** can come out
+
+```notes
+Dr Seuss's 1957 picture book, plus a 1925 Hemingway short story about an American couple in an Italian hotel and a cat out in the rain. Two texts joined by one shared noun: `cat`.
+
+Three properties of language models are much easier to see here than in Claude. First, training data. Every one of the 3,276 pairs in those two texts is on a single sheet in this room. For the last five minutes the model existed across the room as a whole; anyone who stayed home took a piece of it with them.
+
+And the model can only recombine what it was given. Ask about Melbourne and there's no `Melbourne` row in the room. Swap the texts and the same sheets, hands and coin tosses produce completely different sentences. Frontier models work the same way: what they can say comes from what they read, and someone chose what they read.
+```
+
+---
+
+<TrainingLoop />
+
+```notes
+This is how two books became your sheets. Slide a two-token window along the text. Every pair under it gets copied out, the earlier token boxed, and dropped onto a sheet at random. That's all the training there is: recording what followed what. Nothing in it reads for meaning.
+
+The text is still running along the top, and no sheet holds any of it in order. That's the shuffle from before.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-she.avif)
+
+hands up if `she` is boxed on your page
+
+{/* prettier-ignore */}
+<p class="fragment">`she` → said, **liked ×6**, smiled, studied, stood, sat, held, talked...</p>
+
+```notes
+Second, bias. Call `she`: hands up if it's a boxed token on your page (~40 hands). Have three or four people read out the token next to it.
+
+Click for the full tally. This comes from Hemingway's wife, who spends the story at a hotel window wanting a cat: she liked (six times), she smiled, she studied, she stood.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-he.avif)
+
+now `he`
+
+{/* prettier-ignore */}
+<p class="fragment">`he` → said, was, should, **fell**, lit, shut, put, picked, ran, got...</p>
+
+```notes
+Call `he` (~30 hands) and take three or four readings.
+
+Click. Ask this model about `he` and you mostly get the Cat in the Hat knocking things over: he fell, he lit, he shut, he picked, he ran, and zero `he liked`.
+
+Our corpus is two texts, one from 1925, and the model has no way to separate what those texts say from what the world is like.
+
+Frontier models train on large slices of the internet, which has its own `she` and `he` distributions. The bias enters with the training text, and mitigating it takes serious work after the fact because the counting machinery itself is doing its job.
+```
+
+---
+
+## someone chose all of this
+
+![bg right:40%](./assets/bg-design-your-model.avif)
+
+the **books**: Seuss and Hemingway
+
+the **context**: one token back
+
+the **tokens**: whole words, and every punctuation mark
+
+the **sampling rule**: pick any hand at random
+
+```notes
+Third, design choices. I made every decision on this slide before you walked in.
+
+I chose the two texts. I set the context window to one token back, which is why our sentence lost its thread. I made each word and each punctuation mark a token, so full stops got called and picked like everything else.
+
+And I chose the sampling rule: pick a hand at random. If I'd picked the fastest hand instead, we'd have sampled the quickest readers in the front rows without changing the data at all.
+
+Commercial models are built out of the same kinds of decisions: what goes into the training set, how text is tokenised, how much randomness is used at generation time, what the model is trained to refuse. When someone says "the AI decided", ask who chose the books and the rules.
+```
+
+---
+
+<GenerationLoop context />
+
+```notes
+Take one of those choices: the context. The frame is what the model can see, and everything outside it is dimmed.
+
+At one token back, the fan is wide and close to even: plenty of tokens can follow `the`. That's why our sentence lost its thread.
+
+Watch the frame widen to two tokens, then four, then the whole row. Each time the fan narrows and one curve gets much heavier, because more of what came before rules more continuations out.
+
+That's the first of three dials between this room and a frontier model.
+```
+
+---
+
+{/* _class: centered */}
+
+<ModelScaleBars
+  startLabel="the room's model"
+  contextFrom={1}
+  contextFromLabel="1 token"
+  trainingFrom={3278}
+  trainingFromLabel="3,278 tokens"
+  modelFrom={3276}
+  modelFromLabel="3,276 token pairs"
+  footer="one axis, in powers of ten · three independent dials · different kinds of model"
+/>
+
+```notes
+Three independent dials separate our room from a frontier LLM. First, context window: how much text the model sees before each guess. We looked one token back; Claude looks back up to a million tokens.
+
+Second, training data: how many tokens went past the counter. Ours saw 3,278 tokens; Thinking Machines' open-weights Inkling model (July 2026) trained on forty-five trillion.
+
+Third, model size: we held 3,276 token pairs on paper, where Claude Fable 5 is estimated at about five trillion learned parameters (Anthropic doesn't publish the figure).
+
+Each bar has its own scale because the three dials move independently, and the endpoints are different architectures: lookup counts on the left, neural network weights on the right.
+```
+
+---
+
+## and at that scale, it's astonishing
+
+![bg right:40%](./assets/bg-insight.avif)
+
+gold-medal standard at the **International Mathematical Olympiad** (2025)
+
+agents that work through a software task **for hours** on their own
+
+research assistants that read **hundreds of sources** and write it up
+
+```notes
+Our paper model is tiny so you can see the parts; at frontier scale, with neural networks instead of tally tables, the results are extraordinary. Swap in an example from your own week if you have a fresh one, then open Ethan Mollick's Portals.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-portals.avif)
+
+{/* prettier-ignore */}
+<p><a href="https://portals-endless-worlds.netlify.app" target="_blank" rel="noopener"><strong>portals-endless-worlds.netlify.app</strong></a></p>
+
+```notes
+Click the link: it opens in a new tab. F for fullscreen, S for sound (it starts off). If it stutters on the venue PC, O opens the options: drop the graphics quality. Let it fly through two or three worlds, then come back to this tab.
+
+Nothing here is a video or a 3D model file: every world builds its geometry, textures and sound in the browser from code the agents wrote.
+```
+
+---
+
+{/* _class: quote */}
+
+![bg](./assets/bg-portals-quote.avif)
+
+> I gave Claude a one-paragraph description of an endless, hands-off journey
+> through 3D worlds linked by portals, and told it to "do this and make it awe
+> inspiring."
+>
+> <cite>Ethan Mollick, One Useful Thing, 9 Nov 2026</cite>
+
+```notes
+Not a one-shot, though. The paragraph got the first 204 worlds in twenty hours, and Mollick kept steering over the following two weeks: a list of places (wilderness, oceans, cities, books, painters, AI in-jokes), a couple of feature requests, a later instruction to stop building and polish, and a fix when the agents bogged down. He asked for teams of artist agents, coding agents and evaluators; everything else was Claude's, including the creative work in the worlds.
+```
+
+---
+
+## what it took
+
+![bg right:40%](./assets/bg-insight-tool-use.avif)
+
+**Claude Fable 5.2**, before its public launch
+
+**204** worlds in the first twenty hours, **471** by launch day
+
+a lead agent and **28 teams**: about **25,000** agent runs
+
+a rule book: **204 sections, 87,500 words**
+
+```notes
+The 25,000 is Claude's own estimate, and most of those runs did a single small job, like judging one screenshot. By day ten there was a lead agent that owned the engine and shipped every release, and 28 teams building worlds in parallel.
+
+The rule book is the bit to tell. Mollick asked the agents to "polish", and they decided every new version had to beat the old one in a blind vote by judge agents. Rules piled up as problems came up and nothing was ever cut: 84 sections by the next morning, 204 sections and 87,500 words after twelve days. Shipping a world took a day and reading the rule book ate much of an agent's context window, so output fell from hundreds of worlds a day to about a dozen. A separate team of agents looking at the process from outside got it back to thirty a day.
+```
+
+---
+
+{/* _class: hero */}
+
+<GenerationLoop />
+
+and it's still **tokens in → tokens out**
+
+```notes
+Every reply from Claude or ChatGPT still comes out one token at a time through the generation loop running behind this line. So how does tokens in, tokens out build hundreds of worlds? Pause, then click.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-record-scratch.avif)
+
+**however...**
+
+```notes
+That's true of the model, and the model is no longer the whole system. Tokens in, tokens out can't send an email, book a flight or run a test suite.
+```
+
+---
+
+## Claude\* isn't just a model any more
+
+![bg right:40%](./assets/bg-tool-use-operator.avif)
+
+the **model**: tokens in, tokens out---that was you
+
+the **harness**: runs the loop, calls tools, asks permission---that was me
+
+the **tools**: files, the web, a terminal, **your inbox**
+
+```notes
+The asterisk: say once that "Claude" stands in for any of the frontier language models (ChatGPT, Gemini and the rest).
+
+What people call Claude in 2026 is a model wrapped in a harness with tools. The model emits tokens formatted as a tool request; the harness intercepts that request, runs the tool, pastes the output back into the context window, and lets the model continue generating. Simon Willison's summary: an agent is a model running tools in a loop to achieve a goal.
+
+You already watched a harness during our first run: I called the context token, picked the hand and wrote the token on the board. Now let's give our harness a tool.
+```
+
+---
+
+![bg](./assets/bg-phone.avif)
+
+```notes
+Phones out, open your email app. Next slide explains why.
+```
+
+---
+
+## the room becomes an agent
+
+![bg right:40%](./assets/bg-tool-use-triggers.avif)
+
+we carry on from our sentence, same as before
+
+whenever the room's token has an **`a`** in it, that triggers a **tool call**
+
+the tool: the **second and third words** of the subject of the **second
+email** in your inbox (asked again? the second after that)
+
+first hand up gets it---and gets **a veto**
+
+```notes
+When the token we pick contains the letter `a` (`cat`, `hat`, `that`, `and`, roughly one token in four here), we trigger a tool call.
+
+The tool reads the second and third words of the subject line of the second email in your inbox ("Re:" counts as word one). Take the first hand with their words ready, and before they speak, ask: "Happy to share that?" They can decline --- that's the permission prompt.
+
+If the same person gets a second call, they count on two more emails (the fourth, then the sixth), so every call brings back different words.
+
+If they decline, write `[declined]` on the board in place of the words and call the `a` token again: a denied tool call goes back into the context as its result, and generation carries on. Thank them: that's the permission prompt working.
+
+Make sure one call gets declined, because the close leans on it. If the first two people say yes, tell the next hand "say no to this one".
+
+Write the inbox words on the board after the `a` token, in square brackets as one entry (`the cat [weekly report]`), then call the `a` token again to continue: say it aloud without writing it a second time, and the room's next token goes straight after the bracket. Because our paper sheets have no entries for arbitrary words from someone's email, the bigram model has to resume from the last token it knows.
+```
+
+---
+
+```comment
+The agent board. Same treatment as the run's board slide: no words, the
+whiteboard artwork, the timer on top, and the annotation layer (⇧W) or
+the BoardText box for writing. The box opens on the first board's sentence.
+```
+
+![bg](./assets/deco-whiteboard.avif)
+
+<BoardText continues />
+
+<Timer minutes={3} overlay />
+
+```notes
+Shift-W (or click the board and type), put up the last two tokens of our sentence, call out the last one, go. Run for three minutes or two to three tool calls.
+
+Point out two things as they happen: an `a` token is the harness's cue to call a tool, and after the email words land on the board, the room has to match on the `a` token before them because the bigram table can't condition on the tool's output.
+```
+
+---
+
+## what role did you play this time?
+
+![bg right:40%](./assets/bg-tool-use-handoff.avif)
+
+a token with an `a` → the **tool call trigger**
+
+your inbox → the **tool**
+
+the words you read out → the **tool result**
+
+"happy to share that?" → the **permission prompt**
+
+me, coordinating all of that → the **harness**
+
+```notes
+Production agents use the same five pieces, with more tools and fewer permission prompts.
+```
+
+---
+
+<GenerationLoop tools />
+
+```notes
+Let it run while you state the agent loop once. It's the generation loop from before, with a detour: every few tokens the newest one is a tool call (the ringed tile). The request drops through the permission gate to the tool, and the result comes back up as a tile and joins the row, the way a bracketed pair of inbox words did on our board. Then generation carries on from there.
+
+When the gate shuts, a hollow tile comes back: that's `[declined]` on our board.
+
+Nothing here is new machinery in the model. The harness does the detour, and the model only ever sees one row of tokens.
+
+Back to Portals: it's this loop, run about 25,000 times, with a harness, tools, agents calling agents, and checks deciding what ships.
+```
+
+---
+
+## this semester: COMP4020, Agentic Coding Studio
+
+![bg right:40%](./assets/bg-design-challenge.avif)
+
+**128** ANU students, undergraduate and postgraduate
+
+about **ten** apps each, built with a coding agent and deployed: over **1,000**
+in all
+
+the last one **full-stack**: a real database, live on the web
+
+```comment
+Counts from the tutors repo, 18 Nov 2026: 128 active enrolments; 127, 128
+and 127 submissions for A1, A2 and the final project. About ten apps each
+across the semester, per Ben.
+```
+
+```notes
+In my new ANU course this semester, 128 students built and deployed roughly ten working web apps each using coding agents, ending with a database-backed full-stack app live on the web. You can only run a semester course at that pace because coding agents now hold up on real software.
+```
+
+---
+
+## what they had to learn
+
+![bg right:40%](./assets/bg-agent-craft.avif)
+
+the **context**: what the agent can see, and what it can't
+
+the **tools**: what it may run, and when it has to ask
+
+the **loop**: tests and checks that tell it when it's wrong
+
+```notes
+In COMP4020, students have to learn the machinery: what sits in the context window, which tools and permissions the harness exposes, and how automated tests feed failures back into the loop so the agent can self-correct.
+
+You've just acted out all three on paper. The mental model university students need for agentic coding is the same one school students can run in a classroom.
+```
+
+---
+
+<GenerationLoop tools inject />
+
+```notes
+Start with the first of those, the context. Our bigram model had to ignore the inbox words and carry on from the token before them. A real LLM can't: the tool result goes straight into its context window, and everything it writes next is conditioned on it.
+
+Watch the red tile come back from the tool. The next few fans and picks take its colour.
+
+Anyone who sends you an email can put text into your agent's context, including text written like instructions. That's prompt injection, and after the agent round a class can see why it happens.
+```
+
+---
+
+![bg](./assets/bg-sticks-and-stones.avif)
+
+```notes
+"Sticks and stones may break my bones, but words will never hurt me." In an agent, words are actions: the model only emits tokens, and the harness turns those tokens into an email sent, a file deleted, or a purchase made.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-question-moved.avif)
+
+the question has moved from what it **says** to what it's **allowed to do**
+
+```notes
+With a chatbot, you worry about what it says. With an agent, you worry about what it's allowed to do: which tools are wired up, what runs automatically, and where a human has to approve.
+
+Those are harness settings, chosen by whoever deploys or runs the system. That's where Bandura's "influence" becomes concrete for a school, a teacher or a student deciding what an agent is allowed to read and touch.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-tools-change.avif)
+
+the products will change by next term; the **concepts** won't, and they fit on
+**paper**
+
+```notes
+Training a class on this term's AI product is chasing a moving target. Tokens, distributions, sampling, training data, design choices, and a harness running tools in a loop hold still across model generations, and every one of them works on paper.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-div-resources.avif)
+
+everything you've seen today is **free**, and online **now**
+
+```notes
+Everything from this talk is on the website under a Creative Commons licence. The search sheets in your hands are one way to run a model with a group; here are three other formats on the site.
+```
+
+---
+
+{/* @include ./partials/brand-mark.mdx */}
+
+---
+
+## the same model, as a grid
+
+```comment
+The three tour slides share TOUR_TOKENS, made up for the job: seven tokens, a
+`the` row that branches with uneven counts (cat x2, mat, dog), and a chain
+the text never says (the dog sat on the mat). step 15 is one past the last
+of the 14 pairs, so the grid shows complete with no pair still ringed.
+```
+
+_the cat sat on the mat. the dog sat on the cat._
+
+<StaticGrid tokens={TOUR_TOKENS} step={15} showTokens={false} />
+
+```notes
+Two short sentences on this slide and the next two. Every token pair becomes a tally mark in a grid cell: the row is the current token, the column is the token that followed it.
+
+In the `the` row: two marks under `cat`, one under `mat`, one under `dog`. In the grid lessons (Years 9 and up), students build this table from a short text by hand and roll dice to sample from it.
+```
+
+---
+
+## as a ledger, with a cup of counters
+
+_the cat sat on the mat. the dog sat on the cat._
+
+<div style="--sheet-size: 1.12rem;">
+  <LedgerSheet entries={TOUR_LEDGER} palette={PALETTE} id="tour-ledger" />
+</div>
+
+```notes
+The same two sentences as a ledger: one row per distinct token, with a tally for each token that followed it. To sample from the `the` row, students drop two `cat` counters, one `mat` counter and one `dog` counter into a cup and draw one blind. No fractions or dice arithmetic, so it works from Year 5 up.
+
+We're running this activity in workshop 2A.
+```
+
+---
+
+## as cutouts you chain like dominoes
+
+![bg right:40%](./assets/bg-cut-spread.avif)
+
+_the cat sat on the mat. the dog sat on the cat._
+
+<div style="font-size: 1.6rem;">
+  <CutoutRow>
+    <Cutout prev="the" next="cat" />
+    <Cutout prev="cat" next="sat" />
+    <Cutout prev="sat" next="on" />
+    <Cutout prev="on" next="the" />
+    <Cutout prev="the" next="mat" />
+    <Cutout prev="mat" next="." />
+    <Cutout prev="." next="the" />
+    <Cutout prev="the" next="dog" />
+    <Cutout prev="dog" next="sat" />
+    <Cutout prev="sat" next="on" />
+    <Cutout prev="on" next="the" />
+    <Cutout prev="the" next="cat" />
+    <Cutout prev="cat" next="." />
+  </CutoutRow>
+</div>
+
+```notes
+And as paper cutouts for younger classes: every token pair on its own slip, all thirteen here. Match the boxed token on a slip to the last token you wrote, copy down the next token, and chain them like dominoes. Start on `the dog` and follow `dog sat`, `sat on`, `on the`, then `the mat`: "the dog sat on the mat", a line neither sentence had.
+```
+
+---
+
+## and everything to run it
+
+![bg right:40%](./assets/bg-div-lessons.avif)
+
+**slide decks** with speaker notes, ready to teach from
+
+**print packs**: every sheet a lesson needs, in one download
+
+the **tools page**: booklets, ledgers and cutouts from any text you paste in
+
+```notes
+Each lesson comes with a slide deck, teacher notes and a print pack. The tools page generates booklets, ledgers, cutouts or search sheets in the browser from any text you paste in --- a class novel, song lyrics, or the students' own writing.
+```
+
+---
+
+## unplugged in your classroom
+
+![bg right:40%](./assets/bg-teachers-class.avif)
+
+no devices, no accounts, no age limits
+
+students pick the **text**, and see their own bias come back
+
+the tools are **students with a job**: the third book on the shelf, the clock,
+the window
+
+and someone has to be the **harness**
+
+```notes
+Most commercial chatbots prohibit under-13s or under-18s in their terms of service; paper has no logins or age gates.
+
+When students feed in their own text and check what follows `she` and `he`, data bias comes out of their own writing.
+
+And in a classroom you don't need phones for the agent round. Assign students as tools: one reads the second word of the third book on the shelf, one reads the clock, one reports what's outside the window. Another student acts as the harness, deciding when to call a tool and when to ask permission.
+```
+
+---
+
+## back to Bandura
+
+![bg right:40%](./assets/bg-confluence.avif)
+
+> most people neither understand nor **believe they can do much to influence**
+
+a room full of people just ran, slowly, the thing you're told needs a data
+centre---and decided what it was allowed to do
+
+```notes
+Back to Bandura's second clause. The technologies he wrote about in 2001 were visibly machines. This one talks back and takes actions, and it's marketed as either a mind or magic --- two stories that leave you as a spectator.
+
+Running the loop on paper with your hands in the air takes that mystique away.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-stage-performance.avif)
+
+none of this makes you an **expert**
+
+```notes
+You still can't build Claude from scratch, and this doesn't settle your school's assessment policy for you. Pause, then click.
+```
+
+---
+
+{/* _class: hero */}
+
+![bg](./assets/bg-two-stories.avif)
+
+it makes you **harder to bullsh\*t**, in **either** direction
+
+```notes
+Callback to the opening slide. Once you've been inside the loop, you have somewhere solid to stand when people make big claims about AI. You know to ask who chose the training data, and what the harness is allowed to do.
+
+And it works against both bad stories: "it's a mind" and "it's just autocomplete" both fall apart once you've run one by hand.
+```
+
+---
+
+{/* _class: centered */}
+
+![qr](https://www.llmsunplugged.org/)
+
+```notes
+Lessons, decks, print packs and the custom text generator are all at llmsunplugged.org under a Creative Commons licence. Leave this up while we take questions.
+```
+
+---
+
+{/* _class: hero */}
+
+# questions
+
+![bg](./assets/bg-dialogue.avif)
+
+```notes
+Flip back to the QR slide near the end so latecomers can scan it, then finish on the School mark.
+```
+
+---
+
+{/* _class: socy-logo */}
+
+<SocyLogo />

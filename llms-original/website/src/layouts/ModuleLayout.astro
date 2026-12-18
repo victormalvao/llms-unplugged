@@ -1,0 +1,117 @@
+---
+import type { ImageMetadata } from "astro";
+import SidebarLayout from "astro-theme-university/layouts/SidebarLayout.astro";
+import CommonHead from "../components/CommonHead.astro";
+import { siteConfig, themeLogo, footerMeta } from "../site-config";
+import { getModuleSidebar } from "../lib/module-sidebar";
+import faviconAsset from "../assets/favicon.svg";
+import "../styles/global.css";
+import "../styles/widgets.css";
+import "../styles/glossary.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: ImageMetadata | string;
+  /** Alt text for `ogImage`; required with it. */
+  ogImageAlt?: string;
+  keyIdea?: string;
+  audience: string;
+  duration: string;
+  bases: string[];
+  usedIn?: Array<{ title: string; href: string }>;
+  replacedBy?: { title: string; href: string };
+  noindex?: boolean;
+}
+
+// A page card carries its own alt (see hero-image-alts.ts); the site-wide
+// `socialImageAlt` applies only to the site-wide card.
+const {
+  title,
+  description,
+  ogImage,
+  ogImageAlt,
+  keyIdea,
+  audience,
+  duration,
+  bases,
+  usedIn = [],
+  replacedBy,
+  noindex,
+} = Astro.props;
+if (ogImage && !ogImageAlt) {
+  throw new Error(`${Astro.url.pathname}: ogImage needs an ogImageAlt`);
+}
+const currentPath = Astro.url.pathname.replace(/\/$/, "") + "/";
+const sidebar = await getModuleSidebar();
+
+// One string, so no formatter-inserted whitespace lands before the commas.
+const usedInHtml = new Intl.ListFormat("en-AU", { type: "conjunction" }).format(
+  usedIn.map((lesson) => `<a href="${lesson.href}">${lesson.title}</a>`),
+);
+---
+
+<SidebarLayout
+  title={title}
+  description={description}
+  sidebar={sidebar}
+  currentPath={currentPath}
+  sidebarLabel="Activities"
+  favicon={faviconAsset}
+  logo={themeLogo}
+  logoDark={themeLogo}
+  {...siteConfig}
+  {...(ogImage && { socialImage: ogImage, socialImageAlt: ogImageAlt })}
+  meta={footerMeta(Astro.url.pathname)}
+  socialType="article"
+>
+  <Fragment slot="head">
+    <CommonHead noindex={noindex} />
+  </Fragment>
+
+  <div class="print-wordmark" data-pagefind-ignore>LLMs Unplugged (c) Ben Swift - CC BY-SA 4.0</div>
+  {/* See BaseLayout: data-pagefind-body opts this page's content into the
+       search index; unlisted activities omit it and drop out of search. */}
+  <div class="prose" data-pagefind-body={noindex ? undefined : ""}>
+    <ul class="page-meta">
+      <li><strong>Audience</strong> {audience}</li>
+      <li><strong>Duration</strong> {duration}</li>
+      <li><strong>Runs on</strong> {bases.join(", ")}</li>
+    </ul>
+    {replacedBy && <p class="module-replaced">
+      This is an earlier version of this activity, kept for classes already running it. The current
+      version is <a href={replacedBy.href}>{replacedBy.title}</a>.
+    </p>}
+    {keyIdea && <p class="module-key-idea"><strong>Key idea:</strong> {keyIdea}</p>}
+    {usedIn.length > 0 && <p class="module-used-in" set:html={`Used in ${usedInHtml}.`} />}
+    <slot />
+  </div>
+</SidebarLayout>
+
+<style>
+  .module-key-idea {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border-inline-start: 4px solid var(--at-accent);
+    background: var(--at-accent-soft);
+    border-radius: 0 var(--at-border-radius) var(--at-border-radius) 0;
+    font-size: 1.05rem;
+  }
+
+  .module-replaced {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--at-border);
+    border-radius: var(--at-border-radius);
+  }
+
+  .module-used-in {
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+    color: var(--at-text-secondary);
+  }
+</style>
+
+<script>
+  import "../scripts/glossary-popover";
+</script>

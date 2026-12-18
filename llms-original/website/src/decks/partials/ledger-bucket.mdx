@@ -1,0 +1,88 @@
+{/* _class: hero */}
+
+# One story, all together
+
+![bg](./assets/bg-bucket.avif)
+
+```notes
+Optional section: drop if running short on time. Butchers paper up the front for the class story, and one cup and a handful of each colour up here too (borrow a group's; nobody is drawing at their table in this part). Every group keeps its own sheets.
+```
+
+---
+
+## Every text, its own model
+
+![bg right:40%](./assets/bg-many-texts.avif)
+
+each group trained on a different text, so each group's row for `the` is
+different
+
+together the class has a **bigger model** than any one group
+
+```notes
+Ask each group what came after "the" in their text. Nobody has "kookaburra" except the kookaburra group; nobody has "yabby" except the creek group, or "kitten" except the big blue ball group. The class as a whole knows all of them.
+```
+
+---
+
+## The same word, different rows
+
+<div class="ledger-stack long-words">
+  <LedgerRow entry={ROW_THE_BEACH} palette={PALETTE} />
+  <LedgerRow entry={ROW_THE_STORM} palette={PALETTE} />
+  <LedgerRow entry={ROW_THE_KOOKABURRA} palette={PALETTE} />
+  <LedgerRow entry={ROW_THE_CREEK} palette={PALETTE} />
+  <LedgerRow entry={ROW_THE_BUSH} palette={PALETTE} />
+  <LedgerRow entry={ROW_THE_BALL} palette={PALETTE} />
+</div>
+
+```notes
+Read down the followers and you can name the text from them: sand and water, sky and rain, kookaburra and gum, creek and yabby, track and hill, ball and kitten. Each row counts the text that group read.
+```
+
+---
+
+## How we'll do it
+
+![bg right:40%](./assets/bg-bucket.avif)
+
+I'll call out the **current word**
+
+**hands up** if your sheets have a row for it --- I'll pick a group
+
+that group **reads out its colours and tallies**, we fill the cup up here and
+draw: their word is the **class's next word**
+
+```notes
+Two steps per word: the show of hands picks the group, and the cup picks the word. Only the cup moves up the front: the group calls out its row ("three red, one blue") and you count the counters in and draw, which is much quicker than twenty tables filling and tipping out cups one at a time. Whoever's row it is reads out the word beside the colour you draw. Spread the picks around; choosing a group with a rare word lets the class story surprise people. Write each word on the butchers paper as it lands. It becomes the current word, the next one you call.
+```
+
+---
+
+## They call it out, we draw it
+
+<div class="ledger-step">
+  <LedgerRow
+    entry={ROW_THE_CREEK}
+    palette={PALETTE}
+    highlight={3}
+    counters={{ cup: "cup-creek", drawn: 3 }}
+  />
+  <LedgerCup entry={ROW_THE_CREEK} palette={PALETTE} drawn={3} id="cup-creek" />
+</div>
+
+the class story grows by one word, and the new word is the **current word**
+
+```notes
+"Two red, two blue, two green, two yellow": eight counters in, and yellow comes out. Ask that group what their yellow word is ("yabby"). Keep going for a few sentences. When a word only one group has (yabby, kookaburra, gull) comes out, the class model says something most groups never saw.
+```
+
+---
+
+{/* _class: hero */}
+
+# One story, all together
+
+![bg](./assets/bg-bucket.avif)
+
+<Timer minutes={10} overlay />

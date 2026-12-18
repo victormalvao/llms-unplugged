@@ -1,0 +1,115 @@
+[
+  {
+    "i": 0,
+    "speaker": "USHINI",
+    "tc": true,
+    "caption": "We can train a language model with a pencil and a book. Our book is short enough to read in thirty seconds.",
+    "tts": "We can train a language model with a pencil and a book. Our book is short enough to read in thirty seconds."
+  },
+  {
+    "i": 1,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Treat capitals and lowercase as the same word, even on printed sheets. \"It\" and \"it\" go in the same row. Full stops and exclamation marks count as words too.",
+    "tts": "Treat capitals and lowercase as the same word, even on printed sheets. \"It\" and \"it\" go in the same row. Full stops and exclamation marks count as words too.",
+    "parts": [
+      "Treat capitals and lowercase as the same word, even on printed sheets. \"It\" and \"it\" go in the same row.",
+      "Full stops and exclamation marks count as words too."
+    ],
+    "beats": [
+      0.8
+    ]
+  },
+  {
+    "i": 2,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Now read the book two words at a time. Add each new word you encounter to the column and row headers of the grid. Locate the first word within the rows. Then locate the second word within the columns. Put a tally where they cross. Then slide along by one word, and do it again.",
+    "tts": "Now read the book two words at a time. Add each new word you encounter to the column and row headers of the grid. Locate the first word within the rows. Then locate the second word within the columns. Put a tally where they cross. Then slide along by one word, and do it again.",
+    "parts": [
+      "Now read the book two words at a time. Add each new word you encounter to the column and row headers of the grid.",
+      "Locate the first word within the rows.",
+      "Then locate the second word within the columns.",
+      "Put a tally where they cross.",
+      "Then slide along by one word,",
+      "and do it again."
+    ],
+    "beats": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 3,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Keep going, and the same pairs come round again. By the end of the book, \"the magpie\" has six tallies. \"The fence\" has four.",
+    "tts": "Keep going, and the same pairs come round again. By the end of the book, \"the magpie\" has six tallies. \"The fence\" has four."
+  },
+  {
+    "i": 4,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "The process of training our language model involves counting how frequently one word follows another in the book. Here's the rest of the book, counted by a computer.",
+    "tts": "The process of training our language model involves counting how frequently one word follows another in the book. Here's the rest of the book, counted by a computer."
+  },
+  {
+    "i": 5,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "We can put the book away now. The grid has counts for each pair of words, and that's what we'll use to write.",
+    "tts": "We can put the book away now. The grid has counts for each pair of words, and that's what we'll use to write.",
+    "parts": [
+      "We can put the book away now.",
+      "The grid has counts for each pair of words, and that's what we'll use to write."
+    ],
+    "beats": [
+      0.8
+    ]
+  },
+  {
+    "i": 6,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "The tallies in our grid are just numbers. The row for \"the\" has boxes containing four, four, six, and four. Most of the boxes in our grid are zero.",
+    "tts": "The tallies in our grid are just numbers. The row for \"the\" has boxes containing four, four, six, and four. Most of the boxes in our grid are zero."
+  },
+  {
+    "i": 7,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "When people talk about a model's \"weights\", they mean numbers like these, set by the text it read. An LLM's weights aren't tallies of pairs, but they do the same job: predicting what comes next.",
+    "tts": "When people talk about a model's \"weights\", they mean numbers like these, set by the text it read. An LLM's weights aren't tallies of pairs, but they do the same job: predicting what comes next."
+  },
+  {
+    "i": 8,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "We can count a bigger book the same way. This is Frankenstein. Eighty-five thousand words, and seven thousand rows.",
+    "tts": "We can count a bigger book the same way. This is Frankenstein. Eighty-five thousand words, and seven thousand rows."
+  },
+  {
+    "i": 9,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "A large language model reads trillions of words, and it doesn't keep a box for every pair. But it's training for the same job: guessing what comes next. Yours fits on a desk.",
+    "tts": "A large language model reads trillions of words, and it doesn't keep a box for every pair. But it's training for the same job: guessing what comes next. Yours fits on a desk."
+  },
+  {
+    "i": 10,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "A few tips. Start on any page you like. A full stop is followed by whatever comes next, even if it's over the page. Skip the speech marks. And a new word always gets a new row and a new column.",
+    "tts": "A few tips. Start on any page you like. A full stop is followed by whatever comes next, even if it's over the page. Skip the speech marks. And a new word always gets a new row and a new column."
+  },
+  {
+    "i": 11,
+    "speaker": "BEN",
+    "tc": true,
+    "caption": "It works best in pairs: one reads, one tallies, swap halfway. Start counting.",
+    "tts": "It works best in pairs: one reads, one tallies, swap halfway. Start counting."
+  }
+]

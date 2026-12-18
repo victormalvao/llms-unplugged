@@ -1,0 +1,33 @@
+# Upcoming LLMs Unplugged sessions, rendered by src/components/UpcomingSessions.astro.
+# Finished sessions hide themselves automatically (end = start + durationMinutes),
+# so there's no need to prune past dates by hand — just add new ones.
+#
+# Times are Canberra local: use the +10:00 offset for AEST, or +11:00 for AEDT
+# during daylight saving (early October to early April).
+#
+# title, durationMinutes and location fall back to the schema defaults in
+# src/content.config.ts. bookingUrl also has a default (the Humanitix host
+# page); set it per entry to the individual event's booking page when one exists.
+- id: 2026-06-11-innovation-space
+  start: "2026-06-11T16:00:00+10:00"
+  bookingUrl: "https://events.humanitix.com/llms-unplugged-a-tech-free-guide-to-understanding-and-teaching-ai-11-june"
+- id: 2026-06-24-innovation-space
+  start: "2026-06-24T12:00:00+10:00"
+  bookingUrl: "https://events.humanitix.com/llms-unplugged-a-tech-free-guide-to-understanding-and-teaching-ai-24-june"
+# Two-day "Unplugged Education in the Age of AI" event, listed as one Humanitix
+# booking but split into its two public sessions so each renders a sensible time.
+- id: 2026-08-10-innovation-space
+  title: "Unplugged Education in the Age of AI (public talk + CS Unplugged)"
+  start: "2026-08-10T12:00:00+10:00"
+  durationMinutes: 150
+  bookingUrl: "https://events.humanitix.com/unplugged-education"
+- id: 2026-08-11-innovation-space
+  title: "Unplugged Education in the Age of AI (LLMs Unplugged workshop)"
+  start: "2026-08-11T10:00:00+10:00"
+  bookingUrl: "https://events.humanitix.com/unplugged-education"
+- id: 2026-09-16-innovation-space
+  start: "2026-09-16T12:00:00+10:00"
+  bookingUrl: "https://events.humanitix.com/llms-unplugged-a-tech-free-guide-to-understanding-and-teaching-ai-16-sept"
+- id: 2026-11-25-innovation-space
+  start: "2026-11-25T16:00:00+11:00"
+  bookingUrl: "https://events.humanitix.com/llms-unplugged-a-tech-free-guide-to-understanding-and-teaching-ai-25-nov"

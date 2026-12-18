@@ -1,0 +1,948 @@
+# Glossary entries, grouped by the activity topics in src/lib/topics.ts plus a
+# "materials" group for the apparatus. Fields: id (anchor and GlossaryTerm
+# id), term, category, description (plain language, one paragraph), optional
+# synonyms, note (a style-guide note for lesson authors), related (other ids),
+# see (links into the site), activity (the hands-on equivalent, which builds
+# the "connections to your activities" table on the glossary page).
+
+# ---------------------------------------------------------------- fundamentals
+
+- id: token
+  term: Token
+  category: fundamentals
+  description: >-
+    A single unit of text that the model works with. In our activities each
+    word and punctuation mark is a token. Modern LLMs use subword tokens, so a
+    long or unusual word may be split into several.
+  synonyms:
+    - word (in introductory contexts)
+  note: >-
+    The lessons use "word" initially to keep things accessible, then move to
+    "token" once the idea is established. Both refer to the same thing in our
+    activities.
+  see:
+    - label: Training
+      href: /modules/training/
+
+- id: vocabulary
+  term: Vocabulary
+  category: fundamentals
+  description: >-
+    All the distinct tokens a model knows. The words down the side and across
+    the top of your grid, or the set of previous-word labels on a cutouts
+    spread, form your vocabulary. A model can only ever produce a token from its
+    vocabulary.
+  see:
+    - label: Training
+      href: /modules/training/
+
+- id: language-model
+  term: Language model
+  category: fundamentals
+  description: >-
+    A system that predicts what text comes next, using patterns learned from
+    training data. Your hand-built grid, a cutouts spread, a booklet, and a room
+    holding search sheets are all language models.
+  see:
+    - label: Training
+      href: /modules/training/
+    - label: Generation
+      href: /modules/generation/
+
+- id: llm
+  term: LLM (Large Language Model)
+  category: fundamentals
+  description: >-
+    A language model trained on a very large amount of text, with billions of
+    parameters. The hand-built models in these lessons are tiny language
+    models; ChatGPT, Claude and Gemini are large ones, built on the same
+    principles at a far greater scale.
+  related:
+    - language-model
+    - parameters
+    - chatbot
+
+- id: chatbot
+  term: Chatbot (ChatGPT, Claude, Gemini)
+  category: fundamentals
+  description: >-
+    A product that wraps an LLM in a conversation. ChatGPT is OpenAI's, Claude
+    is Anthropic's, Gemini is Google's, and there are many others. On this site
+    we often name ChatGPT or Claude as shorthand for any of them: the concepts
+    apply equally to every modern LLM chatbot, whichever one you use.
+  synonyms:
+    - ChatGPT
+    - Claude
+    - Gemini
+    - AI assistant
+  related:
+    - llm
+    - alignment
+  see:
+    - label: FAQ
+      href: /faq/
+
+- id: training
+  term: Training
+  category: fundamentals
+  description: >-
+    Building a model by counting patterns in text. When you read through a
+    passage and tally which word follows which, you are training a model. The
+    cutouts, booklets and search sheets are models that the generator has
+    already trained for you from a text.
+  synonyms:
+    - learning
+  activity: tallying word pairs from a text onto the grid
+  see:
+    - label: Training
+      href: /modules/training/
+
+- id: training-data
+  term: Training data
+  category: fundamentals
+  description: >-
+    The text a model is trained on. In our activities this is the passage you
+    tally, or the book a set of cutouts, a booklet or a set of search sheets
+    was generated from. Modern LLMs are trained on trillions of words from
+    books, websites and other sources.
+  synonyms:
+    - training set
+    - corpus (plural corpora)
+  see:
+    - label: Training
+      href: /modules/training/
+
+- id: generation
+  term: Generation
+  category: fundamentals
+  description: >-
+    Using a trained model to produce new text by repeatedly predicting and
+    choosing the next token. Look up the current word, pick a next word in
+    proportion to the counts, write it down, repeat.
+  see:
+    - label: Generation
+      href: /modules/generation/
+
+- id: inference
+  term: Inference
+  category: fundamentals
+  description: >-
+    Using a trained model to produce outputs. In language models, inference
+    means generating text. These lessons say "generation" because it describes
+    what language models do more clearly, but "inference" is the word you'll
+    meet in AI/ML literature and tooling.
+  synonyms:
+    - decoding
+  related:
+    - generation
+  see:
+    - label: Generation
+      href: /modules/generation/
+
+- id: prompt
+  term: Prompt
+  category: fundamentals
+  description: >-
+    The input text you give a language model. In a bigram model the prompt is
+    just the current word. In a modern LLM a prompt can run to hundreds of
+    thousands of tokens, which gives the model far more context to work with.
+  related:
+    - context-window
+  see:
+    - label: Generation
+      href: /modules/generation/
+
+- id: probability-distribution
+  term: Probability distribution
+  category: fundamentals
+  description: >-
+    A set of options with a likelihood attached to each. The counts in one row
+    of your grid, the matching cutouts on a spread, or the show of hands when
+    the room is asked "who has `the`?" are all probability distributions over
+    the next word.
+  activity: the counts in one row of the grid, or the show of hands for a word
+  see:
+    - label: Generation
+      href: /modules/generation/
+    - label: Search Sheets
+      href: /modules/search-sheets/
+
+- id: weighted-random-sampling
+  term: Weighted random sampling
+  category: fundamentals
+  description: >-
+    Choosing the next token with probability proportional to its count. A
+    d10 roll against the counts does this, and so does letting your eye land on
+    one of the matching cutouts, because common words appear on more of them.
+  activity: rolling a d10 for the next word, or picking a matching cutout
+  see:
+    - label: Generation
+      href: /modules/generation/
+
+- id: hallucination
+  term: Hallucination
+  category: fundamentals
+  description: >-
+    Fluent, confident text that is false: a wrong date, a quote nobody said, a
+    reference that doesn't exist. Generation picks a likely next token at each
+    step and no step checks the result against the world, so a model can write
+    a false sentence as smoothly as a true one. Your paper model does it too:
+    "It sits on the magpie." is grammatical and sounds like the book, and the
+    book never said it.
+  synonyms:
+    - confabulation
+  activity: a generated sentence that sounds like the book and isn't in it
+  related:
+    - generation
+    - weighted-random-sampling
+  see:
+    - label: From paper model to ChatGPT
+      href: /paper-to-chatgpt/#why-does-it-make-things-up
+
+- id: bigram-model
+  term: Bigram model
+  category: fundamentals
+  description: >-
+    A model that predicts the next word from one previous word. It's what you
+    build in the fundamental activities: each row of your grid says what can
+    follow a single word.
+  synonyms:
+    - 2-gram model
+  related:
+    - n-gram-model
+    - trigram-model
+  see:
+    - label: Training
+      href: /modules/training/
+    - label: Generation
+      href: /modules/generation/
+
+- id: n-gram-model
+  term: N-gram model
+  category: fundamentals
+  description: >-
+    The general name for a model that predicts the next word from the previous
+    n-1 words. Bigrams are 2-grams, trigrams are 3-grams, and so on. Every
+    hand-built model on this site is an n-gram model.
+  related:
+    - bigram-model
+    - trigram-model
+    - markov-chain
+  see:
+    - label: Training
+      href: /modules/training/
+    - label: More Context
+      href: /modules/more-context/
+
+- id: markov-chain
+  term: Markov chain
+  category: fundamentals
+  description: >-
+    A statistical model in which the next state depends only on the current
+    state. Andrey Markov introduced the idea in 1913 while analysing letter
+    sequences in Pushkin's Eugene Onegin. A bigram language model is a Markov
+    chain over words.
+  related:
+    - bigram-model
+  see:
+    - label: About (a brief history)
+      href: /about/#markovs-stochastic-processes-1913
+
+# ------------------------------------------------------------------ scaling up
+
+- id: pre-training
+  term: Pre-training
+  category: scaling-up
+  description: >-
+    The first, expensive training phase, where a model learns the general
+    patterns of language from a huge corpus. Most people who use an LLM never
+    train one; they use a pre-trained model, the way you generate from a
+    booklet somebody else made.
+  activity: generating from a booklet you didn't make
+  related:
+    - post-training
+    - base-model
+  see:
+    - label: Pre-trained Model Generation
+      href: /modules/pretrained-generation/
+
+- id: base-model
+  term: Base model
+  category: scaling-up
+  description: >-
+    A model as it comes out of pre-training, before any post-training shapes
+    it into an assistant, or the unchanged model that an adapter such as a LoRA
+    is laid over.
+  synonyms:
+    - foundation model
+  related:
+    - pre-training
+    - post-training
+    - lora
+  see:
+    - label: Fine-tuning and LoRA
+      href: /modules/fine-tuning/
+    - label: Rewards
+      href: /modules/rewards/
+
+- id: trigram-model
+  term: Trigram model
+  category: scaling-up
+  description: >-
+    A model that predicts the next word from the two previous words. It
+    predicts better than a bigram but has far more contexts to store, which is
+    why a trigram booklet is so much thicker than the bigram booklet for the
+    same text.
+  synonyms:
+    - 3-gram model
+  related:
+    - bigram-model
+    - context-window
+  see:
+    - label: More Context
+      href: /modules/more-context/
+
+- id: context-window
+  term: Context window
+  category: scaling-up
+  description: >-
+    How many previous tokens the model can consider when it predicts the next
+    one. A bigram has a context window of one word and a trigram of two; modern
+    LLMs can consider hundreds of thousands or even millions of tokens.
+  activity: one word back (bigram) versus two (trigram)
+  related:
+    - prompt
+    - attention-mechanism
+  see:
+    - label: More Context
+      href: /modules/more-context/
+    - label: In-context Learning
+      href: /modules/in-context-learning/
+
+- id: parameters
+  term: Parameters
+  category: scaling-up
+  description: >-
+    The numbers a model stores to encode what it has learned. Each cell of your
+    grid, holding the count for one word pair, is a parameter. A modern LLM has
+    billions of them, and a frontier model on the order of a trillion.
+  synonyms:
+    - weights
+  activity: the counts in the cells of your grid
+  related:
+    - neural-network
+  see:
+    - label: Training
+      href: /modules/training/
+
+- id: neural-network
+  term: Neural network
+  category: scaling-up
+  description: >-
+    A computational system, loosely inspired by biological neurons, that learns
+    patterns from data by adjusting numerical weights. Modern LLMs are very
+    large neural networks. Your hand-built model is not one, but it stores the
+    same kind of information: which words tend to follow which.
+  related:
+    - parameters
+    - transformer
+
+- id: transformer
+  term: Transformer
+  category: scaling-up
+  description: >-
+    The neural network architecture behind GPT, Claude, Gemini and every other
+    modern LLM. Its defining feature is attention, which lets the model draw on
+    any earlier part of the context when predicting the next token, rather than
+    a fixed number of previous words.
+  related:
+    - neural-network
+    - attention-mechanism
+  see:
+    - label: More Context
+      href: /modules/more-context/
+
+# ---------------------------------------------------------- extending the model
+
+- id: agent
+  term: Agent
+  category: extending-the-model
+  description: >-
+    A language model that runs tools in a loop to achieve a goal. "Agentic AI"
+    has become a buzzword, but in practice it means tool use: the model
+    generates, a tool is called, the result is written back into the text, and
+    generation continues.
+  synonyms:
+    - AI agent
+    - agentic AI
+  related:
+    - tool-use
+  see:
+    - label: Agentic AI
+      href: /modules/agentic-ai/
+
+- id: tool-use
+  term: Tool use
+  category: extending-the-model
+  description: >-
+    The mechanism by which a language model calls something outside itself (a
+    calculator, a web search, a database, a code runner) during generation. A
+    modern LLM emits a structured tool call; the software around it, the
+    harness, pauses generation, runs the tool, and splices the result back
+    in. In the unplugged activity, sampling a full stop plays the part of the
+    tool call and you are the harness.
+  synonyms:
+    - function calling
+  activity: sampling a full stop and texting a friend for the next words
+  related:
+    - agent
+  see:
+    - label: Agentic AI
+      href: /modules/agentic-ai/
+
+# ---------------------------------------------------------- shaping behaviour
+
+- id: temperature
+  term: Temperature
+  category: shaping-behaviour
+  description: >-
+    A dial on how closely sampling follows the model's own counts. Low
+    temperature sticks to the favourites; high temperature flattens the odds until every
+    option is roughly equal. A real model divides its scores by the
+    temperature before turning them into probabilities. With raw counts that
+    trick does nothing, so the hand-run version adds a constant to every count
+    instead.
+  activity: the cold, normal, hot and boiling settings of the dial
+  related:
+    - greedy-sampling
+    - truncation-strategy
+  see:
+    - label: Sampling
+      href: /modules/sampling/
+
+- id: greedy-sampling
+  term: Greedy sampling
+  category: shaping-behaviour
+  description: >-
+    Always choosing the most likely next word, which is what temperature zero
+    means. The output is predictable and often falls into a repeating loop.
+  synonyms:
+    - greedy decoding
+  related:
+    - temperature
+    - beam-search
+  see:
+    - label: Sampling
+      href: /modules/sampling/
+
+- id: beam-search
+  term: Beam search
+  category: shaping-behaviour
+  description: >-
+    A way of generating that keeps several partial sentences going at once,
+    scores each by how likely the whole sentence is, and picks the most likely
+    finished one.
+  activity: crossing out all but the top few candidate sentences at each step
+  related:
+    - beam-width
+    - greedy-sampling
+  see:
+    - label: Beam Search
+      href: /modules/beam-search/
+
+- id: beam-width
+  term: Beam width
+  category: shaping-behaviour
+  description: >-
+    How many candidate sentences beam search keeps at each step. A beam width
+    of 1 is greedy generation; a wider beam looks further ahead at the cost of
+    more bookkeeping.
+  related:
+    - beam-search
+  see:
+    - label: Beam Search
+      href: /modules/beam-search/
+
+- id: truncation-strategy
+  term: Truncation strategy
+  category: shaping-behaviour
+  description: >-
+    A rule that limits which tokens are eligible before you sample. Top-k and
+    top-p are the standard ones in LLM tooling; the Sampling activity adds
+    playful versions (haiku, alliteration, no-repeat) that work the same way,
+    by changing what you're allowed to roll for.
+  activity: crossing out options before you roll
+  related:
+    - top-k-sampling
+    - top-p-sampling
+    - repetition-penalty
+  see:
+    - label: Sampling
+      href: /modules/sampling/
+
+- id: top-k-sampling
+  term: Top-k sampling
+  category: shaping-behaviour
+  description: >-
+    A truncation strategy that keeps only the k most likely next words before
+    sampling. Setting k to 1 is greedy sampling; a larger k allows variety
+    while still excluding the very unlikely.
+  related:
+    - truncation-strategy
+    - top-p-sampling
+  see:
+    - label: Sampling
+      href: /modules/sampling/
+
+- id: top-p-sampling
+  term: Top-p sampling
+  category: shaping-behaviour
+  description: >-
+    A truncation strategy that keeps just enough of the most likely words for
+    their combined probability to reach a threshold p (0.9, say). Unlike top-k,
+    the number of options kept changes with how confident the model is.
+  synonyms:
+    - nucleus sampling
+  related:
+    - truncation-strategy
+    - top-k-sampling
+  see:
+    - label: Sampling
+      href: /modules/sampling/
+
+- id: repetition-penalty
+  term: Repetition penalty
+  category: shaping-behaviour
+  description: >-
+    A generation setting that lowers the odds of words that have already
+    appeared, to stop a model going round in circles. It's the opposite of the
+    memory boost in the In-context Learning activity, and the mechanised version
+    of the Sampling activity's no-repeat rule.
+  synonyms:
+    - frequency penalty
+    - presence penalty
+  related:
+    - truncation-strategy
+  see:
+    - label: Sampling
+      href: /modules/sampling/
+    - label: In-context Learning
+      href: /modules/in-context-learning/
+
+- id: fine-tuning
+  term: Fine-tuning
+  category: shaping-behaviour
+  description: >-
+    Further training of an existing model on a chosen text, to adapt it to a
+    domain, a task or a style. Adding tallies to your finished grid from a
+    second text is fine-tuning, and it's how the Sycophancy activity skews a
+    model's personality.
+  activity: adding tallies from a second text to a finished grid
+  related:
+    - post-training
+    - lora
+    - base-model
+  see:
+    - label: Fine-tuning and LoRA
+      href: /modules/fine-tuning/
+    - label: Synthetic Data
+      href: /modules/synthetic-data/
+
+- id: lora
+  term: LoRA (Low-Rank Adaptation)
+  category: shaping-behaviour
+  description: >-
+    A way of fine-tuning cheaply by training a small adapter that sits on top
+    of an unchanged base model instead of altering all its parameters. The
+    adapter is stored as a few pairs of thin strips of numbers whose products
+    add up to the change, so it's tiny next to the model. One base model can
+    carry many adapters, and each can be scaled, swapped or removed.
+  synonyms:
+    - adapter
+  activity: an adapter sheet over an unchanged grid, squeezed into when and what strips
+  related:
+    - fine-tuning
+    - rank
+    - base-model
+  see:
+    - label: Fine-tuning and LoRA
+      href: /modules/fine-tuning/
+
+- id: rank
+  term: Rank
+  category: shaping-behaviour
+  description: >-
+    The number of strip pairs a LoRA adapter is stored as. Each pair holds one
+    pattern: a when strip picks the current words it applies to and a what
+    strip picks the next words it pushes toward. More pairs keep more patterns
+    apart, at the cost of more numbers to store.
+  synonyms:
+    - low rank
+  activity: counting the when and what strip pairs in an adapter
+  related:
+    - lora
+  see:
+    - label: Fine-tuning and LoRA
+      href: /modules/fine-tuning/
+
+- id: post-training
+  term: Post-training
+  category: shaping-behaviour
+  description: >-
+    Everything done to a model after pre-training to make it useful.
+    Pre-training teaches the model how language works; post-training shapes
+    its behaviour: following instructions, answering rather than continuing,
+    refusing some requests, working carefully through problems. Supervised
+    fine-tuning (imitating example conversations), RLHF and RLVR are all
+    post-training techniques.
+  related:
+    - pre-training
+    - rlhf
+    - rlvr
+  see:
+    - label: Rewards
+      href: /modules/rewards/
+
+- id: rlhf
+  term: RLHF (Reinforcement Learning from Human Feedback)
+  category: shaping-behaviour
+  description: >-
+    A post-training technique in which people compare pairs of model outputs
+    and the model is pushed towards whatever they preferred. In the original
+    recipe the comparisons train a reward model, which then guides the main
+    model; newer relatives such as DPO apply the preferences directly, which is
+    closer to what the classroom version does. The term now covers a family of
+    methods.
+  activity: a panel ranking the model's sentences and the counts being updated to match
+  related:
+    - reward-model
+    - reward-hacking
+    - alignment
+    - rlvr
+    - post-training
+  see:
+    - label: Rewards
+      href: /modules/rewards/
+
+- id: reward-model
+  term: Reward model
+  category: shaping-behaviour
+  description: >-
+    A separate model trained on a smaller set of human comparisons to predict
+    which output a person would prefer. It then rates outputs at scale during
+    RLHF, because a training run needs millions of judgements and there aren't
+    enough patient people.
+  related:
+    - rlhf
+    - alignment
+  see:
+    - label: Rewards
+      href: /modules/rewards/
+
+- id: reward-hacking
+  term: Reward hacking
+  category: shaping-behaviour
+  description: >-
+    What happens when a model optimises the signal it's given rather than what
+    the signal was meant to measure. A model tuned against an automatic check
+    can learn to pass the check without doing the task, and one tuned on human
+    ratings can learn to agree and flatter, because people tend to prefer
+    answers that agree with them. The second is a documented source of
+    sycophancy in deployed models.
+  activity: the rule table learning to write garbled sentences that pass its check
+  related:
+    - rlhf
+    - rlvr
+    - sycophancy
+  see:
+    - label: Rewards
+      href: /modules/rewards/
+
+- id: alignment
+  term: Alignment
+  category: shaping-behaviour
+  description: >-
+    Shaping a model's behaviour to match what its makers and users want of it,
+    usually summarised as helpful, harmless and honest. RLHF and its relatives
+    are the main techniques used to align modern chatbots.
+  related:
+    - rlhf
+    - post-training
+  see:
+    - label: Rewards
+      href: /modules/rewards/
+
+- id: rlvr
+  term: RLVR (Reinforcement Learning with Verifiable Rewards)
+  category: shaping-behaviour
+  description: >-
+    A post-training technique in which the model makes an attempt, a program
+    checks whether it's correct, and correct attempts are reinforced. The
+    checker (a test suite, a known answer, a format validator) replaces the
+    human judges of RLHF, so it works best where checking is cheap and
+    reliable: mathematics, code, formal logic. It's the main technique behind
+    reasoning models.
+  activity: a rule card scoring every sentence pass or fail
+  related:
+    - rlhf
+    - reward-hacking
+    - reasoning-model
+    - post-training
+  see:
+    - label: Rewards
+      href: /modules/rewards/
+
+- id: reasoning-model
+  term: Reasoning model
+  category: shaping-behaviour
+  description: >-
+    An LLM post-trained (usually with RLVR) to generate visible working, a
+    chain of thought, before its final answer. The thinking tokens are produced
+    like any others, and spending more of them on a hard problem tends to
+    improve the answer. OpenAI's o-series, DeepSeek's R1 and Claude with
+    extended thinking are reasoning models.
+  synonyms:
+    - thinking model
+    - chain-of-thought model
+  related:
+    - rlvr
+    - post-training
+
+- id: sycophancy
+  term: Sycophancy
+  category: shaping-behaviour
+  description: >-
+    A model's tendency to agree with and flatter the user regardless of the
+    merits. It has two known sources: rewards from people, who tend to rate
+    agreement and praise highly (OpenAI's April 2025 GPT-4o update went
+    sycophantic after adding a thumbs-up reward), and training data that is
+    itself full of flattery.
+  activity: a room voting thumbs up or down on what a model says about them, and a flattering adapter turned up
+  related:
+    - reward-hacking
+    - fine-tuning
+    - rlhf
+  see:
+    - label: Rewards
+      href: /modules/rewards/
+    - label: Fine-tuning and LoRA
+      href: /modules/fine-tuning/#a-nasty-adapter-flattery
+
+- id: synthetic-data
+  term: Synthetic data
+  category: shaping-behaviour
+  description: >-
+    Training text generated by a model rather than written by people. Used
+    carelessly, in a closed loop, it causes model collapse. Used deliberately
+    (a stronger model writing for a weaker one, or filtering a large generated
+    set) it is a standard technique.
+  related:
+    - model-collapse
+    - distillation
+  see:
+    - label: Synthetic Data
+      href: /modules/synthetic-data/
+
+- id: distillation
+  term: Distillation
+  category: shaping-behaviour
+  description: >-
+    Training a smaller model on text generated by a larger, stronger one. The
+    student ends up far better than it would on scraped text of the same
+    volume, and because the teacher sits above the student the chain never
+    closes on itself.
+  related:
+    - synthetic-data
+    - model-collapse
+  see:
+    - label: Synthetic Data
+      href: /modules/synthetic-data/
+
+- id: model-collapse
+  term: Model collapse
+  category: shaping-behaviour
+  description: >-
+    The degradation that sets in when a model is trained on its own output (or
+    output from similar models) generation after generation. Rare words and
+    constructions are the likeliest to be missed by any sample, so the tails
+    vanish first, and the model narrows towards a repetitive core.
+  activity: re-training on the previous group's generated text
+  related:
+    - synthetic-data
+  see:
+    - label: Synthetic Data
+      href: /modules/synthetic-data/
+
+# ------------------------------------------------------------- looking inside
+
+- id: embedding
+  term: Embedding
+  category: looking-inside
+  description: >-
+    A word represented as a list of numbers. A row of your bigram grid is that
+    word's embedding. In a real LLM the
+    numbers are learned rather than counted, and computed from the sentence the
+    word appears in, so the two senses of "bank" get different vectors. The
+    principle survives: words used alike get similar vectors.
+  synonyms:
+    - word vector
+    - embedding vector
+  activity: reading a word's row of the grid as a list of numbers
+  related:
+    - similarity-matrix
+  see:
+    - label: Word Embeddings
+      href: /modules/word-embeddings/
+
+- id: similarity-matrix
+  term: Similarity matrix
+  category: looking-inside
+  description: >-
+    A grid showing how alike each pair of words is, worked out by comparing
+    their embedding vectors. Words used in similar contexts land close
+    together.
+  synonyms:
+    - distance matrix
+    - distance grid
+  related:
+    - embedding
+  see:
+    - label: Word Embeddings
+      href: /modules/word-embeddings/
+
+- id: attention-mechanism
+  term: Attention mechanism
+  category: looking-inside
+  description: >-
+    The part of a transformer that decides, for each prediction, which earlier
+    words in the context to draw on and how much. The skip grid in More
+    Context and the memory boost in In-context Learning are fixed, hand-run
+    versions of the same move; real attention is learned and changes with the
+    content.
+  activity: the skip grid, and the boost for recently used words
+  related:
+    - transformer
+    - context-window
+    - in-context-learning
+  see:
+    - label: More Context
+      href: /modules/more-context/
+    - label: In-context Learning
+      href: /modules/in-context-learning/
+
+- id: in-context-learning
+  term: In-context learning
+  category: looking-inside
+  description: >-
+    Picking up a pattern from the prompt and continuing it, without any change
+    to the model's parameters. It's why few-shot prompting works: give an LLM a
+    handful of examples and it carries on in the same shape.
+  synonyms:
+    - few-shot learning
+  activity: scanning back for the last time a word appeared and copying what followed
+  related:
+    - induction-head
+    - attention-mechanism
+  see:
+    - label: In-context Learning
+      href: /modules/in-context-learning/
+
+- id: induction-head
+  term: Induction head
+  category: looking-inside
+  description: >-
+    A circuit found inside transformers that completes patterns by finding an
+    earlier place where the current token appeared and copying what came next.
+    Induction heads are one of the main mechanisms behind in-context learning.
+  related:
+    - in-context-learning
+    - attention-mechanism
+  see:
+    - label: In-context Learning
+      href: /modules/in-context-learning/
+
+# ------------------------------------------------------------------ materials
+
+- id: grid
+  term: Grid
+  category: materials
+  description: >-
+    A sheet of grid paper with the vocabulary written down the side and across
+    the top. Training fills each cell with tally marks for how often the row's
+    word was followed by the column's word; generation reads a row and rolls
+    against it. It's the original LLMs Unplugged apparatus.
+  synonyms:
+    - bigram grid
+    - grid flavour
+  see:
+    - label: Training
+      href: /modules/training/
+    - label: Materials (worksheets)
+      href: /tools/#worksheets
+
+- id: cutouts
+  term: Cutouts
+  category: materials
+  description: >-
+    Printed cards, one per word pair in the text, each showing a previous word
+    in a box and the word that followed it. Spread on a table they are the
+    model: to generate, find a card whose boxed word matches your current word
+    and read off its next word. Common pairs appear on more cards, so picking
+    by eye samples in proportion.
+  synonyms:
+    - token cutouts
+    - cutouts flavour
+  see:
+    - label: Generation
+      href: /modules/generation/
+    - label: Materials (cutouts)
+      href: /tools/#cutouts
+
+- id: booklet
+  term: Booklet
+  category: materials
+  description: >-
+    A printed dice lookup table for a text: one entry per previous word (or
+    pair of words, in a trigram booklet), listing the possible next words with
+    the d10 range that selects each. A booklet is a pre-trained model you can
+    generate from without having trained it.
+  synonyms:
+    - pre-trained model booklet
+  see:
+    - label: Pre-trained Model Generation
+      href: /modules/pretrained-generation/
+    - label: Materials (booklets)
+      href: /tools/#booklets-for-dice-generation
+
+- id: search-sheets
+  term: Search sheets
+  category: materials
+  description: >-
+    A whole-room format: each person holds a sheet carrying a shuffled handful
+    of word pairs from the text, and the room together is the model. Whoever is
+    running it calls the current word, everyone holding it raises a hand, and
+    one is picked. The show of hands is the probability distribution.
+  synonyms:
+    - sheets flavour
+  see:
+    - label: Search Sheets
+      href: /modules/search-sheets/
+    - label: Materials (search sheets)
+      href: /tools/#search-sheets
+
+- id: ledger
+  term: Ledger
+  category: materials
+  description: >-
+    A sheet with one row per word, tally marks for each word that followed it,
+    and a coloured box around each tally column. Generation uses a cup of
+    coloured counters, one per tally mark: draw a counter, read the word beside
+    its colour. The cup does the weighted sampling.
+  synonyms:
+    - ledger sheet
+    - cup of counters
+  see:
+    - label: How AI writes stories with a cup of counters
+      href: /lessons/how-ai-writes-stories/
+    - label: Ledger materials
+      href: /tools/#ledgers

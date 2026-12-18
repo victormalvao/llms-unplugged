@@ -1,0 +1,65 @@
+---
+title: LLMs Unplugged — My First Language Model (2 hours)
+description:
+  A 2-hour grid-flavour workshop for high schoolers to adults — train a
+  language model on paper, generate text with dice, scale up with pre-trained
+  booklets, then extend the model with tools (agentic AI)
+---
+
+import GridRowToggle from "../components/GridRowToggle.astro";
+import StaticGrid from "../components/StaticGrid.svelte";
+import StaticGeneration from "../components/StaticGeneration.svelte";
+import StaticPretrainedGeneration from "../components/StaticPretrainedGeneration.svelte";
+import DiceStrip from "../components/DiceStrip.svelte";
+import ModelScaleBars from "../components/ModelScaleBars.svelte";
+import Voice from "../components/Voice.astro";
+import Timer from "astromotion/components/Timer.astro";
+import AiVennDiagram from "../components/AiVennDiagram.astro";
+import PresenterGrid from "../components/PresenterGrid.astro";
+import SocyLogo from "astro-theme-anu/components/SocyLogo.astro";
+import BgMusic from "../components/BgMusic.astro";
+import UpcomingSessions from "../components/UpcomingSessions.astro";
+import {
+  EXAMPLE_TOKENS,
+  EXAMPLE_VOCAB,
+  EXAMPLE_GENERATION,
+  EXAMPLE_GENERATION_ROLLS,
+  EXAMPLE_PRETRAINED_ENTRIES,
+  EXAMPLE_PRETRAINED_SEQ,
+  EXAMPLE_PRETRAINED_ROLLS,
+} from "./examples";
+import "../styles/widgets.css";
+
+<BgMusic />
+
+<GridRowToggle />
+
+{/* @include ./partials/grid-preamble.mdx */}
+
+---
+
+{/* @include ./partials/grid-training.mdx */}
+
+---
+
+{/* @include ./partials/grid-generation.mdx */}
+
+---
+
+{/* @include ./partials/grid-pretrained-generation.mdx */}
+
+---
+
+{/* @include ./partials/grid-agentic-ai.mdx */}
+
+---
+
+{/* @include ./partials/scaling-up.mdx */}
+
+---
+
+{/* @include ./partials/teachers-grid.mdx */}
+
+---
+
+{/* @include ./partials/denouement.mdx */}

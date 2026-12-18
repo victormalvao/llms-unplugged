@@ -1,0 +1,72 @@
+[
+  {
+    "i": 0,
+    "speaker": "BEN",
+    "tc": true,
+    "caption": "Your class can build a language model with a picture book and a pencil. Pick a likely next word, write it down, go again. You'll be able to follow every choice it makes, by hand.",
+    "tts": "Your class can build a language model with a picture book and a pencil. Pick a likely next word, write it down, go again. You'll be able to follow every choice it makes, by hand."
+  },
+  {
+    "i": 1,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Take a picture book. Read it two words at a time, and count the number of times one word follows another.",
+    "tts": "Take a picture book. Read it two words at a time, and count the number of times one word follows another."
+  },
+  {
+    "i": 2,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Then write something new. Take the last word, look at what came after it in the book, and draw the next word by those counts. More counts, more likely.",
+    "tts": "Then write something new. Take the last word, look at what came after it in the book, and draw the next word by those counts. More counts, more likely.",
+    "parts": [
+      "Then write something new. Take the last word, look at what came after it in the book, and draw the next word by those counts.",
+      "More counts, more likely."
+    ],
+    "beats": [
+      1.2
+    ]
+  },
+  {
+    "i": 3,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "You can count using tally marks, or marks on a ledger. You can select the next word using a die, a cup of counters or a pile of paper slips.",
+    "tts": "You can count using tally marks, or marks on a ledger. You can select the next word using a die, a cup of counters or a pile of paper slips."
+  },
+  {
+    "i": 4,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Here are some other sentences this little model could have written. Each branch is another possible next word.",
+    "tts": "Here are some other sentences this little model could have written. Each branch is another possible next word."
+  },
+  {
+    "i": 5,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Our model generates its next word based on the last word it produced. Claude or ChatGPT uses much more of its previous text to generate its next word, and learns to predict by adjusting numbers during the training process. Choosing what word comes next is the part of text generation our models have in common with Claude and ChatGPT.",
+    "tts": "Our model generates its next word based on the last word it produced. Claude or ChatGPT uses much more of its previous text to generate its next word, and learns to predict by adjusting numbers during the training process. Choosing what word comes next is the part of text generation our models have in common with Claude and ChatGPT."
+  },
+  {
+    "i": 6,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "In 1913 Andrey Markov went through a Russian poem by hand, counting whether a vowel or a consonant came next. Claude Shannon generated text using word sequences in 1948. Everyone can have a go at that with a book.",
+    "tts": "In 1913 Andrey Markov went through a Russian poem by hand, counting whether a vowel or a consonant came next. Claude Shannon generated text using word sequences in 1948. Everyone can have a go at that with a book."
+  },
+  {
+    "i": 7,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "LLMs Unplugged has the lessons, the slides, the printouts and a short video for every activity. It also has the tools that made them: paste in any text you like, and out come the grids, the sheets and the booklets for it.",
+    "tts": "LLMs Unplugged has the lessons, the slides, the printouts and a short video for every activity. It also has the tools that made them: paste in any text you like, and out come the grids, the sheets and the booklets for it."
+  },
+  {
+    "i": 8,
+    "speaker": "BEN",
+    "tc": true,
+    "caption": "It's all free, under a Creative Commons licence, at llmsunplugged.org. Grab a picture book, and come and see how it works.",
+    "tts": "It's all free, under a Creative Commons licence, at llmsunplugged.org. Grab a picture book, and come and see how it works."
+  }
+]

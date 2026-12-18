@@ -1,0 +1,123 @@
+[
+  {
+    "i": 0,
+    "speaker": "USHINI",
+    "tc": true,
+    "caption": "Four classrooms. One has a grid and a die. One has sheets and a cup of counters. One has a pile of paper slips. One has a booklet. They're all running the same model.",
+    "tts": "Four classrooms. One has a grid and a die. One has sheets and a cup of counters. One has a pile of paper slips. One has a booklet. They're all running the same model."
+  },
+  {
+    "i": 1,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Take one row from a picture book called The magpie: the row for \"the\". On a grid, it's tallies. On a ledger, it's marks in coloured boxes.",
+    "tts": "Take one row from a picture book called The magpie: the row for \"the\". On a grid, it's tallies. On a ledger, it's marks in coloured boxes.",
+    "parts": [
+      "Take one row from a picture book called The magpie: the row for \"the\". On a grid, it's tallies.",
+      "On a ledger, it's marks in coloured boxes."
+    ],
+    "beats": [
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 2,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "In a cup, it's counters. In a pile of cutouts, it's slips of paper. Or it's just four numbers.",
+    "tts": "In a cup, it's counters. In a pile of cutouts, it's slips of paper. Or it's just four numbers.",
+    "parts": [
+      "In a cup, it's counters.",
+      "In a pile of cutouts, it's slips of paper.",
+      "Or it's just four numbers."
+    ],
+    "beats": [
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 3,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "And the numbers are chances. \"Magpie\" has six of the eighteen, exactly a third. \"Dog\" has four, about a fifth.",
+    "tts": "And the numbers are chances. \"Magpie\" has six of the eighteen, exactly a third. \"Dog\" has four, about a fifth.",
+    "parts": [
+      "And the numbers are chances. \"Magpie\" has six of the eighteen, exactly a third.",
+      "\"Dog\" has four, about a fifth."
+    ],
+    "beats": [
+      0.8
+    ]
+  },
+  {
+    "i": 4,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Watch one sentence use all three kits. Start after a full stop, with a cup: fifteen counters. Draw red: \"it\".",
+    "tts": "Watch one sentence use all three kits. Start after a full stop, with a cup: fifteen counters. Draw red: \"it\".",
+    "parts": [
+      "Watch one sentence use all three kits. Start after a full stop, with a cup: fifteen counters.",
+      "Draw red: \"it\"."
+    ],
+    "beats": [
+      0.8
+    ]
+  },
+  {
+    "i": 5,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "The row for \"it\" has seven marks, so give them the faces of a ten-sided die, rounding as we go. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
+    "tts": "The row for \"it\" has seven marks, so give them the faces of a ten-sided die, rounding as we go. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
+    "parts": [
+      "The row for \"it\" has seven marks, so give them the faces of a ten-sided die, rounding as we go.",
+      "Roll a one: \"sits\".",
+      "Then \"on\", and \"the\": only one way to go."
+    ],
+    "beats": [
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 6,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "The row for \"the\", as eighteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: three have a full stop, one says \"and\". Shuffle and draw: full stop.",
+    "tts": "The row for \"the\", as eighteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: three have a full stop, one says \"and\". Shuffle and draw: full stop.",
+    "parts": [
+      "The row for \"the\", as eighteen slips.",
+      "Shuffle, pull one out: \"dog\".",
+      "Put it back. Now the four \"dog\" slips: three have a full stop, one says \"and\".",
+      "Shuffle and draw: full stop."
+    ],
+    "beats": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 7,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Cup, die or slips, we use the same counts to choose the next word. Ten die faces sometimes need rounding; counters and reusable slips can match the counts exactly.",
+    "tts": "Cup, die or slips, we use the same counts to choose the next word. Ten die faces sometimes need rounding; counters and reusable slips can match the counts exactly."
+  },
+  {
+    "i": 8,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "So pick the kit that suits your room. A grid and a die for working in pairs. A ledger and a cup for a group sharing the jobs. Slips when you'd rather cut than count. Two rooms on different kits have built the same kind of model, and they can compare stories.",
+    "tts": "So pick the kit that suits your room. A grid and a die for working in pairs. A ledger and a cup for a group sharing the jobs. Slips when you'd rather cut than count. Two rooms on different kits have built the same kind of model, and they can compare stories."
+  },
+  {
+    "i": 9,
+    "speaker": "BEN",
+    "tc": true,
+    "caption": "Whatever holds the counts, it's the same model. Swap kits with the room next door, keep the book, and compare what you write.",
+    "tts": "Whatever holds the counts, it's the same model. Swap kits with the room next door, keep the book, and compare what you write."
+  }
+]

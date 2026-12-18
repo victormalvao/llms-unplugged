@@ -1,0 +1,138 @@
+{/* _class: hero */}
+
+# Training
+
+![bg](./assets/bg-paper-mechanism.avif)
+
+---
+
+## Start with a text
+
+![bg right:40%](./assets/bg-start-with-text.avif)
+
+> And I will eat them here and there. Say! I will eat them anywhere!
+>
+> I do so like green eggs and ham!
+
+--- Dr Seuss, _Green Eggs and Ham_
+
+---
+
+## Tidy up the text
+
+<CutoutsOverview tokens={OVERVIEW_TOKENS} mode="tokens" />
+
+lowercase everything, and note that we've separated `.` and `!` from the word
+they're next to
+
+---
+
+## A pair of words is a cutout
+
+<CutoutsOverview
+  tokens={OVERVIEW_TOKENS}
+  mode="example"
+  highlight="green eggs"
+/>
+
+---
+
+{/* _animate: pile */}
+
+## Every pair becomes a cutout
+
+<CutoutsOverview tokens={OVERVIEW_TOKENS} mode="flow" />
+
+```notes
+Three static slides walk through tokenising and pairing: the tokens, one pair
+highlighted as a cutout, then every pair as a cutout. The cutouts show the
+overlap directly, since each cutout ends with the word the next cutout starts
+with.
+```
+
+---
+
+{/* _animate: pile */}
+
+## Now they're just a pile
+
+<CutoutsOverview tokens={OVERVIEW_TOKENS} mode="scatter" seed={7} />
+
+---
+
+{/* _animate: pile */}
+
+## Now they're just a pile
+
+<CutoutsOverview tokens={OVERVIEW_TOKENS} mode="scatter" seed={42} />
+
+---
+
+{/* _animate: pile */}
+
+## Now they're just a pile
+
+<CutoutsOverview tokens={OVERVIEW_TOKENS} mode="scatter" seed={13} />
+
+---
+
+{/* _animate: pile */}
+
+## Now they're just a pile
+
+<CutoutsOverview tokens={OVERVIEW_TOKENS} mode="scatter" seed={99} />
+
+---
+
+{/* _animate: pile */}
+
+## Now they're just a pile
+
+<CutoutsOverview tokens={OVERVIEW_TOKENS} mode="scatter" seed={4} />
+
+```notes
+The "every pair becomes a cutout" (flow) slide before these also carries the pile
+directive, so the shuffle begins there as each cutout glides from its reading-order
+slot into the first scattered pile. Five "scatter" frames of the *same* cutouts
+follow with different seeds. All carry `{/* _animate: pile */}`, so Reveal.js
+auto-animate glides each cutout (matched by its data-id="cut-N") from one
+arrangement to the next; each click reshuffles the pile while the heading stays
+put. Talk across them: the model is an unordered bag you rummage through, so
+word order in the original text stops mattering once the cutouts are separated.
+Add or remove `{/* _animate: pile */}` + `<CutoutsOverview mode="scatter" seed={N}/>`
+slides (any seed) to lengthen or shorten the shuffle.
+```
+
+---
+
+## Train your model
+
+![bg right:40%](./assets/bg-cut-spread.avif)
+
+with your group you'll need **printed cutouts**, **scissors**, and a **clear
+table**
+
+cut out the cutouts for your text and spread them on the table; each cutout
+pairs a **next word** with its **previous word**:
+
+<Cutout prev="green" next="eggs" />
+
+the spread _is_ your trained **language model**
+
+```notes
+Once the loose-on-table flow makes sense, groups can optionally sort their cutouts into piles by previous word; it makes hunting for matches faster in the next section.
+```
+
+---
+
+{/* _class: hero */}
+
+# Training
+
+![bg](./assets/bg-paper-mechanism.avif)
+
+<Timer minutes={10} overlay />
+
+```notes
+Click the dial to start/pause; use -1 / +1 to adjust on the fly. Circulate and help anyone stuck on cutting or on what "previous / next word" means.
+```

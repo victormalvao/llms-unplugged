@@ -1,0 +1,104 @@
+[
+  {
+    "i": 0,
+    "speaker": "USHINI",
+    "tc": true,
+    "caption": "So how much is your grid like Claude or ChatGPT? Here's which parts are the same, and which aren't.",
+    "tts": "So how much is your grid like Claude or ChatGPT? Here's which parts are the same, and which aren't."
+  },
+  {
+    "i": 1,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "The shared part is the loop. Text goes in. The model assigns every next token a chance. One is drawn, written down, and round it goes again. Your grid does that. So do Claude and ChatGPT.",
+    "tts": "The shared part is the loop. Text goes in. The model assigns every next token a chance. One is drawn, written down, and round it goes again. Your grid does that. So do Claude and ChatGPT."
+  },
+  {
+    "i": 2,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "We can see a limit of counting in the size of the table. Your magpie grid has five hundred and twenty-nine boxes.",
+    "tts": "We can see a limit of counting in the size of the table. Your magpie grid has five hundred and twenty-nine boxes."
+  },
+  {
+    "i": 3,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Frankenstein has seven thousand different words. That's forty-nine million boxes. And look how few have anything in them.",
+    "tts": "Frankenstein has seven thousand different words. That's forty-nine million boxes. And look how few have anything in them."
+  },
+  {
+    "i": 4,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Imagine a vocabulary of a hundred thousand tokens: words and bits of words. A grid for every pair would need ten billion boxes, before we even add more context.",
+    "tts": "Imagine a vocabulary of a hundred thousand tokens: words and bits of words. A grid for every pair would need ten billion boxes, before we even add more context."
+  },
+  {
+    "i": 5,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Your grid only looks at the last word. A large language model uses the text available in its context window. That can include earlier messages, but there's a limit to how much fits.",
+    "tts": "Your grid only looks at the last word. A large language model uses the text available in its context window. That can include earlier messages, but there's a limit to how much fits."
+  },
+  {
+    "i": 6,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Here's Frankenstein, looking back one word. Then two. Then five. In this last sample, every word comes straight from the book. More context can also mean more copying.",
+    "tts": "Here's Frankenstein, looking back one word. Then two. Then five. In this last sample, every word comes straight from the book. More context can also mean more copying.",
+    "parts": [
+      "Here's Frankenstein, looking back one word.",
+      "Then two.",
+      "Then five.",
+      "In this last sample, every word comes straight from the book. More context can also mean more copying."
+    ],
+    "beats": [
+      2.0,
+      2.0,
+      3.0
+    ]
+  },
+  {
+    "i": 7,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "A large language model learns by nudging its weights to predict better, and those weights can share what they learn. Look at the magpie: the rows for \"dog\" and \"postie\" are exactly the same. Our grid stores them separately. A model that spots this can guess about the postie from what it saw the dog do.",
+    "tts": "A large language model learns by nudging its weights to predict better, and those weights can share what they learn. Look at the magpie: the rows for \"dog\" and \"postie\" are exactly the same. Our grid stores them separately. A model that spots this can guess about the postie from what it saw the dog do."
+  },
+  {
+    "i": 8,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "It uses tokens, which can be whole words or pieces. Here, \"magpie\" splits into \"mag\" and \"pie\". \"Unexpectedly\" stays whole. The splits depend on the tokeniser.",
+    "tts": "It uses tokens, which can be whole words or pieces. Here, \"magpie\" splits into \"mag\" and \"pie\". \"Unexpectedly\" stays whole. The splits depend on the tokeniser.",
+    "parts": [
+      "It uses tokens, which can be whole words or pieces. Here, \"magpie\" splits into \"mag\" and \"pie\".",
+      "\"Unexpectedly\" stays whole. The splits depend on the tokeniser."
+    ],
+    "beats": [
+      0.8
+    ]
+  },
+  {
+    "i": 9,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "After learning from reading, a model can get further training. People write example answers, and provide feedback by rating candidate replies. Training on examples and feedback helps it answer questions and follow instructions.",
+    "tts": "After learning from reading, a model can get further training. People write example answers, and provide feedback by rating candidate replies. Training on examples and feedback helps it answer questions and follow instructions."
+  },
+  {
+    "i": 10,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "So: much more context, weights learned rather than counted, pieces of words, and extra training. Our paper model looks its numbers up; a large language model calculates them.",
+    "tts": "So: much more context, weights learned rather than counted, pieces of words, and extra training. Our paper model looks its numbers up; a large language model calculates them."
+  },
+  {
+    "i": 11,
+    "speaker": "BEN",
+    "tc": true,
+    "caption": "But when it writes, it's still the loop you ran: pick the next token, write it down, go again.",
+    "tts": "But when it writes, it's still the loop you ran: pick the next token, write it down, go again."
+  }
+]

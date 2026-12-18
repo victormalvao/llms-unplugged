@@ -1,0 +1,147 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import NewsCards from "../../components/NewsCards.astro";
+import UpcomingSessions from "../../components/UpcomingSessions.astro";
+import Callout from "../../components/Callout.astro";
+import GlossaryTerm from "../../components/GlossaryTerm.astro";
+---
+
+<PageLayout
+  title="For educators"
+  description="LLMs Unplugged for teachers: background on AI and LLMs, choosing a lesson, where it sits in the Australian Curriculum, and accredited professional learning."
+>
+  <h1>For educators</h1>
+
+  <p>
+    If your students are asking you about AI (they are), you can answer by building a
+    <GlossaryTerm id="language-model">language model</GlossaryTerm>{" "} with them, on paper. The
+    activities suit upper primary through secondary, in any discipline: no coding, no software to
+    vet, no accounts, and no maths beyond counting and percentages. One lesson is enough for you and
+    your students to see how it works.
+  </p>
+
+  <h2 id="background">New to AI and LLMs?</h2>
+
+  <p>
+    You don't need to know how AI works before you start. A large language model (LLM) is a program
+    that takes some text and works out which word is likely to come next, and chatbots such as
+    ChatGPT, Claude and Gemini are built on one. In these lessons your students build a small
+    language model on paper and write with it, which is the same loop a chatbot runs.
+  </p>
+
+  <p>
+    <a href="/paper-to-chatgpt/">From paper model to ChatGPT</a> is the background, written for
+    teachers: what an LLM is, what a real one does differently from the paper one, and answers to
+    the questions students ask (is it just counting, why does it make things up, does it understand
+    what it's saying). The <a href="/glossary/">glossary</a> explains each term in plain language,
+    and <a href="/try-it/">Try it yourself</a> takes twenty minutes with a pen and paper.
+  </p>
+
+  <h2 id="which-lesson">Choosing a lesson</h2>
+
+  <p>
+    The <a href="/lessons/#which-lesson">lessons page</a> has a table of which lesson suits which
+    year level and how much time. Each lesson page has its slides, a single download of everything
+    to print, and a list of what else you need.
+  </p>
+
+  <p>
+    To use a text your class already knows (the school values, a class novel, or a poem they've
+    studied), <a href="/tools/#generate-your-own">generate your own</a> printouts on the Materials
+    page. It runs in the browser and nothing leaves your machine.
+  </p>
+
+  <h2 id="curriculum">Where it fits in the curriculum</h2>
+
+  <p>
+    The activities fit in more than one learning area: rigorous enough to count as Digital
+    Technologies, and legible to Mathematics (probability and statistics), English (language and
+    text structure) and the general capabilities. We've mapped the activities to Australian
+    Curriculum v9.0 content descriptions and to the elaborations that name AI, with three suggested
+    programs for Years 5&ndash;6, 7&ndash;8 and 9&ndash;10:
+  </p>
+
+  <Callout type="info" title="Curriculum mapping (draft)">
+    <p>
+      <a href="/educators/curriculum/"> Mapping LLMs Unplugged to the Australian Curriculum v9.0 </a
+      >: the full draft, activity by activity, with coverage summaries by strand. It hasn't yet been
+      reviewed by an external curriculum expert, so treat the codes as a starting point and
+      <a href="/about/#get-in-touch">tell us</a> where you'd map differently. There's also a shorter
+      <a href="/news/2026-03-18-curriculum-mapping-example/"> worked example for Year 5/6 </a>
+      .
+    </p>
+  </Callout>
+
+  <h2 id="professional-learning">Professional learning</h2>
+
+  <p>
+    <em>LLMs Unplugged</em> is
+    <a href="/news/2026-04-24-tqi-accreditation/">
+      accredited by the ACT Teacher Quality Institute
+    </a
+    >{" "} as a two-hour professional learning program, so attending a workshop counts toward your
+    registered PL hours. We run open sessions at ANU in Canberra:
+  </p>
+
+  <UpcomingSessions />
+
+  <p>
+    We also deliver sessions for schools, regions and teacher networks, and train teachers to run
+    the lessons themselves. <a href="mailto:ben.swift@anu.edu.au">Get in touch</a> to arrange one.
+    If you're making the case to a PL coordinator, the <a href="/blurbs/">workshop blurbs</a> page
+    has descriptions at several lengths.
+  </p>
+
+  <h3 id="training-teachers">Training teachers to run a lesson</h3>
+
+  <p>
+    Each deck has a version for training teachers to run the lesson themselves. The workshop stays
+    pitched at their students, so the teachers do it the way their class will. It adds one slide
+    after the introductions saying so, and a short block near the end for stepping out of the
+    student role: what running it in class takes, where it fits in the Australian Curriculum, and
+    (in How AI writes stories) how to answer &ldquo;so is ChatGPT just counting?&rdquo;. Allow an
+    extra 10&ndash;15 minutes.
+  </p>
+
+  <ul>
+    <li>
+      How AI writes stories, for teachers:
+      <a href="/decks/how-ai-writes-stories-60min/?teachers">60 minutes</a> &middot;
+      <a href="/decks/how-ai-writes-stories-90min/?teachers">90 minutes</a>
+    </li>
+    <li>
+      My First Language Model, for teachers (senior secondary teachers, say):
+      <a href="/decks/my-first-language-model-60min/?teachers">60 minutes</a> &middot;
+      <a href="/decks/my-first-language-model-90min/?teachers">90 minutes</a> &middot;
+      <a href="/decks/my-first-language-model-2h/?teachers">2 hours</a>
+    </li>
+  </ul>
+
+  <h2 id="why-unplugged">Why unplugged?</h2>
+
+  <p>
+    Because a model you built yourself on a sheet of A3 has no black box in it: every step is
+    visible, no data leaves the room, and nothing talks back. It gets you the understanding the
+    <a href="/news/2026-03-20-ai-framework-without-the-burden/"> AI schools framework </a>{" "} asks
+    for. The longer arguments:
+  </p>
+
+  <NewsCards kinds={["essay"]} />
+
+  <h2 id="in-classrooms">In classrooms</h2>
+
+  <p>The latest reports from classrooms and workshops:</p>
+
+  <NewsCards kinds={["report"]} limit={3} />
+
+  <p><a href="/news/">All the news &rarr;</a></p>
+
+  <h2 id="tell-us">Tell us how it went</h2>
+
+  <p>
+    If you've run these activities, adapted them, or mapped them to a different year level or
+    syllabus, we'd love to hear about it. The search sheets exist because a Queensland teacher wrote
+    to say her lessons had been cut to thirty minutes:{" "}
+    <a href="mailto:ben.swift@anu.edu.au">ben.swift@anu.edu.au</a>.
+  </p>
+</PageLayout>

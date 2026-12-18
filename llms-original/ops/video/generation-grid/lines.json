@@ -1,0 +1,163 @@
+[
+  {
+    "i": 0,
+    "speaker": "BEN",
+    "tc": true,
+    "caption": "This is a table of counts. In about a minute it's going to write a sentence that isn't in the book.",
+    "tts": "This is a table of counts. In about a minute it's going to write a sentence that isn't in the book."
+  },
+  {
+    "i": 1,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Each row is a word from a book, and the tallies indicate how frequently the words in the columns followed the word in the row. It's the same kind of grid you just filled in.",
+    "tts": "Each row is a word from a book, and the tallies indicate how frequently the words in the columns followed the word in the row. It's the same kind of grid you just filled in."
+  },
+  {
+    "i": 2,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "A story starts after a full stop, so start at the row for full stop. After a full stop, the book has \"it\" six times, \"here\" three, \"down\" three, \"back\" three.",
+    "tts": "A story starts after a full stop, so start at the row for full stop. After a full stop, the book has \"it\" six times, \"here\" three, \"down\" three, \"back\" three."
+  },
+  {
+    "i": 3,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Now pick the next word at random, using a ten-sided die. Fifteen tallies won't fit exactly onto ten faces, so we'll approximate: \"it\" gets four faces and the other words get two faces each.",
+    "tts": "Now pick the next word at random, using a ten-sided die. Fifteen tallies won't fit exactly onto ten faces, so we'll approximate: \"it\" gets four faces and the other words get two faces each.",
+    "parts": [
+      "Now pick the next word at random, using a ten-sided die.",
+      "Fifteen tallies won't fit exactly onto ten faces, so we'll approximate: \"it\" gets four faces and the other words get two faces each."
+    ],
+    "beats": [
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 4,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Roll a two. That's in the band for \"it\". Write the word down, and go to the row for \"it\".",
+    "tts": "Roll a two. That's in the band for \"it\". Write the word down, and go to the row for \"it\".",
+    "parts": [
+      "Roll a two.",
+      "That's in the band for \"it\".",
+      "Write the word down, and go to the row for \"it\"."
+    ],
+    "beats": [
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 5,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "The row for \"it\" has seven tallies, so we round again: \"sits\" gets six faces. Roll a one: \"sits\".",
+    "tts": "The row for \"it\" has seven tallies, so we round again: \"sits\" gets six faces. Roll a one: \"sits\".",
+    "parts": [
+      "The row for \"it\" has seven tallies, so we round again: \"sits\" gets six faces.",
+      "Roll a one: \"sits\"."
+    ],
+    "beats": [
+      0.8
+    ]
+  },
+  {
+    "i": 6,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "\"Sits\" is only ever followed by \"on\", and \"on\" by \"the\". One option, no roll.",
+    "tts": "\"Sits\" is only ever followed by \"on\", and \"on\" by \"the\". One option, no roll."
+  },
+  {
+    "i": 7,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "The row for \"the\" shares its faces four ways. Roll a nine: \"dog\". And after \"dog\", a full stop gets eight faces and \"and\" gets two. Roll a three: full stop.",
+    "tts": "The row for \"the\" shares its faces four ways. Roll a nine: \"dog\". And after \"dog\", a full stop gets eight faces and \"and\" gets two. Roll a three: full stop.",
+    "parts": [
+      "The row for \"the\" shares its faces four ways.",
+      "Roll a nine: \"dog\".",
+      "And after \"dog\", a full stop gets eight faces and \"and\" gets two.",
+      "Roll a three: full stop."
+    ],
+    "beats": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 8,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "The book says \"It sits on the fence\". We've ended up with \"It sits on the dog\".",
+    "tts": "The book says \"It sits on the fence\". We've ended up with \"It sits on the dog\".",
+    "parts": [
+      "The book says \"It sits on the fence\". We've ended up with \"It sits on the dog\"."
+    ],
+    "beats": [
+      1.5
+    ]
+  },
+  {
+    "i": 9,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "After \"the\", we could generate \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more die faces are allocated.",
+    "tts": "After \"the\", we could generate \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more die faces are allocated.",
+    "parts": [
+      "After \"the\", we could generate \"magpie\", \"fence\", \"postie\" or \"dog\".",
+      "These four branches show those choices; a thicker branch means more die faces are allocated."
+    ],
+    "beats": [
+      0.8
+    ]
+  },
+  {
+    "i": 10,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "Run it again and you might get a different sentence, or the same one. That's fine: likely words just come up more often.",
+    "tts": "Run it again and you might get a different sentence, or the same one. That's fine: likely words just come up more often.",
+    "parts": [
+      "Run it again and you might get a different sentence, or the same one. That's fine: likely words just come up more often."
+    ],
+    "beats": [
+      0.8
+    ]
+  },
+  {
+    "i": 11,
+    "speaker": "USHINI",
+    "tc": false,
+    "caption": "Claude and ChatGPT write this way too, one piece at a time. They just look at far more than the last word, and they learn their numbers rather than counting them.",
+    "tts": "Claude and ChatGPT write this way too, one piece at a time. They just look at far more than the last word, and they learn their numbers rather than counting them."
+  },
+  {
+    "i": 12,
+    "speaker": "BEN",
+    "tc": false,
+    "caption": "On your grid: pick any starting word with a row and write it down. Share the die's faces across its row by the tallies, roll, and write down the word you land on. Then find its row. No row? Pick a new word and carry on.",
+    "tts": "On your grid: pick any starting word with a row and write it down. Share the die's faces across its row by the tallies, roll, and write down the word you land on. Then find its row. No row? Pick a new word and carry on.",
+    "parts": [
+      "On your grid: pick any starting word with a row and write it down.",
+      "Share the die's faces across its row by the tallies, roll, and write down the word you land on.",
+      "Then find its row. No row? Pick a new word and carry on."
+    ],
+    "beats": [
+      0.8,
+      0.8
+    ]
+  },
+  {
+    "i": 13,
+    "speaker": "USHINI",
+    "tc": true,
+    "caption": "Pick a starting word and roll.",
+    "tts": "Pick a starting word and roll."
+  }
+]

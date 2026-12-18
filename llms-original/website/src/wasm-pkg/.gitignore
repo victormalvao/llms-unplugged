@@ -1,0 +1,5 @@
+# wasm-bindgen output - rebuild with:
+#   mise run wasm-build
+# These files are checked in so CI can bundle them in the website build.
+# website/test/wasmPkg.test.ts asserts the committed bundle matches the
+# current Rust behaviour via the shared tokenisation fixture.

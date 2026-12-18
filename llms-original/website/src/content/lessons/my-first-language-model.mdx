@@ -1,0 +1,164 @@
+---
+title: My First Language Model
+description:
+  Train a language model on grid paper, roll dice to generate new text, and see
+  how ChatGPT runs the same loop. Runs in 60, 90 or 120 minutes.
+audience: years 9 and up, and adults
+duration: 60 minutes to 2 hours
+flavour: grid
+decks:
+  - slug: my-first-language-model-60min
+    label: My First Language Model (60 min)
+  - slug: my-first-language-model-90min
+    label: My First Language Model (90 min)
+  - slug: my-first-language-model-2h
+    label: My First Language Model (2 hours)
+modules:
+  - training
+  - generation
+  - pretrained-generation
+  - agentic-ai
+heroImage: grid-training
+order: 1
+---
+
+import UsingTheSlides from "../../components/UsingTheSlides.astro";
+import GlossaryTerm from "../../components/GlossaryTerm.astro";
+import LmGrid from "../../components/LmGrid.astro";
+
+Participants count word patterns in a real text, record them as tally
+marks on <GlossaryTerm id="grid">grid paper</GlossaryTerm>, and roll a d10 to generate new text from those
+patterns. By the time they read their generated sentences out loud, the
+connection is clear: <GlossaryTerm id="chatbot">ChatGPT</GlossaryTerm> writes with the same loop at a much larger scale.
+
+We've delivered it to school students, undergraduates, teachers, and senior
+executives in industry and government. It needs no coding and no maths beyond
+counting and percentages.
+
+A finished model looks like this one, trained on "See Spot run. See Spot jump.
+Run, Spot, run. Jump, Spot, jump.": each tally mark records one time the word
+at the top followed the word on the left.
+
+<LmGrid tokens="see spot run . see spot jump . run , spot , run . jump , spot , jump ." />
+
+## Curriculum links
+
+Australian Curriculum v9.0, Digital Technologies. Each code is an elaboration,
+and opens ACARA's page for the content description it sits under.
+
+- [`AC9TDI10P02_E4`](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/year-9/content-description?subject-identifier=TECTDIY910&content-description-code=AC9TDI10P02) (Years 9--10): machine learning, an algorithm
+  trained on a data set. The grid is the trained model
+- [`AC9TDI10P01_E6`](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/year-9/content-description?subject-identifier=TECTDIY910&content-description-code=AC9TDI10P01) (Years 9--10): problems in the training data.
+  An empty cell is a word pair the model can never write
+- [`AC9TDI10P10_E5`](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/year-9/content-description?subject-identifier=TECTDIY910&content-description-code=AC9TDI10P10) (Years 9--10): rare events are hard to capture.
+  One tally against twenty
+- [`AC9TDI8P11_E5`](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/year-7/content-description?subject-identifier=TECTDIY78&content-description-code=AC9TDI8P11) (Years 7--8): prompts shape the output. The
+  starting word is the prompt
+
+The [curriculum mapping](/educators/curriculum/) has the detail, activity by
+activity, with the Mathematics codes for probability. Victoria, New South Wales
+and Western Australia use their own codes, and senior secondary syllabuses are
+set state by state.
+
+## Learning intentions and success criteria
+
+We are learning:
+
+- that a language model is built by counting which words follow which in a
+  text, which is called training
+- that it writes by choosing each next word at random, in proportion to those
+  counts, which is called generation
+- that ChatGPT runs the same loop at a much larger scale
+
+I can:
+
+- train a model by tallying a text's word pairs into a grid
+- share the faces of a d10 across a row of tallies, and generate a sentence
+  from my grid
+- explain why the same starting word gives different sentences
+- at 90 minutes and up: generate from a pre-trained booklet, and say what more
+  training text changes
+- at 2 hours: describe how a model uses a tool
+
+## Choose your length
+
+Each length keeps everything from the one before it and adds an activity:
+
+| Length     | Activities                                                          | Adds                                           |
+| ---------- | ------------------------------------------------------------------- | ---------------------------------------------- |
+| 60 minutes | [Training](/modules/training/) + [Generation](/modules/generation/) | the core train-then-generate loop              |
+| 90 minutes | + [Pre-trained Model Generation](/modules/pretrained-generation/)   | what happens with a bigger model and more data |
+| 2 hours    | + [Agentic AI](/modules/agentic-ai/)                                | how models use tools to act on the world       |
+
+Every length opens with a quick icebreaker and scene-setting (who's used
+ChatGPT? how do you think it works?) and closes with a "scaling up"
+discussion connecting the paper model to modern <GlossaryTerm id="llm">LLMs</GlossaryTerm>, then Q&A.
+
+## Lesson plan (90-minute version)
+
+- **0:00 kick-off**: icebreaker, then explain that we are building a small
+  language model by hand using the same approach as large ones
+- **0:20 [Training](/modules/training/)**: tally word patterns from a text
+  into the grid
+- **0:40 [Generation](/modules/generation/)**: roll dice to generate new
+  text from the grid; share back with dramatic readings
+- **1:00 [Pre-trained Model Generation](/modules/pretrained-generation/)**:
+  same dice game, using a printed booklet trained on a whole book
+- **1:20 close**: scaling up (how this connects to ChatGPT, and how it changes
+  how you use these tools)
+
+For the 60-minute version, drop the pre-trained booklet section and tighten
+the close. For the 2-hour version, add
+[Agentic AI](/modules/agentic-ai/) after the pre-trained section (about 20
+minutes) and give the discussions more time.
+
+## You will need
+
+For each pair (or small group) of participants:
+
+- pen or pencil
+- a printed [grid template](https://pdf.llmsunplugged.org/worksheets/grid.pdf) (or any grid
+  paper)
+- a d10 (a d6 or a d20 works too: share its faces among the next words the
+  same way)
+- some training text: the
+  [opening of _Green Eggs and Ham_](https://pdf.llmsunplugged.org/worksheets/green-eggs-and-ham-text.pdf)
+  is ready to print, or bring your own kids' books and give each pair a page or
+  two of a different one (short and repetitive is best, as the grid has room for
+  32 words)
+- **90 minutes and up:** a pre-trained model <GlossaryTerm id="booklet">booklet</GlossaryTerm>; the
+  [Materials](/tools/#booklets-for-dice-generation) page has ready-to-print
+  booklets for several texts, or you can
+  [generate your own](/tools/#generate-your-own)
+
+Plus a projector for the slides.
+
+## Before you deliver
+
+- print the grid templates and the training text, and the booklets if you're
+  running 90 minutes or longer (one per pair; a mix of different texts makes the
+  share-backs more fun). The
+  [printouts download](https://pdf.llmsunplugged.org/packs/my-first-language-model.zip)
+  has all of them, with a README saying which length needs what
+- if you have extra time, add the [Sampling](/modules/sampling/) activity after
+  generation to show how <GlossaryTerm id="temperature">temperature</GlossaryTerm> changes the output without
+  changing the model
+- participants will ask whether ChatGPT is just counting, and why it makes
+  things up; [From paper model to ChatGPT](/paper-to-chatgpt/) has answers
+
+<UsingTheSlides
+  decks={[
+    {
+      slug: "my-first-language-model-60min",
+      label: "My First Language Model (60 min)",
+    },
+    {
+      slug: "my-first-language-model-90min",
+      label: "My First Language Model (90 min)",
+    },
+    {
+      slug: "my-first-language-model-2h",
+      label: "My First Language Model (2 hours)",
+    },
+  ]}
+/>

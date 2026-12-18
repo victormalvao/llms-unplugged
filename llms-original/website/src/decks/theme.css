@@ -1,0 +1,607 @@
+@import "../styles/common.css";
+@import "astro-theme-university/styles/deck.css";
+
+/* The decks' extensions to the theme's deck.css: projector-tuned tokens,
+   slide-class refinements, the paper ground and token palette the cutouts
+   share with the printed set, and the deck-size overrides for the widgets. */
+
+:root {
+  /* Project-specific token (referenced by widgets.css). */
+  --color-bg: var(--anu-dark-grey);
+
+  /* Grid rules, drawn for a projector rather than a laptop panel. Every grid
+     the decks put on the wall --- bigram, context, parameter, attention, the
+     zoom SVG --- rules its cells with these.
+
+     The website's --grid-rule-color is --anu-gold at 30%, and --anu-gold is an
+     ink tuned for white paper: over the #0d0d0d slide ground it measures
+     1.4:1, which a good panel renders beautifully and a lit room erases
+     outright (1.1:1 once ambient light lifts the black floor). --anu-gold-2 is
+     the light-on-dark gold the theme already reaches for on hero and quote
+     slides; at 60% it puts the same hairline at ~5:1, still unmistakably gold
+     and still far below the white tally marks, so the marks keep outranking
+     the grid they sit in.
+
+     Width is a separate axis from contrast: a 1px rule smeared across three
+     projector pixels loses most of its amplitude whatever colour it is. 2px
+     survives the blur. */
+  --grid-rule-color: rgb(from var(--anu-gold-2) r g b / 60%);
+  --grid-rule-width: 2px;
+
+  /* The heavier edge --- a widget's outer frame rather than its inner rules ---
+     rebased on the same light gold for the same reason. */
+  --color-border: rgb(from var(--anu-gold-2) r g b / 75%);
+
+  /* Highlights that fill a cell rather than outline one. Area survives
+     projection and screen-share compression far better than any line does, so
+     these carry the load once the rules are only structure: a washed-out
+     projector still shows a banded row. Gold-2 again --- a 15% wash of the
+     paper-ink gold is invisible on the wall. */
+  --lm-highlight-soft: rgb(from var(--anu-gold-2) r g b / 14%);
+  --lm-highlight-medium: rgb(from var(--anu-gold-2) r g b / 32%);
+  --lm-highlight-strong: rgb(from var(--anu-gold-2) r g b / 45%);
+  --grid-cell-band: rgb(from var(--anu-gold-2) r g b / 22%);
+
+  /* Whiteboard (press W): a dark board carrying house artwork rather than
+     astromotion's blank light default. The mode only picks astromotion's own
+     defaults, so the pen palette is restated here --- white is the ink the
+     board opens with, then the deck's gold. The last two inks are the ANU
+     secondary and tertiary, which sit outside this project's gold/black/white
+     artwork palette but give a presenter four pens they can tell apart when
+     marking up a grid live. */
+  --astromotion-wb-mode: dark;
+  --astromotion-wb-bg: var(--at-dark-grey);
+  --astromotion-wb-inks:
+    var(--at-white), var(--at-primary), var(--at-secondary), var(--at-tertiary);
+
+  /* First-run hint: the card shown once per tab saying the page is a deck and
+     which keys drive it. Restated in the site's own tokens so it reads as part
+     of the deck rather than as browser chrome --- gold hairline on the soft
+     dark ground the widgets use, and gold-tinted key caps. */
+  --astromotion-hint-bg: rgb(from var(--color-bg-soft) r g b / 94%);
+  --astromotion-hint-color: var(--color-text);
+  --astromotion-hint-border: 1px solid var(--color-border);
+  --astromotion-hint-radius: 6px;
+  --astromotion-hint-kbd-bg: var(--color-brand-soft);
+  --astromotion-hint-kbd-edge: var(--color-divider);
+}
+
+/* Full-bleed layers own their geometry and must not inherit the slide's
+   default gap between flow children. Without this reset they stop 1.5rem
+   short of the bottom edge, exposing the section background underneath. */
+.slide-bg {
+  margin-block-end: 0;
+}
+
+/* The two corner-motif backgrounds below are set as plain rules rather than
+   through --astromotion-wb-bg-image / --at-deck-impact-bg-image: a relative
+   url() inside a custom property resolves against wherever the var() is *used*
+   (astromotion's or the theme's own CSS), not where it is declared, so
+   lightningcss rejects it as ambiguous. Declared here the bundler hashes and
+   base-prefixes them like any other deck asset. Both keep the ground the
+   surface already paints --- black for the board, gold for the impact slide ---
+   so nothing punches a rectangle into it, and both leave the bulk of the canvas
+   empty: the board so there is room to draw, the impact slide so its centred
+   white text is unobstructed. */
+.astromotion-whiteboard {
+  background-image: url("./assets/deco-whiteboard.avif");
+}
+
+/* `_class: impact` --- the same treatment on the gold the theme fills with, the
+   dice sprig in the bottom-right corner clear of the centred text. */
+.reveal .slides section.impact {
+  background-image: url("./assets/bg-impact.avif");
+}
+
+/* A hero slide with no h1: the same full-bleed artwork, bottom-left placement
+   and gradient scrim the title slide gets, carrying a spoken line or two
+   instead of a heading. This is the grammar a talk-style deck wants where
+   `.impact` (dark text on flat brand gold) is too loud --- the artwork does the
+   work, the words on the wall are a caption for it, and the argument is made
+   out loud. Set between body copy and the hero title's 4rem so a line reads
+   from the back of a hall without shouting. */
+.reveal .slides section.hero:not(:has(h1)) p {
+  /* An absolute measure, not a percentage: `.hero` places its content with
+     `place-content: end start`, so the grid track is content-sized and a
+     percentage would resolve against the paragraph's own max-content width
+     rather than the slide's --- every line then wraps at roughly half the
+     canvas whatever the number says. 52rem is about three-quarters of the
+     1280px canvas once the slide's own padding is off. */
+  max-inline-size: 52rem;
+  color: var(--anu-white);
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Emphasis takes the gold of the hero title's rule. Note --anu-gold itself is
+   a dark ink tuned for white paper; over artwork the light variant is the one
+   that reads. */
+.reveal .slides section.hero:not(:has(h1)) strong {
+  color: var(--anu-gold-2);
+  font-weight: 400;
+}
+
+/* The same short gold rule the hero h1 draws under itself, so a titleless hero
+   still reads as one and the line has a full stop. */
+.reveal .slides section.hero:not(:has(h1)) p:last-of-type::after {
+  content: "";
+  display: block;
+  inline-size: 4rem;
+  block-size: 4px;
+  margin-block-start: 1.5rem;
+  border-radius: calc(var(--at-border-radius) / 3);
+  background: var(--at-primary);
+}
+
+/* Matching the title hero's entrance, and scoped to `.present` for the same
+   reason it is there: reveal mounts every slide on load, so an unscoped
+   animation would play out of sight and be over before the slide is reached. */
+.reveal .slides section.hero.present:not(:has(h1)) p {
+  animation: hero-fade-up 0.6s ease both;
+}
+
+.reveal .slides section.hero.present:not(:has(h1)) p + p {
+  animation-delay: 0.2s;
+}
+
+/* Title-slide subtitle: "LLMs Unplugged" as the hero h1 and the session's own
+   name under the gold rule the h1 draws. The shared theme's `h1 + h2` sets
+   that second line in light grey at heading weight, which over artwork reads
+   as a second title arguing with the first; this is the treatment a titleless
+   hero gives a spoken line, a step down in size so the branding stays the
+   loudest thing on the slide. */
+.reveal .slides section.hero h1 + h2 {
+  margin-block-start: 1.25rem;
+  color: var(--anu-white);
+  font-size: 2.2rem;
+  font-weight: 300;
+  opacity: 0.92;
+}
+
+/* Following the h1 and its rule into the frame, in that order. */
+.reveal .slides section.hero.present h1 + h2 {
+  animation: hero-fade-up 0.6s ease 0.4s both;
+}
+
+/* Quote-slide emphasis built with Reveal fragments. A plain `.fragment` starts
+   invisible and fades in, which would make the sentence arrive in pieces --- we
+   want the whole quote readable from the first beat, with clauses *lighting up*
+   on each click. So opt out of the hiding (the same trick Reveal's own
+   `highlight-*` fragments use) and put the change entirely in the `.visible`
+   state.
+
+   Lighting a clause *up* needs headroom above the surrounding text, and the
+   theme already sets quote text to full white --- there is nowhere brighter to
+   go. So a slide carrying a build starts its quote dimmed, and each click
+   restores brightness to one clause. At 2.75rem on black, muted white is still
+   comfortably readable for the presenter's first pass.
+
+   The two clauses get deliberately unequal treatment, because the point of the
+   build is that the two failures aren't equal: not understanding a technology
+   is ordinary, while having decided in advance that you get no say in it is the
+   expensive one. The minor clause comes back to plain white; the major one goes
+   bright gold over a translucent gold tint. Note --anu-gold itself is a dark
+   ink tuned for white paper --- on a black slide it reads *quieter* than the
+   body text it is meant to outshout, so the light variant is the one to reach
+   for here.
+
+   The tint is deliberately just a background colour: no font weight, stroke,
+   border, padding, or other box-model property changes between states. That
+   keeps the glyphs, line boxes, and wrapping identical while still giving the
+   major clause substantially more visual weight. `box-decoration-break` makes
+   the tint behave as separate strips if the clause wraps. */
+.reveal .slides section.quote:has(.quote-emph) blockquote p {
+  color: var(--color-text-muted);
+}
+
+.reveal .slides section.quote .fragment.quote-emph,
+.reveal .slides section.quote .fragment.quote-emph-minor {
+  opacity: 1;
+  visibility: inherit;
+  transition:
+    color 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.reveal .slides section.quote .fragment.quote-emph {
+  background-color: transparent;
+  box-decoration-break: clone;
+}
+
+.reveal .slides section.quote .fragment.quote-emph-minor.visible {
+  color: var(--anu-white);
+}
+
+.reveal .slides section.quote .fragment.quote-emph.visible {
+  color: var(--anu-gold-2);
+  background-color: color-mix(in srgb, var(--anu-gold-2) 20%, transparent);
+}
+
+/* The quote itself sits centred on the canvas. The shared theme only centres
+   `.quote` on the inline axis, which left the block hugging the top of the
+   slide --- fine over a flat background, unbalanced over full-bleed artwork
+   with its own composition. */
+.reveal .slides section.quote {
+  align-content: center;
+}
+
+/* When a quote slide carries full-bleed artwork, the theme's 80% measure runs
+   the quote (and, worse, the right-aligned attribution) out over whatever the
+   image is doing at that edge. Pull the right edge in while pinning the left
+   one where the 80% measure had it, so the quote keeps its position on the
+   slide and only stops short of the artwork. */
+.reveal .slides section.quote:has(.slide-bg) blockquote {
+  inline-size: 66%;
+  margin-inline: 10% auto;
+}
+
+/* Attribution line. MDX leaves a `<cite>` on its own line as a bare child of
+   the blockquote (no wrapping `<p>`), so it needs making a block itself before
+   it can be pushed to the end of the measure. Set well below the quote's
+   2.75rem so the name reads as a credit rather than as part of the quotation,
+   and hang the em dash off `::before` so the markup stays a plain
+   `<cite>Name, Year</cite>`. */
+.reveal .slides section.quote blockquote cite {
+  display: block;
+  margin-block-start: 1.5rem;
+  font-size: 1.3rem;
+  text-align: end;
+}
+
+.reveal .slides section.quote blockquote cite::before {
+  content: "— ";
+}
+
+/* The three-book reveal (demystifying-large-language-models) is the deck's one
+   slide of pure quotation, and the only place the corpus colours in
+   widgets.css are used. Deck body copy is sized for lists and short lines;
+   three quotations that a hall has to read --- and recognise --- want to be
+   nearer the size of a quote slide, so lift them above the 2.25rem body
+   measure. The attribution line rides along at its own 0.8em. */
+.reveal .slides section :is(.corpus-a, .corpus-b, .corpus-c) {
+  font-size: 2.6rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* socy-logo: zero-padding slide for the animated ANU Society of
+   Cybernetics logo (the shared theme has &.anu-logo with the same
+   treatment, but the llms-unplugged decks use the socy-logo class). */
+.reveal .slides section.socy-logo {
+  padding: 0;
+}
+
+/* The paper ground. Everything that depicts a physical cutout — the cutouts
+   themselves, the running text they were cut from, the page a participant
+   writes on — is rendered on paper, in both deck themes. The slides are dark,
+   but a cutout is a picture of a piece of paper, so it reads correctly as a
+   light object sitting on a dark slide; the alternative (recolouring the
+   palette per theme, or outlining every free-standing word so it survives the
+   dark ground) makes the depiction less like the thing it depicts, not more.
+   Anything hosting a .cutout-next-word must carry .paper-ground so the palette
+   is measured against the surface it was chosen for. */
+.reveal {
+  /* White, not an off-white: the palette's 3.5:1 guarantee is measured against
+     white, and a cream ground quietly spends ~0.3 of it (grey and green, the
+     two entries sitting closest to the floor, drop to ~3.2). It is also what
+     the cutouts are actually printed on. */
+  --paper-ground: #fff;
+  --paper-edge: rgb(0 0 0 / 22%);
+
+  /* Ink on paper: the invert is what a dark palette fill carries as text, the
+     muted one is for chrome on a paper panel (labels, the hunt caret) that
+     would otherwise inherit the slide's white. */
+  --paper-ink: #1a1a1a;
+  --paper-ink-invert: #fff;
+  --paper-ink-muted: rgb(0 0 0 / 55%);
+}
+
+.reveal .paper-ground {
+  background: var(--paper-ground);
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+/* Token colour palette for cutouts. Mirrors the eight-colour palette in
+   cli/cutout-common.typ, in the same index order, so the same word lands on
+   the same colour whether it appears on a slide or on a printed cutout; the
+   hash in src/lib/tokenColors.ts matches the typst one. Keep all three in
+   sync if any is regenerated.
+
+   Each entry is pinned to an English colour word (the name in the comment) and
+   clears 3.5:1 against white, so it works both as a fill under white text and
+   as coloured text on the paper-coloured cutout ground. Nothing here needs a
+   light/dark branch: every entry is dark. */
+.reveal .tc-0 {
+  --token-bg: oklch(0% 0 0deg); /* black */
+}
+
+.reveal .tc-1 {
+  --token-bg: oklch(62.9% 0.008 145deg); /* grey */
+}
+
+.reveal .tc-2 {
+  --token-bg: oklch(57.9% 0.238 29deg); /* red */
+}
+
+.reveal .tc-3 {
+  --token-bg: oklch(38.6% 0.089 62deg); /* brown */
+}
+
+.reveal .tc-4 {
+  --token-bg: oklch(61% 0.205 142deg); /* green */
+}
+
+.reveal .tc-5 {
+  --token-bg: oklch(47.2% 0.241 263deg); /* blue */
+}
+
+.reveal .tc-6 {
+  --token-bg: oklch(45.2% 0.195 316deg); /* purple */
+}
+
+.reveal .tc-7 {
+  --token-bg: oklch(53.4% 0.221 353deg); /* magenta */
+}
+
+.reveal .cutout-previous-word,
+.reveal .cutout-next-word,
+.reveal .cutout-tool-trigger {
+  font-family: var(--font-libertinus-serif), serif;
+  font-size: 90%;
+}
+
+.reveal .cutout-previous-word,
+.reveal .cutout-tool-trigger {
+  font-weight: 700;
+}
+
+.reveal .cutout-next-word {
+  /* Bold, matching the weight of the pill beside it: as the only mark carrying
+     no fill behind it, a regular-weight serif reads as an afterthought rather
+     than as the answer. Same reasoning as the typst's coloured-word(). */
+  font-weight: 700;
+
+  /* Match the printed cutout exactly: the free-standing next word is the raw
+     palette colour, set flat, with no outline propping it up. That works
+     because it is always on paper — either inside a cutout, on a panel
+     carrying .paper-ground, or (inline in prose, as in the sycophancy and
+     agentic-AI partials) on the scrap of paper it gives itself below. Every
+     palette entry clears 3.5:1 against that ground. */
+  /* The fallback matters: a next-word without a tc-N class (the zero-width
+     spacer holding the empty hunt page's line height) would otherwise inherit
+     the slide's white and be invisible ink on white paper. */
+  color: var(--token-bg, var(--paper-ink));
+  display: inline-block;
+  background: var(--paper-ground);
+  border: 1px solid var(--paper-edge);
+  border-radius: 4px;
+  padding: 0 0.25em;
+  margin: 0 0.1em;
+}
+
+/* Already on paper. Drop the scrap so the word reads as ink on that sheet
+   rather than a second piece of paper laid on top of it. */
+.reveal :is(.cutout-paper, .paper-ground) .cutout-next-word {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.reveal .cutout-previous-word {
+  display: inline-block;
+  background: var(--token-bg);
+  color: var(--paper-ink-invert);
+
+  /* Vertical padding is intentionally smaller than horizontal — the inherited
+     line-height: 1.2 already adds ~0.1em of leading above and below the text
+     glyphs, so a smaller padding value yields visually equal whitespace on all
+     four sides. Keeping line-height untouched preserves baseline alignment
+     with the adjacent .cutout-next-word span. */
+  padding: 0.3em 0.4em;
+  margin: 0 0.05em;
+  border-radius: 4px;
+}
+
+/* Tool-trigger word (VOTE, ACTION) — matches the printed cutouts'
+   `tool-trigger-word` in cli/tokenized-cutouts.typ: black ground, gold
+   border, gold bold uppercase text. Sized to slot in alongside the regular
+   previous-word pill at the same padding so a Cutout's prev/next remains
+   visually consistent. */
+.reveal .cutout-tool-trigger {
+  display: inline-block;
+  background: black;
+  color: var(--anu-gold);
+  border: 1px solid var(--anu-gold);
+  text-transform: uppercase;
+  padding: 0.3em 0.4em;
+  margin: 0 0.05em;
+  border-radius: 4px;
+}
+
+/* Wrap a series of Cutouts in <div class="cutout-row"> when they need to sit
+   side-by-side as direct children of a slide section (which uses CSS grid for
+   layout, so block-level children stack into rows). */
+.reveal .cutout-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+}
+
+/* A row of five or more cutouts wraps at slide width and doubles its height;
+   set a touch smaller it stays on one line. */
+.reveal .cutout-row:has(> :nth-child(5)) {
+  font-size: 0.875em;
+}
+
+/* Paper-cutout container — visual analogue of one printed cutout, with the
+   previous-word pill(s) inline with a free-standing next word (matching the
+   horizontal layout of the printed token cells in cli/tokenized-cutouts.typ).
+   Inline-flex so multiple Cutouts flow side-by-side within an inline-friendly
+   parent. */
+.reveal .cutout-paper {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.3em;
+  background: var(--paper-ground);
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+  padding: 0.35em;
+  margin: 0.15em 0.2em;
+  vertical-align: middle;
+  line-height: 1.2;
+
+  /* Section grids and split-content flex columns both default to stretching
+     their children — pin to start so a bare Cutout sizes to its content. */
+  place-self: start;
+}
+
+.reveal .cutout-paper-prev {
+  display: inline-flex;
+  gap: 0.15em;
+  align-items: baseline;
+}
+
+.reveal .slides .fullscreen-button,
+.reveal .slides .controls-strip {
+  display: none;
+}
+
+/* The participant-voice line opening scaling-up's shared-numbers slide:
+   something people in the room have actually experienced with a real model,
+   which the figure below then explains. Set as a quoted aside so it reads as
+   reported speech rather than as the slide's own claim.
+
+   Keep this modest. The slide carrying the `.voice` line sits above a
+   full-width grid widget and runs close to the bottom of the 720px canvas, so
+   space spent here comes straight out of the widget's --- at 2.75rem (tuned
+   before theme v0.11.6 widened the default paragraph gap) it clipped the
+   slide's last line. */
+.reveal .voice {
+  color: var(--color-text-secondary);
+  font-style: italic;
+  margin-block-end: 1rem;
+}
+
+/* The quote is a markdown paragraph inside the Voice block; the block owns
+   the spacing. */
+.reveal .voice p {
+  margin-block: 0;
+}
+
+/* A slide section is a grid, so a blockquote's own top margin stacks on the
+   preceding paragraph's bottom margin instead of collapsing with it. The
+   paragraph rhythm already separates them, and the accent dash marks the
+   quote. */
+.reveal .slides section blockquote {
+  margin-block-start: 0;
+}
+
+/* A one-line raw `<p class="fragment">…</p>` in MDX is inline JSX inside a
+   markdown paragraph, so the page carries `<p><p class="fragment">…</p></p>`
+   and the browser splits it into an empty paragraph either side of the real
+   one. Their margins cost a slide ~15px each. The definitions, wrap-up and
+   three-book reveal lines still use that form (the Voice component shows the block
+   form that avoids it); until they move, hide the debris. */
+.reveal .slides section p:empty {
+  display: none;
+}
+
+/* The post-training slide: one instruction, and what a model makes of it
+   before and after post-training. The two replies are the whole figure, so
+   they're set to be read from the back of the room. Note MDX wraps every span
+   in a single `<p>`, so the stacking lives on the spans themselves, not on a
+   flex parent. */
+.reveal .qa-compare .qa-prompt {
+  display: block;
+  margin-block-end: 0.6em;
+  font-size: 0.85em;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.reveal .qa-compare .qa-label {
+  display: block;
+  margin-block-start: 0.5em;
+  font-size: 0.7em;
+  font-weight: 700;
+  color: var(--anu-gold-2);
+}
+
+.reveal .qa-compare .qa-a {
+  display: block;
+  padding: 0.3em 0.7em;
+  border-radius: 0.25em;
+  background: var(--lm-highlight-soft);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+
+/* The headingless slides in the scaling-up section use the theme's `.centered`
+   to sit their figure in the middle of the canvas. But `.centered` is
+   `place-content: center`, and centring a grid's *inline* axis packs the
+   columns to content width: that collapses a `width: 100%` SVG onto its 300px
+   intrinsic default (and the scale bars onto their labels), and it pulls text
+   off the left margin every other slide in the deck shares. Only the block
+   axis is wanted here, so hand the inline axis back its full-width track. */
+.reveal .slides section.centered:has(svg.grid-zoom),
+.reveal .slides section.centered:has(.model-scale-bars),
+.reveal .slides section.centered:has(.qa-compare) {
+  justify-content: normal;
+}
+
+/* On a split-background slide the section's only child is `.split-layout`,
+   which is `inset: 0` and so fills the canvas — the section's own
+   `place-content: center` has nothing left to centre. Hand the intent down to
+   the text column so `.centered` still means what it says beside a
+   full-height image. */
+.reveal .slides section.centered .split-content {
+  justify-content: center;
+}
+
+/* lm-widget overrides: the widget components (TrainingWidget,
+   GenerationWidget, EmbeddingWidget, etc.) are dual-context — they ship in
+   lesson MDX on the website and could be embedded in deck slides. The
+   website widget styles are tuned for reading at 20px root; these
+   overrides knock them down for the 16px-root deck canvas. */
+
+.reveal .slides section:has(.lm-widget) {
+  font-size: 14px;
+}
+
+.reveal .slides section .lm-widget {
+  padding: 0.75rem;
+  font-size: 14px;
+}
+
+.reveal .slides section .lm-widget .widget-view {
+  gap: 0.5rem;
+}
+
+.reveal .slides section .lm-widget .input-row {
+  gap: 0.5rem;
+}
+
+.reveal .slides section .lm-widget .section-header {
+  font-size: 0.65em;
+}
+
+.reveal .slides section .lm-widget .text-input {
+  font-size: 1em;
+  padding: 0.25rem 0.4rem;
+}
+
+.reveal .slides section .lm-widget .token,
+.reveal .slides section .lm-widget button,
+.reveal .slides section .lm-widget .speed-control,
+.reveal .slides section .lm-widget .dice-value {
+  font-size: 1em;
+}

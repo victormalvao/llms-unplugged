@@ -1,0 +1,1557 @@
+{
+  "slug": "same-algorithm",
+  "audio": "assets/voice.wav",
+  "duration": 132.448,
+  "lines": [
+    {
+      "i": 0,
+      "speaker": "USHINI",
+      "tc": true,
+      "caption": "Four classrooms. One has a grid and a die. One has sheets and a cup of counters. One has a pile of paper slips. One has a booklet. They're all running the same model.",
+      "start": 0.25,
+      "end": 14.82,
+      "words": [
+        {
+          "w": "Four",
+          "start": 0.4,
+          "end": 0.8
+        },
+        {
+          "w": "classrooms.",
+          "start": 0.8,
+          "end": 1.34
+        },
+        {
+          "w": "One",
+          "start": 2.22,
+          "end": 2.74
+        },
+        {
+          "w": "has",
+          "start": 2.74,
+          "end": 3.02
+        },
+        {
+          "w": "a",
+          "start": 3.02,
+          "end": 3.16
+        },
+        {
+          "w": "grid",
+          "start": 3.16,
+          "end": 3.4
+        },
+        {
+          "w": "and",
+          "start": 3.4,
+          "end": 3.64
+        },
+        {
+          "w": "a",
+          "start": 3.64,
+          "end": 3.76
+        },
+        {
+          "w": "die.",
+          "start": 3.76,
+          "end": 3.96
+        },
+        {
+          "w": "One",
+          "start": 4.76,
+          "end": 5.28
+        },
+        {
+          "w": "has",
+          "start": 5.28,
+          "end": 5.56
+        },
+        {
+          "w": "sheets",
+          "start": 5.56,
+          "end": 5.86
+        },
+        {
+          "w": "and",
+          "start": 5.86,
+          "end": 6.12
+        },
+        {
+          "w": "a",
+          "start": 6.12,
+          "end": 6.22
+        },
+        {
+          "w": "cup",
+          "start": 6.22,
+          "end": 6.42
+        },
+        {
+          "w": "of",
+          "start": 6.42,
+          "end": 6.56
+        },
+        {
+          "w": "counters.",
+          "start": 6.56,
+          "end": 6.9
+        },
+        {
+          "w": "One",
+          "start": 7.8,
+          "end": 8.32
+        },
+        {
+          "w": "has",
+          "start": 8.32,
+          "end": 8.6
+        },
+        {
+          "w": "a",
+          "start": 8.6,
+          "end": 8.72
+        },
+        {
+          "w": "pile",
+          "start": 8.72,
+          "end": 8.96
+        },
+        {
+          "w": "of",
+          "start": 8.96,
+          "end": 9.16
+        },
+        {
+          "w": "paper",
+          "start": 9.16,
+          "end": 9.44
+        },
+        {
+          "w": "slips.",
+          "start": 9.44,
+          "end": 9.74
+        },
+        {
+          "w": "One",
+          "start": 10.68,
+          "end": 11.2
+        },
+        {
+          "w": "has",
+          "start": 11.2,
+          "end": 11.44
+        },
+        {
+          "w": "a",
+          "start": 11.44,
+          "end": 11.58
+        },
+        {
+          "w": "booklet.",
+          "start": 11.58,
+          "end": 11.82
+        },
+        {
+          "w": "They're",
+          "start": 12.43,
+          "end": 12.68
+        },
+        {
+          "w": "all",
+          "start": 13.28,
+          "end": 13.54
+        },
+        {
+          "w": "running",
+          "start": 13.54,
+          "end": 13.86
+        },
+        {
+          "w": "the",
+          "start": 13.86,
+          "end": 14.04
+        },
+        {
+          "w": "same",
+          "start": 14.04,
+          "end": 14.3
+        },
+        {
+          "w": "model.",
+          "start": 14.3,
+          "end": 14.62
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "Take one row from a picture book called The magpie: the row for \"the\". On a grid, it's tallies. On a ledger, it's marks in coloured boxes.",
+      "start": 16.01,
+      "end": 26.36,
+      "words": [
+        {
+          "w": "Take",
+          "start": 16.16,
+          "end": 16.68
+        },
+        {
+          "w": "one",
+          "start": 16.68,
+          "end": 16.86
+        },
+        {
+          "w": "row",
+          "start": 16.86,
+          "end": 17.12
+        },
+        {
+          "w": "from",
+          "start": 17.12,
+          "end": 17.36
+        },
+        {
+          "w": "a",
+          "start": 17.36,
+          "end": 17.48
+        },
+        {
+          "w": "picture",
+          "start": 17.48,
+          "end": 17.74
+        },
+        {
+          "w": "book",
+          "start": 17.74,
+          "end": 17.88
+        },
+        {
+          "w": "called",
+          "start": 17.88,
+          "end": 18.22
+        },
+        {
+          "w": "The",
+          "start": 18.22,
+          "end": 18.34
+        },
+        {
+          "w": "magpie:",
+          "start": 18.34,
+          "end": 18.7
+        },
+        {
+          "w": "the",
+          "start": 18.88,
+          "end": 19.3
+        },
+        {
+          "w": "row",
+          "start": 19.3,
+          "end": 19.52
+        },
+        {
+          "w": "for",
+          "start": 19.52,
+          "end": 19.78
+        },
+        {
+          "w": "\"the\".",
+          "start": 20.04,
+          "end": 20.43
+        },
+        {
+          "w": "On",
+          "start": 20.56,
+          "end": 21.08
+        },
+        {
+          "w": "a",
+          "start": 21.08,
+          "end": 21.18
+        },
+        {
+          "w": "grid,",
+          "start": 21.18,
+          "end": 21.44
+        },
+        {
+          "w": "it's",
+          "start": 21.6,
+          "end": 22.1
+        },
+        {
+          "w": "tallies.",
+          "start": 22.1,
+          "end": 22.52
+        },
+        {
+          "w": "On",
+          "start": 23.54,
+          "end": 24.06
+        },
+        {
+          "w": "a",
+          "start": 24.06,
+          "end": 24.16
+        },
+        {
+          "w": "ledger,",
+          "start": 24.16,
+          "end": 24.48
+        },
+        {
+          "w": "it's",
+          "start": 24.6,
+          "end": 25.06
+        },
+        {
+          "w": "marks",
+          "start": 25.06,
+          "end": 25.36
+        },
+        {
+          "w": "in",
+          "start": 25.36,
+          "end": 25.56
+        },
+        {
+          "w": "coloured",
+          "start": 25.6,
+          "end": 25.86
+        },
+        {
+          "w": "boxes.",
+          "start": 25.84,
+          "end": 26.16
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "In a cup, it's counters. In a pile of cutouts, it's slips of paper. Or it's just four numbers.",
+      "start": 28.11,
+      "end": 37.48,
+      "words": [
+        {
+          "w": "In",
+          "start": 28.26,
+          "end": 28.5
+        },
+        {
+          "w": "a",
+          "start": 28.5,
+          "end": 28.66
+        },
+        {
+          "w": "cup,",
+          "start": 28.66,
+          "end": 29.04
+        },
+        {
+          "w": "it's",
+          "start": 29.08,
+          "end": 29.3
+        },
+        {
+          "w": "counters.",
+          "start": 29.3,
+          "end": 29.66
+        },
+        {
+          "w": "In",
+          "start": 31.26,
+          "end": 31.86
+        },
+        {
+          "w": "a",
+          "start": 31.86,
+          "end": 31.98
+        },
+        {
+          "w": "pile",
+          "start": 31.98,
+          "end": 32.26
+        },
+        {
+          "w": "of",
+          "start": 32.26,
+          "end": 32.44
+        },
+        {
+          "w": "cutouts,",
+          "start": 32.44,
+          "end": 32.88
+        },
+        {
+          "w": "it's",
+          "start": 33.1,
+          "end": 33.4
+        },
+        {
+          "w": "slips",
+          "start": 33.4,
+          "end": 33.6
+        },
+        {
+          "w": "of",
+          "start": 33.6,
+          "end": 33.8
+        },
+        {
+          "w": "paper.",
+          "start": 33.8,
+          "end": 34.06
+        },
+        {
+          "w": "Or",
+          "start": 35.62,
+          "end": 36.22
+        },
+        {
+          "w": "it's",
+          "start": 36.22,
+          "end": 36.42
+        },
+        {
+          "w": "just",
+          "start": 36.42,
+          "end": 36.64
+        },
+        {
+          "w": "four",
+          "start": 36.64,
+          "end": 36.92
+        },
+        {
+          "w": "numbers.",
+          "start": 36.92,
+          "end": 37.28
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "And the numbers are chances. \"Magpie\" has six of the eighteen, exactly a third. \"Dog\" has four, about a fifth.",
+      "start": 38.97,
+      "end": 47.62,
+      "words": [
+        {
+          "w": "And",
+          "start": 39.12,
+          "end": 39.42
+        },
+        {
+          "w": "the",
+          "start": 39.42,
+          "end": 39.52
+        },
+        {
+          "w": "numbers",
+          "start": 39.52,
+          "end": 39.86
+        },
+        {
+          "w": "are",
+          "start": 39.86,
+          "end": 40.06
+        },
+        {
+          "w": "chances.",
+          "start": 40.06,
+          "end": 40.42
+        },
+        {
+          "w": "\"Magpie\"",
+          "start": 40.92,
+          "end": 41.52
+        },
+        {
+          "w": "has",
+          "start": 41.52,
+          "end": 41.9
+        },
+        {
+          "w": "six",
+          "start": 41.9,
+          "end": 42.22
+        },
+        {
+          "w": "of",
+          "start": 42.22,
+          "end": 42.34
+        },
+        {
+          "w": "the",
+          "start": 42.34,
+          "end": 42.42
+        },
+        {
+          "w": "eighteen,",
+          "start": 42.42,
+          "end": 42.72
+        },
+        {
+          "w": "exactly",
+          "start": 43.0,
+          "end": 43.66
+        },
+        {
+          "w": "a",
+          "start": 43.66,
+          "end": 43.9
+        },
+        {
+          "w": "third.",
+          "start": 43.9,
+          "end": 44.1
+        },
+        {
+          "w": "\"Dog\"",
+          "start": 45.22,
+          "end": 45.82
+        },
+        {
+          "w": "has",
+          "start": 45.82,
+          "end": 46.06
+        },
+        {
+          "w": "four,",
+          "start": 46.06,
+          "end": 46.44
+        },
+        {
+          "w": "about",
+          "start": 46.62,
+          "end": 47.06
+        },
+        {
+          "w": "a",
+          "start": 47.06,
+          "end": 47.22
+        },
+        {
+          "w": "fifth.",
+          "start": 47.22,
+          "end": 47.42
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "Watch one sentence use all three kits. Start after a full stop, with a cup: fifteen counters. Draw red: \"it\".",
+      "start": 48.37,
+      "end": 58.72,
+      "words": [
+        {
+          "w": "Watch",
+          "start": 48.52,
+          "end": 49.12
+        },
+        {
+          "w": "one",
+          "start": 49.12,
+          "end": 49.32
+        },
+        {
+          "w": "sentence",
+          "start": 49.32,
+          "end": 49.78
+        },
+        {
+          "w": "use",
+          "start": 49.78,
+          "end": 50.1
+        },
+        {
+          "w": "all",
+          "start": 50.1,
+          "end": 50.38
+        },
+        {
+          "w": "three",
+          "start": 50.38,
+          "end": 50.68
+        },
+        {
+          "w": "kits.",
+          "start": 50.68,
+          "end": 50.98
+        },
+        {
+          "w": "Start",
+          "start": 51.94,
+          "end": 52.54
+        },
+        {
+          "w": "after",
+          "start": 52.54,
+          "end": 52.88
+        },
+        {
+          "w": "a",
+          "start": 52.88,
+          "end": 53.02
+        },
+        {
+          "w": "full",
+          "start": 53.02,
+          "end": 53.18
+        },
+        {
+          "w": "stop,",
+          "start": 53.18,
+          "end": 53.5
+        },
+        {
+          "w": "with",
+          "start": 53.68,
+          "end": 53.94
+        },
+        {
+          "w": "a",
+          "start": 53.94,
+          "end": 54.04
+        },
+        {
+          "w": "cup:",
+          "start": 54.04,
+          "end": 54.4
+        },
+        {
+          "w": "fifteen",
+          "start": 54.48,
+          "end": 54.94
+        },
+        {
+          "w": "counters.",
+          "start": 54.94,
+          "end": 55.44
+        },
+        {
+          "w": "Draw",
+          "start": 57.28,
+          "end": 57.76
+        },
+        {
+          "w": "red:",
+          "start": 57.76,
+          "end": 58.1
+        },
+        {
+          "w": "\"it\".",
+          "start": 58.3,
+          "end": 58.52
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "The row for \"it\" has seven marks, so give them the faces of a ten-sided die, rounding as we go. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
+      "start": 59.97,
+      "end": 73.14,
+      "words": [
+        {
+          "w": "The",
+          "start": 60.12,
+          "end": 60.42
+        },
+        {
+          "w": "row",
+          "start": 60.42,
+          "end": 60.54
+        },
+        {
+          "w": "for",
+          "start": 60.54,
+          "end": 60.74
+        },
+        {
+          "w": "\"it\"",
+          "start": 60.74,
+          "end": 60.98
+        },
+        {
+          "w": "has",
+          "start": 60.98,
+          "end": 61.14
+        },
+        {
+          "w": "seven",
+          "start": 61.14,
+          "end": 61.5
+        },
+        {
+          "w": "marks,",
+          "start": 61.5,
+          "end": 61.84
+        },
+        {
+          "w": "so",
+          "start": 62.0,
+          "end": 62.48
+        },
+        {
+          "w": "give",
+          "start": 62.48,
+          "end": 62.66
+        },
+        {
+          "w": "them",
+          "start": 62.66,
+          "end": 62.82
+        },
+        {
+          "w": "the",
+          "start": 62.82,
+          "end": 62.94
+        },
+        {
+          "w": "faces",
+          "start": 62.94,
+          "end": 63.26
+        },
+        {
+          "w": "of",
+          "start": 63.26,
+          "end": 63.48
+        },
+        {
+          "w": "a",
+          "start": 63.48,
+          "end": 63.56
+        },
+        {
+          "w": "ten-sided",
+          "start": 63.79,
+          "end": 63.94
+        },
+        {
+          "w": "die,",
+          "start": 64.1,
+          "end": 64.32
+        },
+        {
+          "w": "rounding",
+          "start": 64.48,
+          "end": 65.06
+        },
+        {
+          "w": "as",
+          "start": 65.06,
+          "end": 65.28
+        },
+        {
+          "w": "we",
+          "start": 65.28,
+          "end": 65.36
+        },
+        {
+          "w": "go.",
+          "start": 65.36,
+          "end": 65.56
+        },
+        {
+          "w": "Roll",
+          "start": 66.8,
+          "end": 67.28
+        },
+        {
+          "w": "a",
+          "start": 67.28,
+          "end": 67.36
+        },
+        {
+          "w": "one:",
+          "start": 67.36,
+          "end": 67.52
+        },
+        {
+          "w": "\"sits\".",
+          "start": 67.76,
+          "end": 68.22
+        },
+        {
+          "w": "Then",
+          "start": 69.96,
+          "end": 70.44
+        },
+        {
+          "w": "\"on\",",
+          "start": 70.44,
+          "end": 70.68
+        },
+        {
+          "w": "and",
+          "start": 70.84,
+          "end": 71.34
+        },
+        {
+          "w": "\"the\":",
+          "start": 71.34,
+          "end": 71.44
+        },
+        {
+          "w": "only",
+          "start": 71.58,
+          "end": 72.1
+        },
+        {
+          "w": "one",
+          "start": 72.1,
+          "end": 72.38
+        },
+        {
+          "w": "way",
+          "start": 72.38,
+          "end": 72.62
+        },
+        {
+          "w": "to",
+          "start": 72.62,
+          "end": 72.76
+        },
+        {
+          "w": "go.",
+          "start": 72.76,
+          "end": 72.94
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "The row for \"the\", as eighteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: three have a full stop, one says \"and\". Shuffle and draw: full stop.",
+      "start": 73.99,
+      "end": 92.14,
+      "words": [
+        {
+          "w": "The",
+          "start": 74.14,
+          "end": 74.44
+        },
+        {
+          "w": "row",
+          "start": 74.44,
+          "end": 74.66
+        },
+        {
+          "w": "for",
+          "start": 74.66,
+          "end": 74.94
+        },
+        {
+          "w": "\"the\",",
+          "start": 74.94,
+          "end": 75.18
+        },
+        {
+          "w": "as",
+          "start": 75.34,
+          "end": 75.68
+        },
+        {
+          "w": "eighteen",
+          "start": 75.68,
+          "end": 76.08
+        },
+        {
+          "w": "slips.",
+          "start": 76.08,
+          "end": 76.38
+        },
+        {
+          "w": "Shuffle,",
+          "start": 78.44,
+          "end": 78.92
+        },
+        {
+          "w": "pull",
+          "start": 79.08,
+          "end": 79.36
+        },
+        {
+          "w": "one",
+          "start": 79.36,
+          "end": 79.6
+        },
+        {
+          "w": "out:",
+          "start": 79.6,
+          "end": 79.92
+        },
+        {
+          "w": "\"dog\".",
+          "start": 80.1,
+          "end": 80.46
+        },
+        {
+          "w": "Put",
+          "start": 82.14,
+          "end": 82.62
+        },
+        {
+          "w": "it",
+          "start": 82.62,
+          "end": 82.76
+        },
+        {
+          "w": "back.",
+          "start": 82.76,
+          "end": 82.94
+        },
+        {
+          "w": "Now",
+          "start": 83.78,
+          "end": 84.26
+        },
+        {
+          "w": "the",
+          "start": 84.26,
+          "end": 84.4
+        },
+        {
+          "w": "four",
+          "start": 84.4,
+          "end": 84.62
+        },
+        {
+          "w": "\"dog\"",
+          "start": 84.62,
+          "end": 84.9
+        },
+        {
+          "w": "slips:",
+          "start": 84.9,
+          "end": 85.3
+        },
+        {
+          "w": "three",
+          "start": 85.3,
+          "end": 85.82
+        },
+        {
+          "w": "have",
+          "start": 85.82,
+          "end": 86.34
+        },
+        {
+          "w": "a",
+          "start": 86.34,
+          "end": 86.48
+        },
+        {
+          "w": "full",
+          "start": 86.48,
+          "end": 86.7
+        },
+        {
+          "w": "stop,",
+          "start": 86.7,
+          "end": 87.02
+        },
+        {
+          "w": "one",
+          "start": 87.2,
+          "end": 87.52
+        },
+        {
+          "w": "says",
+          "start": 87.52,
+          "end": 87.84
+        },
+        {
+          "w": "\"and\".",
+          "start": 88.02,
+          "end": 88.24
+        },
+        {
+          "w": "Shuffle",
+          "start": 90.0,
+          "end": 90.52
+        },
+        {
+          "w": "and",
+          "start": 90.52,
+          "end": 90.72
+        },
+        {
+          "w": "draw:",
+          "start": 90.72,
+          "end": 90.98
+        },
+        {
+          "w": "full",
+          "start": 91.24,
+          "end": 91.66
+        },
+        {
+          "w": "stop.",
+          "start": 91.66,
+          "end": 91.94
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "speaker": "BEN",
+      "tc": false,
+      "caption": "Cup, die or slips, we use the same counts to choose the next word. Ten die faces sometimes need rounding; counters and reusable slips can match the counts exactly.",
+      "start": 93.67,
+      "end": 103.5,
+      "words": [
+        {
+          "w": "Cup,",
+          "start": 93.82,
+          "end": 94.12
+        },
+        {
+          "w": "die",
+          "start": 94.12,
+          "end": 94.38
+        },
+        {
+          "w": "or",
+          "start": 94.38,
+          "end": 94.62
+        },
+        {
+          "w": "slips,",
+          "start": 94.62,
+          "end": 94.94
+        },
+        {
+          "w": "we",
+          "start": 95.14,
+          "end": 95.58
+        },
+        {
+          "w": "use",
+          "start": 95.58,
+          "end": 95.76
+        },
+        {
+          "w": "the",
+          "start": 95.76,
+          "end": 95.92
+        },
+        {
+          "w": "same",
+          "start": 95.92,
+          "end": 96.14
+        },
+        {
+          "w": "counts",
+          "start": 96.14,
+          "end": 96.42
+        },
+        {
+          "w": "to",
+          "start": 96.42,
+          "end": 96.6
+        },
+        {
+          "w": "choose",
+          "start": 96.6,
+          "end": 96.86
+        },
+        {
+          "w": "the",
+          "start": 96.86,
+          "end": 97.02
+        },
+        {
+          "w": "next",
+          "start": 97.02,
+          "end": 97.16
+        },
+        {
+          "w": "word.",
+          "start": 97.16,
+          "end": 97.44
+        },
+        {
+          "w": "Ten",
+          "start": 97.92,
+          "end": 98.24
+        },
+        {
+          "w": "die",
+          "start": 98.24,
+          "end": 98.46
+        },
+        {
+          "w": "faces",
+          "start": 98.46,
+          "end": 98.78
+        },
+        {
+          "w": "sometimes",
+          "start": 98.78,
+          "end": 99.26
+        },
+        {
+          "w": "need",
+          "start": 99.26,
+          "end": 99.68
+        },
+        {
+          "w": "rounding;",
+          "start": 99.68,
+          "end": 99.98
+        },
+        {
+          "w": "counters",
+          "start": 100.46,
+          "end": 100.98
+        },
+        {
+          "w": "and",
+          "start": 100.98,
+          "end": 101.16
+        },
+        {
+          "w": "reusable",
+          "start": 101.16,
+          "end": 101.54
+        },
+        {
+          "w": "slips",
+          "start": 101.54,
+          "end": 101.98
+        },
+        {
+          "w": "can",
+          "start": 101.98,
+          "end": 102.28
+        },
+        {
+          "w": "match",
+          "start": 102.28,
+          "end": 102.54
+        },
+        {
+          "w": "the",
+          "start": 102.54,
+          "end": 102.72
+        },
+        {
+          "w": "counts",
+          "start": 102.72,
+          "end": 102.96
+        },
+        {
+          "w": "exactly.",
+          "start": 102.96,
+          "end": 103.3
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "speaker": "USHINI",
+      "tc": false,
+      "caption": "So pick the kit that suits your room. A grid and a die for working in pairs. A ledger and a cup for a group sharing the jobs. Slips when you'd rather cut than count. Two rooms on different kits have built the same kind of model, and they can compare stories.",
+      "start": 104.63,
+      "end": 122.24,
+      "words": [
+        {
+          "w": "So",
+          "start": 104.78,
+          "end": 105.02
+        },
+        {
+          "w": "pick",
+          "start": 105.02,
+          "end": 105.22
+        },
+        {
+          "w": "the",
+          "start": 105.22,
+          "end": 105.38
+        },
+        {
+          "w": "kit",
+          "start": 105.38,
+          "end": 105.64
+        },
+        {
+          "w": "that",
+          "start": 105.64,
+          "end": 105.88
+        },
+        {
+          "w": "suits",
+          "start": 105.88,
+          "end": 106.06
+        },
+        {
+          "w": "your",
+          "start": 106.06,
+          "end": 106.38
+        },
+        {
+          "w": "room.",
+          "start": 106.38,
+          "end": 106.64
+        },
+        {
+          "w": "A",
+          "start": 107.3,
+          "end": 107.82
+        },
+        {
+          "w": "grid",
+          "start": 107.82,
+          "end": 108.02
+        },
+        {
+          "w": "and",
+          "start": 108.02,
+          "end": 108.3
+        },
+        {
+          "w": "a",
+          "start": 108.3,
+          "end": 108.42
+        },
+        {
+          "w": "die",
+          "start": 108.42,
+          "end": 108.6
+        },
+        {
+          "w": "for",
+          "start": 108.6,
+          "end": 108.86
+        },
+        {
+          "w": "working",
+          "start": 108.86,
+          "end": 109.24
+        },
+        {
+          "w": "in",
+          "start": 109.24,
+          "end": 109.44
+        },
+        {
+          "w": "pairs.",
+          "start": 109.44,
+          "end": 109.68
+        },
+        {
+          "w": "A",
+          "start": 110.48,
+          "end": 111.0
+        },
+        {
+          "w": "ledger",
+          "start": 111.0,
+          "end": 111.38
+        },
+        {
+          "w": "and",
+          "start": 111.38,
+          "end": 111.6
+        },
+        {
+          "w": "a",
+          "start": 111.6,
+          "end": 111.7
+        },
+        {
+          "w": "cup",
+          "start": 111.7,
+          "end": 111.94
+        },
+        {
+          "w": "for",
+          "start": 111.94,
+          "end": 112.2
+        },
+        {
+          "w": "a",
+          "start": 112.2,
+          "end": 112.3
+        },
+        {
+          "w": "group",
+          "start": 112.3,
+          "end": 112.52
+        },
+        {
+          "w": "sharing",
+          "start": 112.52,
+          "end": 112.84
+        },
+        {
+          "w": "the",
+          "start": 112.84,
+          "end": 113.08
+        },
+        {
+          "w": "jobs.",
+          "start": 113.08,
+          "end": 113.36
+        },
+        {
+          "w": "Slips",
+          "start": 114.42,
+          "end": 114.94
+        },
+        {
+          "w": "when",
+          "start": 114.86,
+          "end": 115.15
+        },
+        {
+          "w": "you'd",
+          "start": 115.3,
+          "end": 115.36
+        },
+        {
+          "w": "rather",
+          "start": 115.36,
+          "end": 115.56
+        },
+        {
+          "w": "cut",
+          "start": 115.56,
+          "end": 115.9
+        },
+        {
+          "w": "than",
+          "start": 115.9,
+          "end": 116.12
+        },
+        {
+          "w": "count.",
+          "start": 116.12,
+          "end": 116.5
+        },
+        {
+          "w": "Two",
+          "start": 117.24,
+          "end": 117.72
+        },
+        {
+          "w": "rooms",
+          "start": 117.72,
+          "end": 118.1
+        },
+        {
+          "w": "on",
+          "start": 118.1,
+          "end": 118.32
+        },
+        {
+          "w": "different",
+          "start": 118.32,
+          "end": 118.58
+        },
+        {
+          "w": "kits",
+          "start": 118.58,
+          "end": 118.88
+        },
+        {
+          "w": "have",
+          "start": 118.88,
+          "end": 119.16
+        },
+        {
+          "w": "built",
+          "start": 119.16,
+          "end": 119.46
+        },
+        {
+          "w": "the",
+          "start": 119.46,
+          "end": 119.6
+        },
+        {
+          "w": "same",
+          "start": 119.6,
+          "end": 119.82
+        },
+        {
+          "w": "kind",
+          "start": 119.82,
+          "end": 120.06
+        },
+        {
+          "w": "of",
+          "start": 120.06,
+          "end": 120.34
+        },
+        {
+          "w": "model,",
+          "start": 120.34,
+          "end": 120.6
+        },
+        {
+          "w": "and",
+          "start": 120.72,
+          "end": 121.16
+        },
+        {
+          "w": "they",
+          "start": 121.16,
+          "end": 121.28
+        },
+        {
+          "w": "can",
+          "start": 121.28,
+          "end": 121.42
+        },
+        {
+          "w": "compare",
+          "start": 121.42,
+          "end": 121.76
+        },
+        {
+          "w": "stories.",
+          "start": 121.76,
+          "end": 122.04
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "speaker": "BEN",
+      "tc": true,
+      "caption": "Whatever holds the counts, it's the same model. Swap kits with the room next door, keep the book, and compare what you write.",
+      "start": 123.85,
+      "end": 131.04,
+      "words": [
+        {
+          "w": "Whatever",
+          "start": 124.0,
+          "end": 124.48
+        },
+        {
+          "w": "holds",
+          "start": 124.48,
+          "end": 124.84
+        },
+        {
+          "w": "the",
+          "start": 124.84,
+          "end": 125.0
+        },
+        {
+          "w": "counts,",
+          "start": 125.0,
+          "end": 125.3
+        },
+        {
+          "w": "it's",
+          "start": 125.44,
+          "end": 125.9
+        },
+        {
+          "w": "the",
+          "start": 125.9,
+          "end": 125.98
+        },
+        {
+          "w": "same",
+          "start": 125.98,
+          "end": 126.26
+        },
+        {
+          "w": "model.",
+          "start": 126.26,
+          "end": 126.54
+        },
+        {
+          "w": "Swap",
+          "start": 127.0,
+          "end": 127.48
+        },
+        {
+          "w": "kits",
+          "start": 127.48,
+          "end": 127.66
+        },
+        {
+          "w": "with",
+          "start": 127.66,
+          "end": 127.86
+        },
+        {
+          "w": "the",
+          "start": 127.86,
+          "end": 127.92
+        },
+        {
+          "w": "room",
+          "start": 127.92,
+          "end": 128.12
+        },
+        {
+          "w": "next",
+          "start": 128.12,
+          "end": 128.34
+        },
+        {
+          "w": "door,",
+          "start": 128.34,
+          "end": 128.58
+        },
+        {
+          "w": "keep",
+          "start": 128.76,
+          "end": 129.16
+        },
+        {
+          "w": "the",
+          "start": 129.16,
+          "end": 129.36
+        },
+        {
+          "w": "book,",
+          "start": 129.36,
+          "end": 129.58
+        },
+        {
+          "w": "and",
+          "start": 129.7,
+          "end": 130.02
+        },
+        {
+          "w": "compare",
+          "start": 130.02,
+          "end": 130.34
+        },
+        {
+          "w": "what",
+          "start": 130.34,
+          "end": 130.56
+        },
+        {
+          "w": "you",
+          "start": 130.56,
+          "end": 130.68
+        },
+        {
+          "w": "write.",
+          "start": 130.68,
+          "end": 130.84
+        }
+      ]
+    }
+  ]
+}
