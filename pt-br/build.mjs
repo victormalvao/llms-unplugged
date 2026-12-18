@@ -56,12 +56,12 @@ edit('src/lib/modules.ts',s=>s.replace('"Fundamentals"','"Fundamentos"').replace
 edit('src/pages/modules/[...slug].astro',s=>s.replace('usedIn={usedIn}','usedIn={[]}'));
 for(const path of ['src/layouts/ModuleLayout.astro','src/components/CardList.astro'])
  edit(path,s=>s.replace(/bases.join\(", "\)/g,'bases.map(b => ({grid:"tabela",cutouts:"cartões",dice:"sorteio",sheets:"folhas",booklet:"livreto"})[b]).join(", ")').replace('sidebarLabel="Activities"','sidebarLabel="Atividades"').replace('>Audience<','>Público<').replace('>Runs on<','>Materiais<').replace('>Duration<','>Duração<').replace('Key idea:','Ideia central:').replace('<CommonHead noindex={noindex} />','<CommonHead noindex={noindex} /><link rel="stylesheet" href="/sim.css" /><link rel="stylesheet" href="/simuladores.css" /><link rel="stylesheet" href="/barra.css" /><script is:inline defer src="/barra.js"></script>'));
-edit('src/layouts/ModuleLayout.astro',s=>s.replace('<slot />','<slot /><script is:inline defer src={currentPath.endsWith("/generation/")?"/sorteio.js":"/simuladores.js"}></script>'));
+edit('src/layouts/ModuleLayout.astro',s=>s.replace('<slot />','<slot /><script is:inline defer src={currentPath.endsWith("/generation/")?"/sorteio.js":currentPath.endsWith("/search-sheets/")?"/folhas.js":"/simuladores.js"}></script>'));
 copy('traducao/simuladores.css' ,root+'/public/simuladores.css');
-for (const file of ['barra.css','barra.js']) copy('traducao/'+file, root+'/public/'+file);
+for (const file of ['barra.css','barra.js','folhas.js']) copy('traducao/'+file, root+'/public/'+file);
 edit('src/pages/about.mdx',s=>s.replace(/title: About[\s\S]*?---/,'title: Sobre e créditos\ndescription: Contribuições para a versão em português do Brasil.\n---').replace('# About','# Sobre e créditos').replace(/_LLMs Unplugged_ is[\s\S]*/,read('traducao/creditos.md')));
 const atividades = {
- training:'treinamento',generation:'sorteio','pretrained-generation':'pretrained-generation',
+ training:'treinamento',generation:'sorteio','search-sheets':'search-sheets','pretrained-generation':'pretrained-generation',
  'more-context':'more-context','agentic-ai':'agentic-ai',sampling:'amostragem',
  'fine-tuning':'fine-tuning','in-context-learning':'in-context-learning','word-embeddings':'word-embeddings'
 };

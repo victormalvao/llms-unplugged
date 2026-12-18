@@ -1,0 +1,46 @@
+<h2>Onde está o modelo?</h2>
+<p>Imagine que a turma inteira vai escrever uma frase, mas ninguém pode escolher a palavra que quiser. Cada pessoa recebe uma folha com pares de palavras retirados de um texto. A palavra em destaque vem primeiro. Ao lado dela está o que veio logo depois no texto.</p>
+<p>Em <strong>joga</strong> → bola, procure <strong>joga</strong> e leia <em>bola</em>. Cada ocorrência de um par fica em uma única folha. Juntas, as folhas formam um modelo de linguagem que a turma consegue usar sem recortar cartões nem treinar o modelo durante a aula.</p>
+<h2>Um exemplo no recreio</h2>
+<blockquote>Bia joga bola. Caio joga bola. Ana joga vôlei. Bia lê livros. Caio lê gibis. Ana lê livros.</blockquote>
+<p>Comece com “Ana joga”. Quem tem <strong>joga</strong> em destaque levanta a mão. Se os três pares estiverem em folhas diferentes, três pessoas levantam a mão. Duas têm “bola” e uma tem “vôlei”. Com a mesma chance para cada pessoa, a chance de sair “bola” é de 2 em 3.</p>
+<p>Se sair “bola”, procure agora <strong>bola</strong>. O próximo símbolo é um ponto. A turma escreveu “Ana joga bola.” Essa frase não aparece no exemplo, embora todos os pares apareçam. O desafio é repetir o início e comparar os resultados. A mesma frase também pode sair de novo.</p>
+<h2 id="materiais">Materiais e preparação</h2>
+<ul><li>Uma folha de busca por pessoa ou dupla e um quadro para anotar a frase. Se preferir, convide alguém para escrever enquanto você conduz o sorteio.</li>
+<li>Conte quantas pessoas ou duplas vão jogar antes de imprimir. Distribua todas as folhas, pois cada folha que faltar retira opções do modelo. Entregue o material só depois de explicar a dinâmica.</li>
+<li>Para uma turma grande, escolha um texto mais longo. Para economizar papel, imprima duas páginas por folha A4 e separe as duas metades.</li></ul>
+<section id="folhas" class="simulator">
+<h2 class="sim-heading">Prepare as folhas da turma</h2>
+<p>Use o exemplo com seis participantes ou substitua o texto e ajuste a quantidade de folhas. A pontuação também conta. Para que a rodada possa continuar depois do ponto final, o último símbolo faz par com a primeira palavra.</p>
+<label for="texto-folhas">Texto da turma</label>
+<textarea id="texto-folhas" rows="4" maxlength="20000">Bia joga bola. Caio joga bola. Ana joga vôlei. Bia lê livros. Caio lê gibis. Ana lê livros.</textarea>
+<label for="total-folhas">Número de folhas</label>
+<input type="number" id="total-folhas" value="6" min="2" max="500" required>
+<div class="sim-actions"><button type="button" class="sim-button primary" id="gerar-folhas">Gerar folhas</button><button type="button" class="sim-button" id="imprimir-folhas" disabled>Imprimir ou salvar em PDF</button></div>
+<p role="status" id="aviso-folhas"></p>
+<details><summary>Conferir as folhas antes de imprimir</summary><div id="previa-folhas"></div></details>
+</section>
+<h2 id="rodada">Como jogar</h2>
+<ol><li>Peça a alguém que leia qualquer par da folha, começando pelo termo em destaque. Escreva os dois no quadro, mesmo que apareça um nome raro ou um sinal de pontuação.</li>
+<li>Diga em voz alta o último termo escrito. Quem o encontrar em destaque levanta a mão. A cor ajuda a procurar, mas é preciso conferir a escrita.</li>
+<li>Espere todos procurarem. Numere as mãos levantadas e sorteie um número entre elas, por exemplo, usando papéis dobrados. A pessoa sorteada lê apenas o termo ao lado.</li>
+<li>Acrescente esse termo à frase e volte ao passo 2. Mantenha os pares disponíveis para as próximas rodadas. Depois de uma ou duas frases, cerca de 15 palavras, leia o resultado em voz alta.</li></ol>
+<p><strong>Uma mão por pessoa.</strong> Se houver mais de uma ocorrência na mesma folha, use a primeira que encontrar. Nesse caso, o sorteio por mãos pode mudar as proporções. Para preservar as chances exatas, numere e sorteie todas as ocorrências, inclusive as da mesma folha. Se ninguém levantar a mão, confira a pontuação e as folhas ausentes. Se necessário, recomece com outro par.</p>
+<h2>O que a turma acabou de fazer?</h2>
+<ul><li>Cada palavra ou sinal de pontuação é um <strong>token</strong> nesta atividade.</li>
+<li>Os pares distribuídos pelas folhas fazem o papel dos <strong>parâmetros</strong> do modelo.</li>
+<li>As mãos levantadas mostram a <strong>distribuição de probabilidades</strong> das opções oferecidas.</li>
+<li>Sortear uma mão é fazer uma <strong>amostragem</strong>. Uma palavra oferecida por mais pessoas tem mais chances de sair.</li>
+<li>Repetir o processo para escrever uma frase é a <strong>geração de texto</strong>.</li></ul>
+<h2>Variações</h2>
+<ul><li><strong>Texto misterioso.</strong> Misture trechos de duas histórias sem revelar os títulos. Veja se a turma passa de uma história à outra por uma palavra em comum. Revele os títulos e os autores no fim.</li>
+<li><strong>Busca em ordem.</strong> Na segunda rodada, organize os pares em ordem alfabética pela primeira palavra. Compare o tempo de busca e discuta para que serve um índice.</li>
+<li><strong>Da folha à tabela.</strong> Registre os pares de “joga” como em <a href="/modules/training/">Treinamento</a>. Duas marcas em “bola” e uma em “vôlei” representam as três mãos do exemplo.</li>
+<li><strong>Oficina.</strong> Se houver mais tempo, cada grupo pode montar seu modelo em <a href="/modules/training/">Treinamento</a> e usá-lo em <a href="/modules/generation/">Geração de texto</a>.</li></ul>
+<h2>Para quem conduz a atividade</h2>
+<p>Em uma aula de 30 minutos, reserve de 10 a 15 minutos para jogar. Use o tempo restante para explicar a regra e discutir o resultado. Durante a rodada, mostre as mãos levantadas antes de sortear. Peça que a turma observe quais continuações também poderiam ter saído.</p>
+<ul><li>Onde estava o modelo? Por que “joga” mobilizou mais gente que “vôlei”?</li><li>Se escolhêssemos sempre a primeira mão levantada, como a velocidade de leitura influenciaria a frase?</li><li>O que mudou quando repetimos o mesmo início? O que aconteceria se consultássemos as duas últimas palavras?</li></ul>
+<h2>Como isso se relaciona com os modelos atuais?</h2>
+<p>Ao ouvir “joga”, a turma já não sabe se a frase começou com Bia ou Ana. Modelos atuais podem considerar <a href="/modules/more-context/">mais contexto</a>. Também aprendem <a href="/modules/word-embeddings/">representações numéricas de palavras</a> que permitem combinar termos mesmo quando aquele par não apareceu no treinamento.</p>
+<p>Se você fizer uma pergunta, a turma tentará continuar o texto. Para ensinar um modelo a responder, é possível usar exemplos de conversa no <a href="/modules/fine-tuning/">ajuste fino</a> e avaliações na forma de <a href="https://www.llmsunplugged.org/modules/rewards/">recompensas (EN)</a>. Em uma escala muito maior, a geração ainda envolve considerar o contexto, calcular as chances, escolher um token e repetir.</p>
+<p><a href="https://www.llmsunplugged.org/modules/search-sheets/">Search Sheets (original em inglês)</a> · Ben Swift, Cybernetic Studio, ANU · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>. O exemplo do recreio e o gerador de folhas foram preparados para a versão brasileira com apoio de IA.</p>

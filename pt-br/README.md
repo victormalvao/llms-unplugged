@@ -14,7 +14,7 @@ A prévia serve a pasta compilada em HTTP. Depois de editar, reinicie a prévia.
 
 ## Como editar
 
-- src/textos traz as nove atividades adaptadas. Mantenha os créditos de Anna Luisa, Helena Vilar Martins e Victor Hugo Candido Malvão. Os simuladores didáticos ficam em app.mjs, model.mjs e public/sorteio.js.
+- src/textos traz as dez atividades adaptadas. Mantenha os créditos de Anna Luisa, Helena Vilar Martins e Victor Hugo Candido Malvão. Os simuladores didáticos ficam em app.mjs, model.mjs e public/sorteio.js.
 - traducao reúne as traduções da capa, títulos, navegação, créditos e catálogo.
 - build.mjs prepara .br usando os arquivos oficiais de llms-original/website, os layouts Astro e a versão fixada de astro-theme-university. A paleta de anu.css foi extraída do CSS publicado em /modules/. A compilação local dispensa o repositório GitLab da ANU e os slides institucionais.
 - A página original de módulos mantém o CardList e o agrupamento por tema. Somente as atividades com adaptação local são geradas. EN indica recursos em inglês no site original.
