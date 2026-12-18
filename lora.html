@@ -31,9 +31,26 @@
         <h2 id="objetivo">Objetivo</h2>
         <p>Experimentar como adaptar um modelo já treinado a um assunto específico sem apagar as contagens originais. LoRA significa Low-Rank Adaptation (adaptação de baixo posto). Com papel e lápis, simularemos apenas a ideia de manter um modelo-base fixo e usar uma camada separada de adaptação.</p>
       </section>
-      <section class="simulator" data-simulator="lora" aria-label="Simulador de LoRA">
-        <noscript><p>O simulador requer JavaScript. Se preferir, siga as instruções da atividade sem usar computador, disponíveis nesta página.</p></noscript>
+
+      <section aria-labelledby="como-funciona">
+        <h2 id="como-funciona">Como funciona a adaptação com LoRA</h2>
+        <p>Nesta analogia em papel, a tabela original fica intacta. Uma segunda tabela registra os pares do novo texto. Para cada par, somamos à contagem original a nova contagem multiplicada pelo peso da camada. Com peso zero, voltamos ao modelo original.</p><p>Para adaptar o modelo de Bia a uma tarde de jogos de mesa, usamos três frases. “Bia joga cartas. Bia joga cartas. Bia joga xadrez.”</p>
       </section>
+
+      <section aria-labelledby="exemplo-resolvido">
+        <h2 id="exemplo-resolvido">Exemplo resolvido</h2>
+        <p>Na linha joga, o modelo-base tem: bola 4; vôlei 2; cartas 1; xadrez 1 (total 8).</p>
+        <p>A camada de adaptação tem: bola 0; vôlei 0; cartas 2; xadrez 1 (total 3). A soma base + camada tem: bola 4; vôlei 2; cartas 3; xadrez 2 (total 11).</p>
+        <p>Antes, a chance de sortear cartas depois de joga era 1/8 (12,5%). Depois, passa para 3/11 (aproximadamente 27,3%). O modelo combinado favorece as palavras do novo assunto sem apagar as alternativas já presentes na base.</p>
+        <p>A camada completa também contém bia → joga (3), cartas → ponto final (2), xadrez → ponto final (1) e ponto final → bia (2). A soma é 11 pares, porque o novo texto contém 12 tokens.</p>
+        <p>Com peso 2 na camada, a linha joga passa a bola 4, vôlei 2, cartas 5, xadrez 3 (14 no total). Cartas passa a ter chance 5/14, aproximadamente 35,7%.</p>
+      </section>
+
+      <section aria-labelledby="relacao-com-os-llms-atuais">
+        <h2 id="relacao-com-os-llms-atuais">Relação com os LLMs atuais</h2>
+        <p>No LoRA real, os pesos originais de uma rede neural ficam fixos enquanto são treinadas matrizes menores, cujo produto representa uma atualização de baixo posto dos pesos. Isso pode reduzir a quantidade de parâmetros treináveis no ajuste de uma tarefa. A atividade de somar contagens não realiza essa fatoração: é uma analogia da adaptação separada, não uma implementação de LoRA. Consulte o <a href="https://arxiv.org/abs/2106.09685">artigo original de LoRA</a>.</p>
+      </section>
+
       <section aria-labelledby="materiais">
         <h2 id="materiais">Materiais</h2>
         <ul>
@@ -41,6 +58,7 @@
           <li>Papel quadriculado ou uma tabela desenhada à mão, lápis, cartões iguais para sortear e um texto curto sobre jogos de mesa.</li>
         </ul>
       </section>
+
       <section aria-labelledby="atividade-construa-uma-camada-de-adaptacao">
         <h2 id="atividade-construa-uma-camada-de-adaptacao">Atividade — construa uma camada de adaptação</h2>
         <ol>
@@ -51,14 +69,16 @@
           <li>Compare três configurações: peso 0 (somente a base), peso 1 (base mais camada) e peso 2 (base mais o dobro da camada). Multiplique apenas as contagens da camada antes de somar. Se quiser reduzir seu efeito, peso 0,5 é outro desafio: depois da soma, multiplique todos os pesos por 2 para preparar cartões inteiros sem alterar as probabilidades.</li>
         </ol>
       </section>
-      <section aria-labelledby="exemplo-resolvido">
-        <h2 id="exemplo-resolvido">Exemplo resolvido</h2>
-        <p>Na linha joga, o modelo-base tem: bola 4; vôlei 2; cartas 1; xadrez 1 (total 8).</p>
-        <p>A camada de adaptação tem: bola 0; vôlei 0; cartas 2; xadrez 1 (total 3). A soma base + camada tem: bola 4; vôlei 2; cartas 3; xadrez 2 (total 11).</p>
-        <p>Antes, a chance de sortear cartas depois de joga era 1/8 (12,5%). Depois, passa para 3/11 (aproximadamente 27,3%). O modelo combinado favorece as palavras do novo assunto sem apagar as alternativas já presentes na base.</p>
-        <p>A camada completa também contém bia → joga (3), cartas → ponto final (2), xadrez → ponto final (1) e ponto final → bia (2). A soma é 11 pares, porque o novo texto contém 12 tokens.</p>
-        <p>Com peso 2 na camada, a linha joga passa a bola 4, vôlei 2, cartas 5, xadrez 3 (14 no total). Cartas passa a ter chance 5/14, aproximadamente 35,7%.</p>
+
+      <section class="simulator" data-simulator="lora" aria-label="Simulador de LoRA">
+        <noscript><p>O simulador requer JavaScript. Se preferir, siga as instruções da atividade sem usar computador, disponíveis nesta página.</p></noscript>
       </section>
+
+      <section aria-labelledby="conferencia-rapida">
+        <h2 id="conferencia-rapida">Conferência rápida</h2>
+        <p>Pergunta: qual é a probabilidade de cartas ao retirar a camada? Resposta para quem facilita: volta a 1/8 (12,5%). O modelo-base não foi modificado. Uma adaptação com poucos exemplos pode aumentar a frequência de certos padrões, mas não garante maior qualidade ou confiabilidade das respostas.</p>
+      </section>
+
       <section aria-labelledby="orientacoes-para-quem-facilita">
         <h2 id="orientacoes-para-quem-facilita">Orientações para quem facilita</h2>
         <ul>
@@ -67,14 +87,7 @@
           <li>Se alguém somar as contagens diretamente na tabela original, peça que separe as duas folhas. Manter a base intacta permite desativar a camada e comparar diferentes adaptações sem reconstruir a tabela original.</li>
         </ul>
       </section>
-      <section aria-labelledby="relacao-com-os-llms-atuais">
-        <h2 id="relacao-com-os-llms-atuais">Relação com os LLMs atuais</h2>
-        <p>No LoRA real, os pesos originais de uma rede neural ficam fixos enquanto são treinadas matrizes menores, cujo produto representa uma atualização de baixo posto dos pesos. Isso pode reduzir a quantidade de parâmetros treináveis no ajuste de uma tarefa. A atividade de somar contagens não realiza essa fatoração: é uma analogia da adaptação separada, não uma implementação de LoRA. Consulte o <a href="https://arxiv.org/abs/2106.09685">artigo original de LoRA</a>.</p>
-      </section>
-      <section aria-labelledby="conferencia-rapida">
-        <h2 id="conferencia-rapida">Conferência rápida</h2>
-        <p>Pergunta: qual é a probabilidade de cartas ao retirar a camada? Resposta para quem facilita: volta a 1/8 (12,5%). O modelo-base não foi modificado. Uma adaptação com poucos exemplos pode aumentar a frequência de certos padrões, mas não garante maior qualidade ou confiabilidade das respostas.</p>
-      </section>
+
       <section aria-labelledby="origem-e-licenca">
         <h2 id="origem-e-licenca">Origem e licença</h2>
         <p>Adaptado de LoRA, LLMs Unplugged, de Ben Swift / Cybernetic Studio (ANU). Tradução e contextualização em português brasileiro; a analogia foi distinguida do método neural. Preserve a atribuição e as condições da licença da fonte.</p>

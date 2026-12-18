@@ -31,9 +31,27 @@
         <h2 id="objetivo">Objetivo</h2>
         <p>Gerar palavras e frases usando o mesmo modelo de bigramas e regras diferentes. Amostragem é o processo de sortear o próximo token a partir das probabilidades do modelo. Também vamos comparar regras que filtram as opções ou escolhem diretamente a mais provável, sem modificar o treinamento.</p>
       </section>
-      <section class="simulator" data-simulator="sampling" aria-label="Simulador de Amostragem">
-        <noscript><p>O simulador requer JavaScript. Se preferir, siga as instruções da atividade sem usar computador, disponíveis nesta página.</p></noscript>
+
+      <section aria-labelledby="como-funciona">
+        <h2 id="como-funciona">Como funciona a amostragem</h2>
+        <p>Depois de “joga”, cada cartão representa uma continuação possível. Quanto mais cartões uma palavra tiver, maior será sua chance de sair. A temperatura muda os pesos usados no sorteio. A regra de seleção define quais palavras podem sair.</p>
       </section>
+
+      <section aria-labelledby="exemplo-resolvido">
+        <h2 id="exemplo-resolvido">Exemplo resolvido</h2>
+        <p>Imagine que estamos completando os registros de lazer de Bia da lição de Treinamento. Na linha joga, bola aparece 4 vezes, vôlei 2, cartas 1 e xadrez 1. Para simular a temperatura no papel, escolha 1, 2 ou 4: divida cada contagem positiva pela temperatura, descarte a parte decimal e mantenha no mínimo 1. Contagens zero continuam excluídas. Não altere a tabela original.</p>
+        <p>Temperatura 1: bola 4, vôlei 2, cartas 1, xadrez 1 (8 cartões).</p>
+        <p>Temperatura 2: bola 2, vôlei 1, cartas 1, xadrez 1 (5 cartões).</p>
+        <p>Temperatura 4: bola 1, vôlei 1, cartas 1, xadrez 1 (4 cartões).</p>
+        <p>Na simulação, uma temperatura maior aproxima os pesos: bola passa de 50% para 25%, e cartas, de 12,5% para 25%. Isso não obriga a saída a variar em apenas cinco sorteios. Compare as chances teóricas com as palavras efetivamente sorteadas.</p>
+        <p>Exemplo: na linha joga (temperatura 1), a escolha mais provável retorna bola; top-k com k = 2 sorteia bola ou vôlei com pesos 4 e 2 (chances de 2/3 e 1/3). Na temperatura 4, antes de aplicar qualquer restrição, as quatro opções têm chances iguais.</p>
+      </section>
+
+      <section aria-labelledby="relacao-com-os-llms-atuais">
+        <h2 id="relacao-com-os-llms-atuais">Relação com os LLMs atuais</h2>
+        <p>Em LLMs, a temperatura positiva modifica as pontuações de saída (logits) antes que elas sejam convertidas em probabilidades. A divisão e o arredondamento de contagens nesta lição são uma aproximação manual, não o cálculo de um LLM. Top-k mantém as opções mais bem pontuadas; top-p mantém um conjunto de opções cuja probabilidade acumulada atinge o limite escolhido. Penalidades de repetição podem reduzir pontuações sem excluir tokens. Consulte a <a href="https://huggingface.co/docs/transformers/v4.56.0/en/main_classes/text_generation">documentação do Transformers</a>.</p>
+      </section>
+
       <section aria-labelledby="materiais">
         <h2 id="materiais">Materiais</h2>
         <ul>
@@ -41,19 +59,17 @@
           <li>Papel, lápis e cartões de mesmo tamanho (podem ser pedaços de papel reaproveitado). Não é necessário ter dados de jogo, celular ou computador.</li>
         </ul>
       </section>
+
       <section aria-labelledby="atividade-1-temperatura">
         <h2 id="atividade-1-temperatura">Atividade 1 — temperatura</h2>
-        <p>Imagine que estamos completando os registros de lazer de Bia da lição de Treinamento. Na linha joga, bola aparece 4 vezes, vôlei 2, cartas 1 e xadrez 1. Para simular a temperatura no papel, escolha 1, 2 ou 4: divida cada contagem positiva pela temperatura, descarte a parte decimal e mantenha no mínimo 1. Contagens zero continuam excluídas. Não altere a tabela original.</p>
-        <p>Temperatura 1: bola 4, vôlei 2, cartas 1, xadrez 1 (8 cartões).</p>
-        <p>Temperatura 2: bola 2, vôlei 1, cartas 1, xadrez 1 (5 cartões).</p>
-        <p>Temperatura 4: bola 1, vôlei 1, cartas 1, xadrez 1 (4 cartões).</p>
         <ol>
           <li>Prepare os oito cartões da temperatura 1: quatro com bola, dois com vôlei, um com cartas e um com xadrez. Dobre ou vire todos para que não seja possível distinguir as palavras. Embaralhe, sorteie um cartão, registre a palavra e devolva-o ao conjunto.</li>
           <li>Repita cinco vezes, sempre começando na linha joga. Prepare os quatro cartões da temperatura 4 e repita o procedimento mais cinco vezes. Anote os resultados em duas colunas, uma para cada temperatura. Se houver tempo, teste também a temperatura 2.</li>
           <li>Para gerar uma frase, comece com bia. A tabela indica joga como a única continuação. Sorteie o token seguinte de acordo com a temperatura escolhida, use o token sorteado como próximo prefixo e consulte sua linha. Quando sair ponto final, encerre a frase. Pare também se não houver opções ou depois de dez tokens, para evitar uma sequência sem fim.</li>
         </ol>
-        <p>Na simulação, uma temperatura maior aproxima os pesos: bola passa de 50% para 25%, e cartas, de 12,5% para 25%. Isso não obriga a saída a variar em apenas cinco sorteios. Compare as chances teóricas com as palavras efetivamente sorteadas.</p>
+        
       </section>
+
       <section aria-labelledby="atividade-2-regras-de-selecao">
         <h2 id="atividade-2-regras-de-selecao">Atividade 2 — regras de seleção</h2>
         <p>Além da temperatura, podemos restringir ou priorizar as alternativas. Na temperatura 1, repita a geração de uma frase com pelo menos duas regras a seguir, anotando o nome da regra e o resultado. As duas primeiras já bastam para a atividade principal.</p>
@@ -67,8 +83,18 @@
           <li>Palavras curtas ou longas: defina um limite de letras; por exemplo, quatro ou menos letras no modo curto e mais de quatro no modo longo. Considere apenas as alternativas válidas; se nenhuma servir, encerre a rodada ou combine outra regra antes de continuar.</li>
           <li>Haicai (desafio opcional da lição original): tente formar três versos com 5, 7 e 5 sílabas, usando uma contagem oral simplificada. Se nenhuma palavra couber, encerre a tentativa. Adaptação brasileira opcional: experimente um verso de sete sílabas poéticas, inspirado na métrica usada em formas de cordel. Exemplo: Hoje tem pastel na feira (ho-je-tem-pas-tel-na-fei, até a última sílaba tônica). Um único verso não constitui um cordel completo. Consulte o <a href="https://educapes.capes.gov.br/bitstream/capes/868233/2/Guia%20das%20oficinas%20de%20cordel.pdf">Guia das Oficinas de Cordel</a>.</li>
         </ul>
-        <p>Exemplo: na linha joga (temperatura 1), a escolha mais provável retorna bola; top-k com k = 2 sorteia bola ou vôlei com pesos 4 e 2 (chances de 2/3 e 1/3). Na temperatura 4, antes de aplicar qualquer restrição, as quatro opções têm chances iguais.</p>
+        
       </section>
+
+      <section class="simulator" data-simulator="sampling" aria-label="Simulador de Amostragem">
+        <noscript><p>O simulador requer JavaScript. Se preferir, siga as instruções da atividade sem usar computador, disponíveis nesta página.</p></noscript>
+      </section>
+
+      <section aria-labelledby="conferencia-rapida">
+        <h2 id="conferencia-rapida">Conferência rápida</h2>
+        <p>Pergunta: mudar a temperatura ou a regra de seleção exige treinar a tabela novamente? Resposta para quem facilita: não; as chances ou as opções de saída mudam, mas as contagens originais permanecem. Uma saída mais variada não é necessariamente mais correta.</p>
+      </section>
+
       <section aria-labelledby="orientacoes-para-quem-facilita">
         <h2 id="orientacoes-para-quem-facilita">Orientações para quem facilita</h2>
         <ul>
@@ -76,14 +102,7 @@
           <li>Desafio opcional com linguagem do cotidiano: treine uma tabela separada com o pequeno texto Na feira tem pastel quentinho. Na feira tem pão caseiro. Na praça tem paçoca doce. Na feira tem tapioca quente. Na feira tem milho cozido. Na linha tem, as cinco continuações têm contagem 1: pastel, pão, paçoca, tapioca e milho. A aliteração favorece tapioca (letra t), o encadeamento favorece milho (letra m), e o modo curto (até quatro letras) mantém pão. Isso permite testar regras que não fazem diferença na linha joga. Se uma restrição não permitir nenhuma palavra, combine uma saída antes de repetir.</li>
         </ul>
       </section>
-      <section aria-labelledby="relacao-com-os-llms-atuais">
-        <h2 id="relacao-com-os-llms-atuais">Relação com os LLMs atuais</h2>
-        <p>Em LLMs, a temperatura positiva modifica as pontuações de saída (logits) antes que elas sejam convertidas em probabilidades. A divisão e o arredondamento de contagens nesta lição são uma aproximação manual, não o cálculo de um LLM. Top-k mantém as opções mais bem pontuadas; top-p mantém um conjunto de opções cuja probabilidade acumulada atinge o limite escolhido. Penalidades de repetição podem reduzir pontuações sem excluir tokens. Consulte a <a href="https://huggingface.co/docs/transformers/v4.56.0/en/main_classes/text_generation">documentação do Transformers</a>.</p>
-      </section>
-      <section aria-labelledby="conferencia-rapida">
-        <h2 id="conferencia-rapida">Conferência rápida</h2>
-        <p>Pergunta: mudar a temperatura ou a regra de seleção exige treinar a tabela novamente? Resposta para quem facilita: não; as chances ou as opções de saída mudam, mas as contagens originais permanecem. Uma saída mais variada não é necessariamente mais correta.</p>
-      </section>
+
       <section aria-labelledby="origem-e-licenca">
         <h2 id="origem-e-licenca">Origem e licença</h2>
         <p>Adaptado de Sampling, LLMs Unplugged, de Ben Swift / Cybernetic Studio (ANU). Tradução e exemplos em português brasileiro; a regra manual de temperatura foi explicitamente diferenciada da implementação neural. Preserve a atribuição e as condições da licença da fonte.</p>

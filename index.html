@@ -31,27 +31,12 @@
         <h2 id="objetivo">Objetivo</h2>
         <p>Construir um modelo de linguagem de bigramas, isto é, um modelo simples que conta quais tokens aparecem logo depois de outros. Ao final, você será capaz de ler uma tabela de contagens e explicar como ela representa padrões de um texto.</p>
       </section>
-      <section class="simulator" data-simulator="training" aria-label="Simulador de Treinamento">
-        <noscript><p>O simulador requer JavaScript. Se preferir, siga as instruções da atividade sem usar computador, disponíveis nesta página.</p></noscript>
-      </section>
-      <section aria-labelledby="materiais">
-        <h2 id="materiais">Materiais</h2>
-        <ul>
-          <li>Papel quadriculado (ou uma tabela desenhada à mão) e lápis.</li>
-          <li>O texto curto desta lição ou outro texto escolhido pela turma (por exemplo, um aviso da escola, um cardápio da feira ou uma lista de brincadeiras da comunidade). Use textos criados para a atividade, sem dados pessoais.</li>
-          <li>Para a alternativa com recortes: pedaços de papel do mesmo tamanho, caneta, tesoura (se disponível) e uma mesa ou outra superfície plana.</li>
-        </ul>
-      </section>
-      <section aria-labelledby="atividade-1-construa-o-modelo-na-tabela">
-        <h2 id="atividade-1-construa-o-modelo-na-tabela">Atividade 1 — construa o modelo na tabela</h2>
+
+      <section aria-labelledby="como-funciona">
+        <h2 id="como-funciona">Como funciona o treinamento</h2>
         <p>Neste modelo, treinar significa contar pares de unidades vizinhas. Cada unidade é chamada de token: nesta atividade, um token é uma palavra, uma vírgula ou um ponto final. Um par de dois tokens consecutivos é um bigrama.</p>
-        <ol>
-          <li>Passe o texto para minúsculas, mantendo os acentos e a cedilha (por exemplo, vôlei e praça). Separe cada palavra, vírgula e ponto final. Trate os demais sinais como separadores, sem juntar palavras.</li>
-          <li>Desenhe uma tabela: escreva os mesmos tokens diferentes na primeira linha e na primeira coluna. Neste exemplo são sete: bia, joga, bola, vôlei, cartas, xadrez e ponto final (.). Não é preciso desenhar uma tabela para cada frase.</li>
-          <li>Leia dois tokens consecutivos. Use o primeiro como rótulo da linha e o segundo como rótulo da coluna. Faça uma marca na célula correspondente.</li>
-          <li>Avance apenas um token e repita até o fim do texto. Se um token já estiver na tabela, use o mesmo rótulo. Células ainda sem marcas valem zero.</li>
-        </ol>
       </section>
+
       <section aria-labelledby="exemplo-resolvido">
         <h2 id="exemplo-resolvido">Exemplo resolvido</h2>
         <p>Imagine uma turma de jovens e adultos registrando atividades de lazer de uma pessoa fictícia, Bia, na escola, na praça ou em casa. O texto didático repete algumas atividades de propósito, para que os padrões fiquem visíveis: Bia joga bola. Bia joga bola. Bia joga bola. Bia joga bola. Bia joga vôlei. Bia joga vôlei. Bia joga cartas. Bia joga xadrez.</p>
@@ -66,6 +51,32 @@
         </ul>
         <p>Verificação: são 32 tokens e 31 pares consecutivos. A soma de todas as marcas deve ser 31. Não acrescente um par depois do último ponto. A frequência maior de bola foi criada para o exemplo: não representa uma pesquisa sobre preferências da população brasileira.</p>
       </section>
+
+      <section aria-labelledby="relacao-com-os-llms-atuais">
+        <h2 id="relacao-com-os-llms-atuais">Relação com os LLMs atuais</h2>
+        <p>O modelo de papel aprende frequências de pares. Modelos de linguagem de grande escala (LLMs) aprendem padrões a partir de dados, mas usam redes neurais, tokenização mais complexa e ajuste de parâmetros, não apenas contagem literal de bigramas. Um padrão observado no texto não garante que seja verdadeiro ou represente todas as pessoas.</p>
+      </section>
+
+      <section aria-labelledby="materiais">
+        <h2 id="materiais">Materiais</h2>
+        <ul>
+          <li>Papel quadriculado (ou uma tabela desenhada à mão) e lápis.</li>
+          <li>O texto curto desta lição ou outro texto escolhido pela turma (por exemplo, um aviso da escola, um cardápio da feira ou uma lista de brincadeiras da comunidade). Use textos criados para a atividade, sem dados pessoais.</li>
+          <li>Para a alternativa com recortes: pedaços de papel do mesmo tamanho, caneta, tesoura (se disponível) e uma mesa ou outra superfície plana.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="atividade-1-construa-o-modelo-na-tabela">
+        <h2 id="atividade-1-construa-o-modelo-na-tabela">Atividade 1 — construa o modelo na tabela</h2>
+        
+        <ol>
+          <li>Passe o texto para minúsculas, mantendo os acentos e a cedilha (por exemplo, vôlei e praça). Separe cada palavra, vírgula e ponto final. Trate os demais sinais como separadores, sem juntar palavras.</li>
+          <li>Desenhe uma tabela: escreva os mesmos tokens diferentes na primeira linha e na primeira coluna. Neste exemplo são sete: bia, joga, bola, vôlei, cartas, xadrez e ponto final (.). Não é preciso desenhar uma tabela para cada frase.</li>
+          <li>Leia dois tokens consecutivos. Use o primeiro como rótulo da linha e o segundo como rótulo da coluna. Faça uma marca na célula correspondente.</li>
+          <li>Avance apenas um token e repita até o fim do texto. Se um token já estiver na tabela, use o mesmo rótulo. Células ainda sem marcas valem zero.</li>
+        </ol>
+      </section>
+
       <section aria-labelledby="atividade-2-alternativa-com-recortes">
         <h2 id="atividade-2-alternativa-com-recortes">Atividade 2 — alternativa com recortes</h2>
         <ol>
@@ -75,6 +86,16 @@
         </ol>
         <p>Compare: uma marca na tabela corresponde a um cartão. Os dois métodos guardam a mesma informação. Para sortear, embaralhe os cartões de um mesmo prefixo e retire um ao acaso; não escolha apenas pela aparência.</p>
       </section>
+
+      <section class="simulator" data-simulator="training" aria-label="Simulador de Treinamento">
+        <noscript><p>O simulador requer JavaScript. Se preferir, siga as instruções da atividade sem usar computador, disponíveis nesta página.</p></noscript>
+      </section>
+
+      <section aria-labelledby="conferencia-rapida">
+        <h2 id="conferencia-rapida">Conferência rápida</h2>
+        <p>Sem consultar a lista, encontre a chance de sortear bola depois de joga. Resposta para quem facilita: 4 de 8, ou 50%. Pergunte também se isso quer dizer que Bia sempre joga bola (não). A lição Amostragem parte dessa linha.</p>
+      </section>
+
       <section aria-labelledby="orientacoes-para-quem-facilita-a-atividade">
         <h2 id="orientacoes-para-quem-facilita-a-atividade">Orientações para quem facilita a atividade</h2>
         <ul>
@@ -83,14 +104,7 @@
           <li>Se alguém criar uma linha para cada ocorrência, ajude a localizar o rótulo já existente. Se houver cartões repetidos, explique que isso é intencional. Como desafio, acrescente outra frase e atualize as contagens; observe também o par entre o ponto anterior e a primeira palavra da nova frase.</li>
         </ul>
       </section>
-      <section aria-labelledby="relacao-com-os-llms-atuais">
-        <h2 id="relacao-com-os-llms-atuais">Relação com os LLMs atuais</h2>
-        <p>O modelo de papel aprende frequências de pares. Modelos de linguagem de grande escala (LLMs) aprendem padrões a partir de dados, mas usam redes neurais, tokenização mais complexa e ajuste de parâmetros, não apenas contagem literal de bigramas. Um padrão observado no texto não garante que seja verdadeiro ou represente todas as pessoas.</p>
-      </section>
-      <section aria-labelledby="conferencia-rapida">
-        <h2 id="conferencia-rapida">Conferência rápida</h2>
-        <p>Sem consultar a lista, encontre a chance de sortear bola depois de joga. Resposta para quem facilita: 4 de 8, ou 50%. Pergunte também se isso quer dizer que Bia sempre joga bola (não). A lição Amostragem parte dessa linha.</p>
-      </section>
+
       <section aria-labelledby="origem-e-licenca">
         <h2 id="origem-e-licenca">Origem e licença</h2>
         <p>Adaptado de Training, LLMs Unplugged, de Ben Swift / Cybernetic Studio (ANU). Texto e exemplo em português brasileiro reestruturados para uso educacional. O repositório distingue a licença MIT do código/site e CC BY-NC-SA 4.0 dos materiais impressos; mantenha atribuição e condições da fonte ao reutilizar.</p>
